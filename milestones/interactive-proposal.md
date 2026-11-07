@@ -14,7 +14,7 @@ incorporated into the system.
 2. Identify the closest tesis to a chosen one (nearest neighbors). That is, if you select or look for a tesis you already know, for the visualization to show you the radius of those tesis surrounding the chosen one (with the idea that this might mean for a lawyer that those tesis are worth looking as well for their case drafting.)
 
 
-## Technical Plan re: Option A/B/C/D
+## Technical Plan 
 
 I'm between options A or B. 
 
