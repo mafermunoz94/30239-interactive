@@ -5,6 +5,7 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const width = 900;
 const height = 650;
 const pad = 20;
+const radius = 2.2;
 
 // load data
 const temas = await d3.json("data/json_input/temas.json");
@@ -58,15 +59,34 @@ const ordenados = d3.sort(tesis, d => (d.cluster === -1 ? 0 : 1));
 // zoom into points
 const capa = svg.append("g");
 
+const mapa = document.querySelector("#map");
+const tooltip = d3.select("#tooltip");
+
+
 const points = capa.append("g")
     .selectAll("circle")
     .data(ordenados)
     .join("circle")
     .attr("cx", d => x(d.umap_x))
     .attr("cy", d => y(d.umap_y))
-    .attr("r", 2.2)
+    .attr("r", radius)
     .attr("fill", color)
-    .attr("fill-opacity", opacity);
+    .attr("fill-opacity", opacity)
+    .on("mouseenter", (event, d) => {
+        tooltip.attr("hidden", null)
+            .html(`<strong>${d.tema.tag}</strong><br>${d.tema.category} ·${d.epoca} · ${d.anio}`);
+        d3.select(event.currentTarget).attr("r", 5);
+    })
+    .on("mousemove", (event) => {
+        const [mx, my] = d3.pointer(event, mapa);
+        const izquierda = mx > mapa.clientWidth - 260; // near the right edge?
+        tooltip.style("left", `${izquierda ? mx - 252 : mx + 12}px
+`).style("top", `${my + 12}px`);
+    })
+    .on("mouseleave", (event) => {
+        tooltip.attr("hidden", true);
+        d3.select(event.currentTarget).attr("r", radius);
+    });
 
 const conteo = d3.rollups(tesis, v => v.length, d => d.tema.category)
     .sort((a, b) => d3.descending(a[1], b[1]));
@@ -108,7 +128,7 @@ const zoom = d3.zoom()
     .translateExtent([[-100, -100], [width + 100, height + 100]])
     .on("zoom", ({ transform }) => {
         capa.attr("transform", transform);
-        points.attr("r", 2.2 / Math.sqrt(transform.k));
+        points.attr("r", radius / Math.sqrt(transform.k));
         labels.style("font-size", `${12 / transform.k}px`)
             .style("stroke-width", `${3 / transform.k}px`);
     });
@@ -118,3 +138,10 @@ svg.call(zoom);
 d3.select("#ver-todo").on("click", () => {
     svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
 });
+
+function showTesis(d) {
+
+    const panel = document.querySelector("#legend");
+
+    content = panel.selectAll("text").join()
+}

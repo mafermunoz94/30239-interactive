@@ -61,7 +61,7 @@ header {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 11px;
     padding: 3px 0;
 }
 
@@ -79,7 +79,7 @@ header {
 }
 
 .map-label {
-    font-size: 12px;
+    font-size: 7px;
     font-weight: 600;
     fill: #15181e;
     paint-order: stroke;
