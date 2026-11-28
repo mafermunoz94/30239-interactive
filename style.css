@@ -86,3 +86,16 @@ header {
     stroke: white;
     stroke-width: 3px;
 }
+
+.legend-item {
+    cursor: pointer;
+}
+
+.legend-item.apagada {
+    opacity: 0.35;
+}
+
+#conteo {
+    font-size: 13px;
+    color: #5b6472;
+}

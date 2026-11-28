@@ -139,9 +139,3 @@ d3.select("#ver-todo").on("click", () => {
     svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
 });
 
-function showTesis(d) {
-
-    const panel = document.querySelector("#legend");
-
-    content = panel.selectAll("text").join()
-}
