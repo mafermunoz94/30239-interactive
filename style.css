@@ -19,13 +19,43 @@ header {
 #map {
     flex: 1;
     min-width: 0;
+    position: relative;
+}
+
+#tooltip {
+    position: absolute;
+    pointer-events: none;
+    max-width: 240px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    background: #15181e;
+    color: white;
+}
+
+#ver-todo {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 1;
+    padding: 8px 12px;
+    border: 1px solid #cdd2da;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
 }
 
 #legend {
     flex: 0 0 500px;
-    background-color: #376171;
-    color: white;
+    color: rgb(10, 10, 10);
 }
+
+#ver-todo {
+    flex: 0 0 0.50px;
+    color: rgb(10, 10, 10);
+}
+
 
 .legend-item {
     display: flex;
@@ -40,6 +70,12 @@ header {
     height: 10px;
     border-radius: 50%;
     flex: none;
+}
+
+.count {
+    margin-left: auto;
+    color: #5b6472;
+    font-variant-numeric: tabular- nums;
 }
 
 .map-label {
