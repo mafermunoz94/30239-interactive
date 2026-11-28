@@ -1,0 +1,52 @@
+/* style.css */
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: #15181e;
+}
+
+header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e3e6eb;
+}
+
+.layout {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+}
+
+#map {
+    flex: 1;
+    min-width: 0;
+}
+
+#legend {
+    flex: 0 0 500px;
+    background-color: #376171;
+    color: white;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 3px 0;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.map-label {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #15181e;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 3px;
+}
