@@ -5,22 +5,39 @@
 <head>
     <meta charset="utf-8">
     <title>Mapa de tesis · SCJN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
-        <h1>Mapa de tesis · SCJN</h1>
-        <p>Consulta las tesis emitidas por la SCJN agrupadas por tema</p>
+        <h1>Mapping Mexico's Supreme Court precedents</h1>
+        <p>Explore the precedents emitted by Mexico's Supreme Court by topics.</p>
     </header>
-    <main class="layout">
-
-        <div id="map">
-            <div id="tooltip" hidden></div>
-            <button id="ver-todo" type="button">Ver todo</button>
+    <main>
+        <section id="intro">
+            <p>Among the most important sources of Mexican law are the <em>tesis</em> issued by the Supreme Court.
+                A tesis is a short excerpt from a ruling that captures a key decision and the legal reasoning behind
+                it. Lower courts must follow it as binding precedent (<em>jurisprudencia</em>) or may use it as a
+                guiding criterion (<em>tesis aislada</em>).</p>
+            <p>Taken together, these tesis reveal what the Supreme Court has ruled on over the years. This map
+                arranges them by semantic similarity: tesis with similar content sit close together, and the farther
+                apart two tesis are, the less their topics overlap.</p>
+            <p><strong>Click on a tesis to start exploring its content.</strong></p>
+        </section>
+        <div class="layout">
+            <div class="mapa_column">
+                <h3 class="legend-title">Main topics</h3>
+                <div id="legend"></div>
+                <div id="map">
+                    <div id="tooltip" hidden></div>
+                    <button id="ver-todo" type="button">Reset</button>
+                </div>
+            </div>
+            <aside id="detail"></aside>
         </div>
-
-        <aside id="legend">Haz clic en un punto</aside>
     </main>
     <script type="module" src="js/main.js"></script>
 </body>

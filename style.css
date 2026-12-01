@@ -1,13 +1,37 @@
 /* style.css */
+
+:root {
+    --ink: #15181e;
+    --muted: #5b6472;
+    --line: #e3e6eb;
+    --line-strong: #cdd2da;
+    --accent: #4e79a7;
+    --panel-bg: #fafbfc;
+}
+
+/* ---------- Page & layout ---------- */
+
 body {
     margin: 0;
-    font-family: Inter, system-ui, sans-serif;
-    color: #15181e;
+    font-family: Roboto, system-ui, sans-serif;
+    color: var(--ink);
 }
 
 header {
     padding: 16px 24px;
-    border-bottom: 1px solid #e3e6eb;
+    border-bottom: 1px solid var(--line);
+}
+
+#intro {
+    max-width: 72ch;
+    padding: 24px 24px 0;
+    font-family: Roboto, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#intro p {
+    margin: 0 0 12px;
 }
 
 .layout {
@@ -16,10 +40,41 @@ header {
     padding: 24px;
 }
 
+.mapa_column {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- Map ---------- */
+
 #map {
     flex: 1;
     min-width: 0;
     position: relative;
+}
+
+#map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-label {
+    font-size: 7px;
+    font-weight: 600;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 3px;
+}
+
+.anillo {
+    fill: none;
+    pointer-events: none;
+}
+
+.anillo-halo {
+    stroke: white;
 }
 
 #tooltip {
@@ -30,39 +85,37 @@ header {
     border-radius: 6px;
     font-size: 12px;
     line-height: 1.4;
-    background: #15181e;
+    background: var(--ink);
     color: white;
 }
 
-#ver-todo {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    z-index: 1;
-    padding: 8px 12px;
-    border: 1px solid #cdd2da;
-    border-radius: 8px;
-    background: white;
-    cursor: pointer;
+/* ---------- Legend ---------- */
+
+.legend-title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
 }
 
 #legend {
-    flex: 0 0 500px;
-    color: rgb(10, 10, 10);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 12px;
 }
-
-#ver-todo {
-    flex: 0 0 0.50px;
-    color: rgb(10, 10, 10);
-}
-
 
 .legend-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 11px;
     padding: 3px 0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.legend-item.apagada {
+    opacity: 0.35;
 }
 
 .dot {
@@ -72,30 +125,108 @@ header {
     flex: none;
 }
 
-.count {
-    margin-left: auto;
-    color: #5b6472;
-    font-variant-numeric: tabular- nums;
+/* ---------- Detail panel ---------- */
+
+#detail {
+    flex: 0 0 360px;
+    align-self: flex-start;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel-bg);
+    font-size: 14px;
 }
 
-.map-label {
-    font-size: 7px;
-    font-weight: 600;
-    fill: #15181e;
-    paint-order: stroke;
-    stroke: white;
-    stroke-width: 3px;
+#detail:empty {
+    visibility: hidden;
 }
 
-.legend-item {
+#detail small {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+#detail h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 6px 0 12px;
+}
+
+.chip {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: color-mix(in srgb, var(--cat) 18%, white);
+    border-left: 4px solid var(--cat);
+}
+
+#detail dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 12px;
+    margin: 0 0 16px;
+    font-size: 13px;
+}
+
+#detail dt {
+    color: var(--muted);
+}
+
+#detail dd {
+    margin: 0;
+}
+
+#detail .text {
+    line-height: 1.6;
+    text-align: justify;
+    hyphens: auto;
+    white-space: pre-line;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+}
+
+#detail a {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+
+#ver-todo,
+#ver-similares {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: white;
     cursor: pointer;
 }
 
-.legend-item.apagada {
-    opacity: 0.35;
+#ver-todo {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 1;
+    padding: 8px 12px;
 }
 
-#conteo {
+#ver-similares {
+    padding: 6px 12px;
+    font: inherit;
     font-size: 13px;
-    color: #5b6472;
+}
+
+#ver-similares:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
