@@ -5,10 +5,10 @@ Maria Muñoz
 
 ## Goal
 
-My goal consists on visually mapping semantic similarity of all the precedents emitted by 
+My goal consists of visually mapping semantic similarity of all the precedents emitted by 
 Mexico's Supreme Court. I would like people to visually identify recurring topics/categories
 that the Supreme Court has ruled on in recent years. I also want this visualization to be a helpful tool
-for users to drill down on specific topics and explore what the Supreme Court has said around the selected tesis
+for users to drill down on specific topics, explore what the Supreme Court has said around the selected tesis
 and help them identify precedents that could be of interest to them. 
 
 I opted for Option A from my proposal and have been using my embeddings and the 2-d mapping 
