@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "altair>=6.3.0",
+    "deep-translator>=1.11.4",
     "fastparquet>=2026.11.0",
     "hdbscan>=0.8.44",
     "numpy>=2.5.5",

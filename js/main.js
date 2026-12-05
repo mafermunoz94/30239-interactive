@@ -44,6 +44,22 @@ const COLOR_PER_CATEGORY = {
 
 const color = d => COLOR_PER_CATEGORY[d.tema.category] ?? "#dde0e5";
 
+// one shade per tag within each category: biggest tag = deepest/most saturated,
+// smallest = palest. Saturation and lightness vary together so shades stay distinct
+const TAG_COLOR = new Map();
+for (const [cat, base] of Object.entries(COLOR_PER_CATEGORY)) {
+    const tags = temas.filter(t => t.category === cat)
+        .sort((a, b) => d3.descending(a.size, b.size));
+    const h = d3.hsl(base);
+    const ramp = d3.interpolateHsl(
+        d3.hsl(h.h, Math.min(1, h.s * 1.4), h.l * 0.7),
+        d3.hsl(h.h, h.s * 0.5, Math.min(0.72, h.l * 1.4)) // capped so the palest shade stays visible
+    );
+    tags.forEach((t, i) =>
+        TAG_COLOR.set(t.cluster, tags.length === 1 ? base : ramp(i / (tags.length - 1))));
+}
+const tagColor = d => TAG_COLOR.get(d.cluster) ?? color(d);
+
 const opacity = d =>
     d.tema.category === "Sin tema" ? 0.35 :
         d.tema.category === "Procesal" ? 0.55 : 0.8;
@@ -74,7 +90,7 @@ const points = capa.append("g")
     .attr("fill-opacity", opacity)
     .on("mouseenter", (event, d) => {
         tooltip.attr("hidden", null)
-            .html(`<strong>${d.tema.tag}</strong><br>${d.tema.category} · ${d.epoca} · ${d.anio}`);
+            .html(`<strong>${d.tema.category}</strong><br>${d.tema.tag} · ${d.epoca} · ${d.anio}`);
         d3.select(event.currentTarget).attr("r", pointR() * hoverScale);
     })
     .on("mousemove", (event) => {
@@ -88,20 +104,74 @@ const points = capa.append("g")
         d3.select(event.currentTarget).attr("r", pointR());
     });
 
+// legend: a share bar (segment width = number of tesis) plus a key grid.
+// No selection: one row per main category. With a selected tesis: a breadcrumb
+// "Main topics › <category>" and one row per tag of that category, in its shade.
+const GRIS = "#dde0e5";
+const fmt = d3.format(",");
+
 const conteo = d3.rollups(tesis, v => v.length, d => d.tema.category)
     .sort((a, b) => d3.descending(a[1], b[1]));
-const filas = conteo.filter(([c]) => c !== "Sin tema")
-    .concat(conteo.filter(([c]) => c === "Sin tema"));
+const filasCategorias = conteo.filter(([c]) => c !== "Sin tema")
+    .concat(conteo.filter(([c]) => c === "Sin tema"))
+    .map(([c, n]) => ({ key: c, label: c, count: n, fill: COLOR_PER_CATEGORY[c] ?? GRIS }));
 
-const item = d3.select("#legend")
-    .selectAll("div")
-    .data(filas)
-    .join("div")
-    .attr("class", "legend-item");
+const filasTags = cat =>
+    d3.rollups(tesis.filter(d => d.tema.category === cat), v => v.length, d => d.cluster)
+        .sort((a, b) => d3.descending(a[1], b[1]))
+        .map(([cl, n]) => ({ key: cl, label: temaPorCluster.get(cl).tag, count: n, fill: TAG_COLOR.get(cl) }));
 
-item.append("span").attr("class", "dot")
-    .style("background", ([c]) => COLOR_PER_CATEGORY[c]);
-item.append("span").text(([c]) => c);
+// single-select state: one category, then optionally one of its tags
+let currentCat = null; // category opened from a tesis or the legend, or null
+let lockedTag = null;  // tag cluster clicked in the legend while a category is open, or null
+
+function renderLegend(cat) {
+    const filas = cat == null ? filasCategorias : filasTags(cat);
+    const total = d3.sum(filas, r => r.count);
+
+    // title / breadcrumb
+    const titulo = d3.select(".legend-title").html("");
+    if (cat == null) {
+        titulo.append("span").text("Main topics");
+    } else {
+        titulo.append("button").attr("type", "button").attr("class", "crumb")
+            .text("Main topics")
+            .on("click", event => { event.stopPropagation(); close(); });
+        titulo.append("span").attr("class", "crumb-sep").text("›");
+        titulo.append("span").text(cat);
+    }
+    titulo.append("span").attr("class", "legend-total").text(`${fmt(total)} tesis`);
+
+    const legend = d3.select("#legend").html("");
+
+    legend.append("div").attr("class", "share-bar")
+        .selectAll("div")
+        .data(filas)
+        .join("div")
+        .attr("class", "seg")
+        .style("flex-grow", r => r.count)
+        .style("background", r => r.fill)
+        .attr("title", r => `${r.label}: ${fmt(r.count)} (${d3.format(".0%")(r.count / total)})`)
+        .on("mouseenter", (event, r) => focusKey(r.key))
+        .on("mouseleave", () => focusKey(null))
+        .on("click", (event, r) => selectKey(r.key));
+
+    const row = legend.append("div").attr("class", "legend-key")
+        .selectAll("div")
+        .data(filas)
+        .join("div")
+        .attr("class", "key-row")
+        .attr("title", r => r.label)
+        .on("mouseenter", (event, r) => focusKey(r.key))
+        .on("mouseleave", () => focusKey(null))
+        .on("click", (event, r) => selectKey(r.key));
+
+    row.append("span").attr("class", "swatch").style("background", r => r.fill);
+    row.append("span").attr("class", "key-label").text(r => r.label);
+    row.append("span").attr("class", "key-count").text(r => fmt(r.count));
+}
+
+renderLegend(null);
 
 const esTop = d => d.tema.es_top;
 
@@ -119,6 +189,58 @@ const labels = capa.append("g")
     .attr("y", ([, c]) => c[1])
     .attr("text-anchor", "middle")
     .attr("class", "map-label");
+
+// paint the map. `cat`: selected category (others grayed, its tags shaded) or null.
+// `focus`: legend item being hovered — a category when cat is null, a tag cluster otherwise
+function paintPoints(cat, focus = null) {
+    const enFoco = p => focus == null || (cat == null ? p.tema.category === focus : p.cluster === focus);
+
+    points
+        .attr("fill", p =>
+            cat == null ? (enFoco(p) ? color(p) : GRIS)
+                : p.tema.category === cat ? tagColor(p) : GRIS)
+        .attr("fill-opacity", p => {
+            if (cat == null) return focus == null ? opacity(p) : enFoco(p) ? 0.9 : 0.12;
+            if (p.tema.category !== cat) return 0.15;
+            return enFoco(p) ? 0.9 : 0.2;
+        });
+
+    labels.style("opacity", ([cl]) => {
+        const t = temaPorCluster.get(cl);
+        const visible = cat == null
+            ? focus == null || t.category === focus
+            : t.category === cat && (focus == null || cl === focus);
+        return visible ? 1 : 0.2;
+    });
+}
+
+// hovering a legend segment or row previews it on the map and dims the other legend items;
+// with no hover (key = null) the view falls back to the locked tag, if any
+function focusKey(key) {
+    const activo = key ?? lockedTag;
+    paintPoints(currentCat, activo);
+    d3.selectAll("#legend .seg, #legend .key-row")
+        .classed("is-dim", r => activo != null && r.key !== activo)
+        .classed("is-selected", r => lockedTag != null && r.key === lockedTag);
+}
+
+// clicking a legend item: a category opens it; a tag toggles the lock on it
+function selectKey(key) {
+    if (currentCat == null) {
+        highlightCategory(key);
+    } else {
+        lockedTag = lockedTag === key ? null : key;
+        focusKey(key);
+    }
+}
+
+// gray out every category except `cat` and shade its tags; null restores the default view
+function highlightCategory(cat) {
+    currentCat = cat;
+    lockedTag = null;
+    paintPoints(cat);
+    renderLegend(cat);
+}
 
 const zoom = d3.zoom()
     .scaleExtent([0.8, 20])
@@ -168,8 +290,9 @@ function showTesis(d) {
     anillo.selectAll("circle")
         .attr("cx", x(d.umap_x))
         .attr("cy", y(d.umap_y));
-    ring.attr("stroke", color(d));
+    ring.attr("stroke", tagColor(d));
     sizeRing();
+    highlightCategory(d.tema.category);
 
     const panel = d3.select("#detail").html("");
 
@@ -177,7 +300,7 @@ function showTesis(d) {
         .text(`${d.numero_tesis} · Registro ${d.tesis_id}`);
     panel.append("h2").text(d.rubro);
     panel.append("p").attr("class", "chip")
-        .style("--cat", COLOR_PER_CATEGORY[d.tema.category] ?? "#dde0e5")
+        .style("--cat", tagColor(d))
         .text(`${d.tema.category} · ${d.tema.tag}`);
 
     const dl = panel.append("dl");
@@ -211,6 +334,7 @@ function showTesis(d) {
 function close() {
     selection = null;
     anillo.style("display", "none");
+    highlightCategory(null);
     d3.select("#detail").html("");
 }
 
