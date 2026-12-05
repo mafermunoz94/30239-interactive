@@ -90,7 +90,9 @@ const points = capa.append("g")
     .attr("fill-opacity", opacity)
     .on("mouseenter", (event, d) => {
         tooltip.attr("hidden", null)
-            .html(`<strong>${d.tema.category}</strong><br>${d.tema.tag} · ${d.epoca} · ${d.anio}`);
+            .style("--cat", tagColor(d))
+            .html(`<strong>${d.rubro}</strong><span class="tt-meta">${d.tema.category} · ${d.tema.tag} · ${d.epoca} · ${d.anio}</span>`);
+        //   .html(`< strong > ${ d.tema.category }</strong > <br>${d.tema.tag} · ${d.epoca} · ${d.anio}`);
         d3.select(event.currentTarget).attr("r", pointR() * hoverScale);
     })
     .on("mousemove", (event) => {

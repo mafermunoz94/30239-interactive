@@ -34,29 +34,44 @@ header {
     margin: 0 0 12px;
 }
 
+/* the header and intro scroll past once; the explorer below is exactly one screen tall,
+   so the legend and panel stay put and only the map pans/zooms */
+html {
+    scroll-snap-type: y proximity;
+}
+
 .layout {
     display: flex;
     gap: 24px;
-    padding: 24px;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 16px 24px;
+    scroll-snap-align: start;
 }
 
 .mapa_column {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 /* ---------- Map ---------- */
 
+/* the map takes whatever height the legend leaves */
 #map {
     flex: 1;
     min-width: 0;
+    min-height: 0;
     position: relative;
 }
 
+/* viewBox + the default preserveAspectRatio ("meet") keep the whole map visible in the box */
 #map svg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
 }
 
 .map-label {
@@ -102,11 +117,28 @@ header {
     pointer-events: none;
     max-width: 240px;
     padding: 8px 10px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 12px;
     line-height: 1.4;
-    background: var(--ink);
-    color: white;
+    /* same look as the .chip in the detail panel, in the point's tag colour */
+    background: color-mix(in srgb, var(--cat) 18%, white);
+    border-left: 4px solid var(--cat);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+
+#tooltip strong {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+#tooltip .tt-meta {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 /* ---------- Legend ---------- */
@@ -172,10 +204,17 @@ header {
 }
 
 /* key: compact grid of swatch · name · count */
+/* fixed height (fits the longest tag list, ~4 rows) so the map doesn't resize when the
+   legend switches between categories and tags; scrolls if a narrow screen needs more rows */
 .legend-key {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    align-content: start;
     gap: 2px 20px;
+    height: 92px;
+    overflow-y: auto;
+    margin: 0 -6px;
+    padding: 0 6px;
 }
 
 .key-row {
@@ -242,9 +281,7 @@ header {
 #detail {
     flex: 0 0 360px;
     align-self: flex-start;
-    position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 48px);
+    max-height: 100%;
     overflow-y: auto;
     box-sizing: border-box;
     padding: 20px;
@@ -388,4 +425,31 @@ header {
     color: var(--muted);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
+}
+/* ---------- Narrow screens ---------- */
+
+/* a one-screen app doesn't fit a phone: stack map and panel and let the page scroll */
+@media (max-width: 900px) {
+    html {
+        scroll-snap-type: none;
+    }
+
+    .layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    #map svg {
+        height: auto;
+    }
+
+    .legend-key {
+        height: auto;
+    }
+
+    #detail {
+        flex-basis: auto;
+        align-self: stretch;
+        max-height: none;
+    }
 }
