@@ -1,2 +1,3 @@
 *.csv
 *.parquet
+!data/database_export/cluster_assignments.parquet
