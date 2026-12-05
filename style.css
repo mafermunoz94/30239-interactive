@@ -77,6 +77,26 @@ header {
     stroke: white;
 }
 
+/* similar tesis: neighbor rings reuse .anillo-halo / .anillo-ring */
+.similares {
+    fill: none;
+    pointer-events: none;
+}
+
+.linea-sim {
+    stroke: var(--muted);
+    stroke-opacity: 0.45;
+}
+
+.linea-sim.is-hover {
+    stroke: var(--ink);
+    stroke-opacity: 1;
+}
+
+.vecino.is-hover .anillo-ring {
+    stroke: var(--ink);
+}
+
 #tooltip {
     position: absolute;
     pointer-events: none;
@@ -313,12 +333,59 @@ header {
 }
 
 #ver-similares {
+    display: block;
+    margin: 0 0 16px;
     padding: 6px 12px;
     font: inherit;
     font-size: 13px;
 }
 
-#ver-similares:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+#ver-similares:hover {
+    border-color: var(--muted);
+}
+
+/* ---------- Similar tesis list ---------- */
+
+#similares-list {
+    list-style: none;
+    margin: -4px 0 16px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+#similares-list li {
+    display: flex;
+    gap: 8px;
+    margin: 0 -6px;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#similares-list li:hover {
+    background: var(--line);
+}
+
+#similares-list .swatch {
+    margin-top: 3px;
+}
+
+#similares-list p {
+    margin: 0;
+}
+
+.sim-rubro {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+#similares-list .sim-meta {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
 }

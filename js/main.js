@@ -217,6 +217,7 @@ function paintPoints(cat, focus = null) {
 // hovering a legend segment or row previews it on the map and dims the other legend items;
 // with no hover (key = null) the view falls back to the locked tag, if any
 function focusKey(key) {
+    if (similarOn) return; // the similar-tesis view owns the map paint
     const activo = key ?? lockedTag;
     paintPoints(currentCat, activo);
     d3.selectAll("#legend .seg, #legend .key-row")
@@ -226,6 +227,7 @@ function focusKey(key) {
 
 // clicking a legend item: a category opens it; a tag toggles the lock on it
 function selectKey(key) {
+    if (similarOn) clearSimilar();
     if (currentCat == null) {
         highlightCategory(key);
     } else {
@@ -250,6 +252,7 @@ const zoom = d3.zoom()
         capa.attr("transform", transform);
         points.attr("r", pointR());
         sizeRing();
+        sizeSimilar();
         labels.style("font-size", `${12 / transform.k}px`)
             .style("stroke-width", `${3 / transform.k}px`);
     });
@@ -270,6 +273,17 @@ const loadText = id => {
     return text.get(id);
 };
 
+// similar tesis: each tesis carries its 10 nearest neighbors as [tesis_id, similarity]
+const SHOW_LINES = true; // set to false to keep only the neighbor rings
+const porId = new Map(tesis.map(d => [d.tesis_id, d]));
+const vecinos = d => d.neighbors.map(([id, score]) => ({ d: porId.get(id), score }));
+let similarOn = false; // sticky: while on, every new selection shows its own neighbors
+
+// neighbor lines + rings, created before the selection ring so they sit under it
+const capaSim = capa.append("g").attr("class", "similares").style("display", "none");
+const lineasSim = capaSim.append("g");
+const anillosSim = capaSim.append("g");
+
 // selection ring: a white halo behind a ring in the category colour,
 // sized like the points so it stays proportional at any zoom level
 const anillo = capa.append("g").attr("class", "anillo").style("display", "none");
@@ -280,6 +294,103 @@ function sizeRing() {
     anillo.selectAll("circle").attr("r", pointR() * 2);
     halo.attr("stroke-width", 2 / zoomK);
     ring.attr("stroke-width", 1 / zoomK);
+}
+
+// neighbor rings are a bit smaller than the selection ring to keep the hierarchy
+function sizeSimilar() {
+    anillosSim.selectAll("circle").attr("r", pointR() * 1.6);
+    anillosSim.selectAll(".anillo-halo").attr("stroke-width", 1.5 / zoomK);
+    anillosSim.selectAll(".anillo-ring").attr("stroke-width", 0.75 / zoomK);
+    lineasSim.selectAll("line").attr("stroke-width", 0.6 / zoomK);
+}
+
+// zoom so every tesis in `ds` fits, with a margin around them
+function zoomToFit(ds) {
+    const [ax, bx] = d3.extent(ds, p => x(p.umap_x));
+    const [ay, by] = d3.extent(ds, p => y(p.umap_y));
+    const m = 60;
+    const k = Math.max(0.8, Math.min(12,
+        (width - 2 * m) / (bx - ax || 1),
+        (height - 2 * m) / (by - ay || 1)));
+    const t = d3.zoomIdentity
+        .translate(width / 2, height / 2)
+        .scale(k)
+        .translate(-(ax + bx) / 2, -(ay + by) / 2);
+    svg.transition().duration(750).call(zoom.transform, t);
+}
+
+// fade the map except `d` and its neighbors, ring them, link them and zoom to fit
+function drawSimilar(d) {
+    const vs = vecinos(d);
+    const ids = new Set([d.tesis_id, ...vs.map(v => v.d.tesis_id)]);
+
+    points
+        .attr("fill", p => ids.has(p.tesis_id) ? tagColor(p) : GRIS)
+        .attr("fill-opacity", p => ids.has(p.tesis_id) ? 1 : 0.08);
+    labels.style("opacity", 0.15);
+
+    const sx = x(d.umap_x), sy = y(d.umap_y);
+    lineasSim.selectAll("line")
+        .data(SHOW_LINES ? vs : [], v => v.d.tesis_id)
+        .join("line")
+        .attr("class", "linea-sim")
+        .attr("x1", sx).attr("y1", sy)
+        .attr("x2", v => x(v.d.umap_x))
+        .attr("y2", v => y(v.d.umap_y));
+
+    const rings = anillosSim.selectAll("g.vecino")
+        .data(vs, v => v.d.tesis_id)
+        .join(enter => {
+            const g = enter.append("g").attr("class", "vecino");
+            g.append("circle").attr("class", "anillo-halo");
+            g.append("circle").attr("class", "anillo-ring");
+            return g;
+        })
+        .attr("transform", v => `translate(${x(v.d.umap_x)},${y(v.d.umap_y)})`);
+    rings.select(".anillo-ring").attr("stroke", v => tagColor(v.d));
+
+    capaSim.style("display", null);
+    sizeSimilar();
+    zoomToFit([d, ...vs.map(v => v.d)]);
+}
+
+// hovering a row in the list highlights that neighbor's ring and line on the map
+function hoverSimilar(t) {
+    anillosSim.selectAll("g.vecino").classed("is-hover", v => v.d === t);
+    lineasSim.selectAll("line").classed("is-hover", v => v.d === t);
+}
+
+function renderSimilarList(d) {
+    const fmtScore = d3.format(".2f");
+    const li = d3.select("#similares-list").attr("hidden", null).html("")
+        .selectAll("li")
+        .data(vecinos(d))
+        .join("li")
+        .on("mouseenter", (event, v) => hoverSimilar(v.d))
+        .on("mouseleave", () => hoverSimilar(null))
+        .on("click", (event, v) => showTesis(v.d));
+
+    li.append("span").attr("class", "swatch").style("background", v => tagColor(v.d));
+    const body = li.append("div");
+    body.append("p").attr("class", "sim-rubro").text(v => v.d.rubro);
+    body.append("p").attr("class", "sim-meta")
+        .text(v => `${v.d.numero_tesis} · ${v.d.anio} · similarity ${fmtScore(v.score)}`);
+}
+
+function enableSimilar(d) {
+    similarOn = true;
+    d3.select("#ver-similares").text("Hide similar tesis");
+    drawSimilar(d);
+    renderSimilarList(d);
+}
+
+// back to the single-selection view (the selection itself is kept)
+function clearSimilar() {
+    similarOn = false;
+    capaSim.style("display", "none");
+    d3.select("#ver-similares").text("See similar tesis");
+    d3.select("#similares-list").attr("hidden", true).html("");
+    paintPoints(currentCat, lockedTag);
 }
 
 
@@ -303,12 +414,17 @@ function showTesis(d) {
         .style("--cat", tagColor(d))
         .text(`${d.tema.category} · ${d.tema.tag}`);
 
+    panel.append("button").attr("id", "ver-similares").attr("type", "button")
+        .text(similarOn ? "Hide similar tesis" : "See similar tesis")
+        .on("click", () => similarOn ? clearSimilar() : enableSimilar(d));
+    panel.append("ol").attr("id", "similares-list").attr("hidden", true);
+
     const dl = panel.append("dl");
     const filas = [
         ["Época", d.epoca],
         ["Año", d.anio],
         ["Organo jurisdiccional", d.organo_juris],
-        ["Tipo", d.tipo],
+        ["Tipo", d.tipo_tesis],
         ["Ponente", d.ponentes_nombres.join(", ") || "-"],
     ];
 
@@ -327,11 +443,12 @@ function showTesis(d) {
         .attr("target", "_blank").attr("rel", "noopener")
         .text("Open source");
 
-    panel.append("button").attr("id", "ver-similares").property("disabled", true).text("See similar tesis");
-
+    document.querySelector("#detail").scrollTop = 0;
+    if (similarOn) enableSimilar(d);
 }
 
 function close() {
+    if (similarOn) clearSimilar();
     selection = null;
     anillo.style("display", "none");
     highlightCategory(null);
@@ -345,7 +462,8 @@ points.on("click", (event, d) => {
 
 svg.on("click", close);
 d3.select(window).on("keydown", event => {
-    if (event.key === "Escape")
-        close();
+    if (event.key !== "Escape") return;
+    if (similarOn) clearSimilar(); // first Esc leaves the similar view, second closes the panel
+    else close();
 });
 
