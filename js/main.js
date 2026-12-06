@@ -138,9 +138,7 @@ const points = capa.append("g")
         d3.select(event.currentTarget).attr("r", pointR());
     });
 
-// legend: a share bar (segment width = number of tesis) plus a key grid.
-// No selection: one row per main category. With a selected tesis: a breadcrumb
-// "Main topics › <category>" and one row per tag of that category, in its shade.
+// topics data: one row per main category, and per tag of a category (in its shade)
 const GRIS = "#dde0e5";
 const fmt = d3.format(",");
 
@@ -158,66 +156,142 @@ const filasTags = cat =>
         .map(([cl, n]) => ({ key: cl, label: temaPorCluster.get(cl).tag, count: n, fill: TAG_COLOR.get(cl) }));
 
 // single-select state: one category, then optionally one of its tags
-let currentCat = null; // category opened from a tesis or the legend, or null
-let lockedTag = null;  // tag cluster clicked in the legend while a category is open, or null
+let currentCat = null; // category opened from a tesis or the topics aside, or null
+let lockedTag = null;  // tag cluster clicked in the aside while a category is open, or null
 
-// after opening a category, the tag row that lands under the cursor must not preview
-// until the mouse leaves it, so the tag list starts as a clean slate
-let landing = null;
+const maxCat = d3.max(filasCategorias, r => r.count);
 
-const legendEvents = sel => sel
-    .on("mouseenter", (event, r) => { if (event.currentTarget !== landing) focusKey(r.key); })
-    .on("mouseleave", event => {
-        if (event.currentTarget === landing) landing = null;
-        focusKey(null);
-    })
-    .on("click", (event, r) => selectKey(r.key, event));
-
-function renderLegend(cat) {
-    const filas = cat == null ? filasCategorias : filasTags(cat);
-    const total = d3.sum(filas, r => r.count);
-
-    // title / breadcrumb
-    const titulo = d3.select(".legend-title").html("");
-    if (cat == null) {
-        titulo.append("span").text("Main topics");
-    } else {
-        titulo.append("button").attr("type", "button").attr("class", "crumb")
-            .text("Main topics")
-            .on("click", event => { event.stopPropagation(); close(); resetZoom(); });
-        titulo.append("span").attr("class", "crumb-sep").text("›");
-        titulo.append("button").attr("type", "button").attr("class", "crumb crumb-current")
-            .text(cat)
-            .on("click", event => { event.stopPropagation(); backToCategory(); });
-    }
-    titulo.append("span").attr("class", "legend-total").text(`${fmt(total)} tesis`);
-
-    const legend = d3.select("#legend").html("");
-
-    legend.append("div").attr("class", "share-bar")
-        .selectAll("div")
-        .data(filas)
-        .join("div")
-        .attr("class", "seg")
-        .style("flex-grow", r => r.count)
-        .style("background", r => r.fill)
-        .attr("title", r => `${r.label}: ${fmt(r.count)} (${d3.format(".0%")(r.count / total)})`)
-        .call(legendEvents);
-
-    const row = legend.append("div").attr("class", "legend-key")
-        .selectAll("div")
-        .data(filas)
-        .join("div")
-        .attr("class", "key-row")
-        .attr("title", r => r.label)
-        .call(legendEvents);
-
-    row.append("span").attr("class", "swatch").style("background", r => r.fill);
-    row.append("span").attr("class", "key-label").text(r => r.label);
-    row.append("span").attr("class", "key-count").text(r => fmt(r.count));
+// one row: swatch · name · count (· chevron), with a thin share bar under the name
+function topicRow(sel, maxCount, chevron) {
+    sel.style("--fill", r => r.fill)
+        .attr("title", r => `${r.label}: ${fmt(r.count)} tesis`);
+    sel.append("span").attr("class", "swatch").style("background", r => r.fill);
+    sel.append("span").attr("class", "topic-label").text(r => r.label);
+    sel.append("span").attr("class", "topic-count").text(r => fmt(r.count));
+    sel.append("span").attr("class", "chevron").text(chevron);
+    sel.append("span").attr("class", "topic-share")
+        .append("span").style("width", r => `${(100 * r.count) / maxCount}%`);
 }
 
-renderLegend(null);
+// topics aside: one row per category; the open category drops down its tags.
+// Hover previews on the map; clicks are handled by clickCategory / clickTag
+function renderTopics() {
+    const aside = d3.select("#topics").html("");
+    const head = aside.append("div").attr("class", "topics-head");
+    head.append("span").text("Topics");
+    head.append("span").attr("class", "topics-total").text(`${fmt(tesis.length)} tesis`);
+
+    const cats = aside.append("ul").attr("class", "topics-list")
+        .selectAll("li")
+        .data(filasCategorias)
+        .join("li")
+        .attr("class", "topic-cat")
+        .style("--open", r => r.fill)
+        .classed("is-open", r => r.key === currentCat);
+
+    cats.append("div").attr("class", "topic-row cat-row")
+        .each(function (r) {
+            const conTags = filasTags(r.key).length > 1;
+            topicRow(d3.select(this), maxCat, conTags ? (r.key === currentCat ? "▾" : "▸") : "");
+        })
+        .on("mouseenter", (event, r) => { if (currentCat == null) focusKey(r.key); })
+        .on("mouseleave", () => focusKey(null))
+        .on("click", (event, r) => clickCategory(r.key));
+
+    // tags of the open category (Sin tema has a single tag, so no dropdown)
+    const abierta = cats.filter(r => r.key === currentCat);
+    if (!abierta.empty() && filasTags(currentCat).length > 1) {
+        const tags = filasTags(currentCat);
+        const maxTag = d3.max(tags, r => r.count);
+        abierta.append("ul").attr("class", "topic-tags")
+            .selectAll("li")
+            .data(tags)
+            .join("li")
+            .attr("class", "topic-tag")
+            .append("div")
+            .attr("class", "topic-row tag-row")
+            .call(topicRow, maxTag, "")
+            .on("mouseenter", (event, r) => focusKey(r.key))
+            .on("mouseleave", () => focusKey(null))
+            .on("click", (event, r) => clickTag(r.key));
+    }
+
+    updateTopicRows(lockedTag);
+    renderTagList();
+    scrollToOpen();
+}
+
+// tesis of a tag, most representative first: closest to the middle of the tag's points
+const ordenTag = new Map();
+function tesisDeTag(cl) {
+    if (!ordenTag.has(cl)) {
+        const [cx, cy] = centroUmap.get(cl);
+        ordenTag.set(cl, d3.sort(tesis.filter(p => p.cluster === cl),
+            p => Math.hypot(p.umap_x - cx, p.umap_y - cy)));
+    }
+    return ordenTag.get(cl);
+}
+
+const PAGE = 10;
+let shownTesis = PAGE; // how many tesis of the locked tag are listed; back to PAGE on a new lock
+
+// list of the locked tag's tesis, under its row in the aside, with "Show more" at the end
+function renderTagList() {
+    d3.selectAll("#topics .tag-tesis").remove();
+    if (lockedTag == null) return;
+    const li = d3.selectAll("#topics .topic-tag").filter(r => r.key === lockedTag);
+    if (li.empty()) return;
+
+    const orden = tesisDeTag(lockedTag);
+    const ul = li.append("ul").attr("class", "tag-tesis")
+        .style("--fill", TAG_COLOR.get(lockedTag));
+
+    const items = ul.selectAll("li.tesis-item")
+        .data(orden.slice(0, shownTesis))
+        .join("li")
+        .attr("class", "tesis-item")
+        .on("mouseenter", (event, d) => previewRing(d))
+        .on("mouseleave", () => previewRing(null))
+        .on("click", (event, d) => showTesis(d));
+    items.append("p").attr("class", "tesis-rubro").text(d => d.rubro);
+    items.append("p").attr("class", "tesis-meta").text(d => `${d.numero_tesis} · ${d.anio}`);
+    markSelected();
+
+    const resto = orden.length - shownTesis;
+    if (resto > 0) {
+        ul.append("li").append("button")
+            .attr("type", "button")
+            .attr("class", "tesis-more")
+            .text(`Show ${Math.min(PAGE, resto)} more (${fmt(resto)} remaining)`)
+            .on("click", () => { shownTesis += PAGE; renderTagList(); });
+    }
+}
+
+// mark the selected tesis in the tag list, if it is listed
+function markSelected() {
+    d3.selectAll("#topics .tesis-item").classed("is-selected", d => d === selection);
+}
+
+// keep the open category visible inside the aside (without scrolling the page)
+function scrollToOpen() {
+    const box = document.querySelector("#topics");
+    const el = box.querySelector(".topic-cat.is-open");
+    if (!el) return;
+    const top = el.offsetTop - box.offsetTop;
+    if (top < box.scrollTop || top + el.offsetHeight > box.scrollTop + box.clientHeight)
+        box.scrollTop = top - 8;
+}
+
+// dim the rows that aren't in focus and mark the locked tag
+function updateTopicRows(activo) {
+    d3.selectAll("#topics .cat-row").classed("is-dim", r =>
+        currentCat == null ? activo != null && r.key !== activo : r.key !== currentCat);
+    d3.selectAll("#topics .tag-row")
+        .classed("is-dim", r => activo != null && r.key !== activo)
+        .classed("is-selected", r => r.key === lockedTag);
+}
+
+renderTopics();
 
 const esTop = d => d.tema.es_top;
 
@@ -275,44 +349,54 @@ function paintPoints(cat, focus = null) {
     });
 }
 
-// hovering a legend segment or row previews it on the map and dims the other legend items;
+// hovering a row in the aside previews it on the map and dims the other rows;
 // with no hover (key = null) the view falls back to the locked tag, if any
 function focusKey(key) {
     if (similarOn) return; // the similar-tesis view owns the map paint
     const activo = key ?? lockedTag;
     paintPoints(currentCat, activo);
-    d3.selectAll("#legend .seg, #legend .key-row")
-        .classed("is-dim", r => activo != null && r.key !== activo)
-        .classed("is-selected", r => lockedTag != null && r.key === lockedTag);
+    updateTopicRows(activo);
 }
 
 const puntosCategoria = cat => tesis.filter(p => p.tema.category === cat);
 const puntosTag = cl => tesis.filter(p => p.cluster === cl);
 
-// clicking a legend item: a category opens it and zooms to its area; a tag toggles the
-// lock on it and zooms to where most of its points are (unlocking zooms back to the category)
-function selectKey(key, event) {
-    if (similarOn) clearSimilar();
-    if (currentCat == null) {
-        highlightCategory(key);
-        zoomToFit(puntosCategoria(key), 0.05);
-        landing = event
-            ? document.elementFromPoint(event.clientX, event.clientY)?.closest(".seg, .key-row") ?? null
-            : null;
+// clicking a category: opens it (closing any other) and zooms to its area.
+// Clicking the open one goes up a level: unlocks the tag, or with none locked closes it
+function clickCategory(cat) {
+    if (cat !== currentCat) {
+        if (similarOn) clearSimilar();
+        highlightCategory(cat);
+        zoomToFit(puntosCategoria(cat), 0.05);
+    } else if (lockedTag != null) {
+        backToCategory();
     } else {
-        lockedTag = lockedTag === key ? null : key;
-        focusKey(key);
-        zoomToFit(lockedTag != null ? puntosTag(lockedTag) : puntosCategoria(currentCat),
-            lockedTag != null ? 0.1 : 0.05);
+        close();
+        resetZoom();
     }
 }
 
-// breadcrumb category: drop the tag lock, show all the category's tags again and zoom back to it
+// clicking a tag toggles the lock on it and zooms to where most of its points are
+// (unlocking zooms back to the category)
+function clickTag(cl) {
+    if (similarOn) clearSimilar();
+    lockedTag = lockedTag === cl ? null : cl;
+    shownTesis = PAGE;
+    previewRing(null);
+    focusKey(cl);
+    renderTagList();
+    zoomToFit(lockedTag != null ? puntosTag(lockedTag) : puntosCategoria(currentCat),
+        lockedTag != null ? 0.1 : 0.05);
+}
+
+// drop the tag lock, show all the category's tags again and zoom back to it
 function backToCategory() {
     if (currentCat == null) return;
     if (similarOn) clearSimilar();
     lockedTag = null;
+    previewRing(null);
     focusKey(null);
+    renderTagList();
     zoomToFit(puntosCategoria(currentCat), 0.05);
 }
 
@@ -320,8 +404,9 @@ function backToCategory() {
 function highlightCategory(cat) {
     currentCat = cat;
     lockedTag = null;
+    previewRing(null); // its list item may vanish before mouseleave fires
     paintPoints(cat);
-    renderLegend(cat);
+    renderTopics();
 }
 
 const zoom = d3.zoom()
@@ -377,10 +462,29 @@ const anillo = capa.append("g").attr("class", "anillo").style("display", "none")
 const halo = anillo.append("circle").attr("class", "anillo-halo");
 const ring = anillo.append("circle").attr("class", "anillo-ring");
 
+// temporary ring while hovering a tesis in the tag list, so you see where it sits
+const anilloPreview = capa.append("g").attr("class", "anillo").style("display", "none");
+anilloPreview.append("circle").attr("class", "anillo-halo");
+const ringPreview = anilloPreview.append("circle").attr("class", "anillo-ring");
+
+function previewRing(d) {
+    if (d == null) {
+        anilloPreview.style("display", "none");
+        return;
+    }
+    anilloPreview.style("display", null)
+        .selectAll("circle").attr("cx", x(d.umap_x)).attr("cy", y(d.umap_y));
+    ringPreview.attr("stroke", "#15181e"); // --ink (CSS variables don't work in SVG attributes)
+    sizeRing();
+}
+
 function sizeRing() {
     anillo.selectAll("circle").attr("r", pointR() * 2);
     halo.attr("stroke-width", 2 / zoomK);
     ring.attr("stroke-width", 1 / zoomK);
+    anilloPreview.selectAll("circle").attr("r", pointR() * 2.4);
+    anilloPreview.select(".anillo-halo").attr("stroke-width", 2 / zoomK);
+    ringPreview.attr("stroke-width", 1.2 / zoomK);
 }
 
 // name of the focused tag, written over the middle of its points (median, so outliers don't pull it away)
@@ -519,7 +623,10 @@ function showTesis(d) {
         .attr("cy", y(d.umap_y));
     ring.attr("stroke", tagColor(d));
     sizeRing();
-    highlightCategory(d.tema.category);
+    previewRing(null);
+    // a tesis of the locked tag keeps the tag locked (and its list open); any other opens its category
+    if (d.tema.category === currentCat && d.cluster === lockedTag) markSelected();
+    else highlightCategory(d.tema.category);
 
     const panel = d3.select("#detail").html("");
 
