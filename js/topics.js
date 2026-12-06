@@ -33,7 +33,7 @@ function topicRow(sel, maxCount, chevron) {
 // topics aside: one row per category; the open category drops down its tags.
 // Hover previews on the map; clicks are handled by clickCategory / clickTag
 export function renderTopics() {
-    const aside = d3.select("#topics-body").html(""); // the lookup form above it is static
+    const aside = d3.select("#topics-body").html(""); // the lookup section below it is static
     const head = aside.append("div").attr("class", "topics-head");
     head.append("span").text(tr("topics.title"));
     head.append("span").attr("class", "topics-total").text(tr("topics.total", fmt(tesis.length)));

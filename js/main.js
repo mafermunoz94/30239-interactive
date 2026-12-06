@@ -30,6 +30,15 @@ d3.select("#reset-view").on("click", event => {
     resetZoom();
 });
 
+// lookup section opens and closes from its title; opening puts the cursor in the box
+const lookupToggle = d3.select("#lookup-toggle").on("click", () => {
+    const open = lookupToggle.attr("aria-expanded") !== "true";
+    lookupToggle.attr("aria-expanded", open);
+    lookupToggle.select(".chevron").text(open ? "▾" : "▸");
+    d3.select("#lookup").attr("hidden", open ? null : true);
+    if (open) d3.select("#lookup-input").node().focus();
+});
+
 // lookup by Registro (tesis_id): exact match opens the tesis and zooms the map to it
 d3.select("#lookup").on("submit", event => {
     event.preventDefault();

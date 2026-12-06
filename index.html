@@ -7,6 +7,7 @@
     <title>Tesis · SCJN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Import roboto font -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +16,7 @@
     <header>
         <div class="header-titles">
             <h1 data-i18n="header.title">What does Mexico's Supreme Court talk about?</h1>
-            <h2 data-il8n="header.subtitle">A map of the tesis emitted between 2011 and 2026</h2>
+            <h2 data-i18n="header.subtitle">A map of the tesis emitted between 2011 and 2026</h2>
         </div>
         <div class="header-actions">
             <div class="lang-toggle" role="group" data-i18n-aria="header.lang" aria-label="Language">
@@ -68,17 +69,26 @@
     <main>
         <div class="layout">
             <aside id="topics">
-                <!-- lookup by Registro (tesis_id), exact match -->
-                <form id="lookup" autocomplete="off">
-                    <label for="lookup-input" data-i18n="lookup.label">Find a tesis</label>
-                    <div class="lookup-row">
-                        <input id="lookup-input" type="text" inputmode="numeric" placeholder="Registro, e.g. 2011536"
-                            data-i18n-placeholder="lookup.placeholder" aria-describedby="lookup-msg">
-                        <button type="submit" data-i18n="lookup.go">Go</button>
-                    </div>
-                    <p id="lookup-msg" role="status" hidden></p>
-                </form>
                 <div id="topics-body"></div>
+                <!-- lookup by Registro (tesis_id), exact match; collapsed by default, pinned under the topics -->
+                <section id="lookup-section">
+                    <h3>
+                        <button id="lookup-toggle" class="other-starts-toggle" type="button"
+                            aria-expanded="false" aria-controls="lookup">
+                            <span class="chevron">▸</span>
+                            <span data-i18n="lookup.label">Search by Registro number</span>
+                        </button>
+                    </h3>
+                    <form id="lookup" autocomplete="off" hidden>
+                        <div class="lookup-row">
+                            <input id="lookup-input" type="text" inputmode="numeric" placeholder="e.g. 2011536"
+                                data-i18n-placeholder="lookup.placeholder" data-i18n-aria="lookup.label"
+                                aria-label="Search by Registro number" aria-describedby="lookup-msg">
+                            <button type="submit" data-i18n="lookup.go">Go</button>
+                        </div>
+                        <p id="lookup-msg" role="status" hidden></p>
+                    </form>
+                </section>
             </aside>
             <div class="map-column">
                 <div id="map">
