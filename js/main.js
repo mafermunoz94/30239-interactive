@@ -29,8 +29,8 @@ const y = d3.scaleLinear().domain([y0, y1]).range([pad + k * (y1 - y0),
 
 // color definition
 const COLOR_PER_CATEGORY = {
-    "Derechos humanos": "#4e79a7",
-    "Penal": "#e15759",
+    "Derechos humanos": "#e15759",
+    "Penal": "#4e79a7",
     "Civil": "#f28e2b",
     "Laboral": "#59a14f",
     "Fiscal": "#edc948",
@@ -146,8 +146,10 @@ const fmt = d3.format(",");
 
 const conteo = d3.rollups(tesis, v => v.length, d => d.tema.category)
     .sort((a, b) => d3.descending(a[1], b[1]));
-const filasCategorias = conteo.filter(([c]) => c !== "Sin tema")
-    .concat(conteo.filter(([c]) => c === "Sin tema"))
+// substantive topics by size, then the non-substantive ones: Procesal, then Sin tema
+const AL_FINAL = ["Procesal", "Sin tema"];
+const filasCategorias = conteo.filter(([c]) => !AL_FINAL.includes(c))
+    .concat(AL_FINAL.map(c => conteo.find(([k]) => k === c)).filter(Boolean))
     .map(([c, n]) => ({ key: c, label: c, count: n, fill: COLOR_PER_CATEGORY[c] ?? GRIS }));
 
 const filasTags = cat =>

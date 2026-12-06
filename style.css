@@ -140,7 +140,6 @@ html {
 #tooltip strong {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
     overflow: hidden;
 }
 
@@ -431,12 +430,18 @@ html {
     line-height: 1.35;
 }
 
+/* hovering a row shows its full rubro in place */
+#similares-list li:hover .sim-rubro {
+    -webkit-line-clamp: unset;
+}
+
 #similares-list .sim-meta {
     margin-top: 2px;
     color: var(--muted);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
 }
+
 /* ---------- Narrow screens ---------- */
 
 /* a one-screen app doesn't fit a phone: stack map and panel and let the page scroll */
