@@ -603,7 +603,7 @@ main {
 /* ---------- Detail panel ---------- */
 
 #detail {
-    flex: 0 0 360px;
+    flex: 0 0 400px;
     padding: 20px;
     font-size: 14px;
 }
