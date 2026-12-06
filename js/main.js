@@ -44,19 +44,51 @@ const COLOR_PER_CATEGORY = {
 
 const color = d => COLOR_PER_CATEGORY[d.tema.category] ?? "#dde0e5";
 
-// one shade per tag within each category: biggest tag = deepest/most saturated,
-// smallest = palest. Saturation and lightness vary together so shades stay distinct
+// one shade per tag within each category, all in the category's hue (deep → pale).
+// Shades are assigned by map position, not size: each tag takes the free spot on the
+// ramp farthest from its nearest already-coloured neighbors, so adjacent tags contrast
 const TAG_COLOR = new Map();
+const centroUmap = new Map(d3.rollups(tesis,
+    v => [d3.median(v, p => p.umap_x), d3.median(v, p => p.umap_y)],
+    p => p.cluster));
+
 for (const [cat, base] of Object.entries(COLOR_PER_CATEGORY)) {
-    const tags = temas.filter(t => t.category === cat)
+    const tags = temas.filter(t => t.category === cat && centroUmap.has(t.cluster))
         .sort((a, b) => d3.descending(a.size, b.size));
+    if (tags.length === 0) continue;
+    if (tags.length === 1) {
+        TAG_COLOR.set(tags[0].cluster, base);
+        continue;
+    }
+
+    // same hue for every tag: from deep/saturated to pale; saturation and lightness vary together
     const h = d3.hsl(base);
-    const ramp = d3.interpolateHsl(
+    const shade = d3.interpolateHsl(
         d3.hsl(h.h, Math.min(1, h.s * 1.4), h.l * 0.7),
         d3.hsl(h.h, h.s * 0.5, Math.min(0.72, h.l * 1.4)) // capped so the palest shade stays visible
     );
-    tags.forEach((t, i) =>
-        TAG_COLOR.set(t.cluster, tags.length === 1 ? base : ramp(i / (tags.length - 1))));
+
+    const dist = (a, b) => {
+        const [ax, ay] = centroUmap.get(a.cluster);
+        const [bx, by] = centroUmap.get(b.cluster);
+        return Math.hypot(ax - bx, ay - by);
+    };
+    const libres = d3.range(tags.length).map(i => i / (tags.length - 1));
+    const pos = new Map();
+    for (const t of tags) { // biggest first, so it gets the first pick
+        const cercanos = tags.filter(o => o !== t)
+            .sort((a, b) => dist(t, a) - dist(t, b))
+            .slice(0, 3)
+            .filter(o => pos.has(o));
+        let best = libres[0], bestScore = -1;
+        for (const p of libres) {
+            const score = cercanos.length ? d3.min(cercanos, o => Math.abs(p - pos.get(o))) : 0;
+            if (score > bestScore) { best = p; bestScore = score; }
+        }
+        pos.set(t, best);
+        libres.splice(libres.indexOf(best), 1);
+        TAG_COLOR.set(t.cluster, shade(best));
+    }
 }
 const tagColor = d => TAG_COLOR.get(d.cluster) ?? color(d);
 
@@ -127,6 +159,18 @@ const filasTags = cat =>
 let currentCat = null; // category opened from a tesis or the legend, or null
 let lockedTag = null;  // tag cluster clicked in the legend while a category is open, or null
 
+// after opening a category, the tag row that lands under the cursor must not preview
+// until the mouse leaves it, so the tag list starts as a clean slate
+let landing = null;
+
+const legendEvents = sel => sel
+    .on("mouseenter", (event, r) => { if (event.currentTarget !== landing) focusKey(r.key); })
+    .on("mouseleave", event => {
+        if (event.currentTarget === landing) landing = null;
+        focusKey(null);
+    })
+    .on("click", (event, r) => selectKey(r.key, event));
+
 function renderLegend(cat) {
     const filas = cat == null ? filasCategorias : filasTags(cat);
     const total = d3.sum(filas, r => r.count);
@@ -138,9 +182,11 @@ function renderLegend(cat) {
     } else {
         titulo.append("button").attr("type", "button").attr("class", "crumb")
             .text("Main topics")
-            .on("click", event => { event.stopPropagation(); close(); });
+            .on("click", event => { event.stopPropagation(); close(); resetZoom(); });
         titulo.append("span").attr("class", "crumb-sep").text("›");
-        titulo.append("span").text(cat);
+        titulo.append("button").attr("type", "button").attr("class", "crumb crumb-current")
+            .text(cat)
+            .on("click", event => { event.stopPropagation(); backToCategory(); });
     }
     titulo.append("span").attr("class", "legend-total").text(`${fmt(total)} tesis`);
 
@@ -154,9 +200,7 @@ function renderLegend(cat) {
         .style("flex-grow", r => r.count)
         .style("background", r => r.fill)
         .attr("title", r => `${r.label}: ${fmt(r.count)} (${d3.format(".0%")(r.count / total)})`)
-        .on("mouseenter", (event, r) => focusKey(r.key))
-        .on("mouseleave", () => focusKey(null))
-        .on("click", (event, r) => selectKey(r.key));
+        .call(legendEvents);
 
     const row = legend.append("div").attr("class", "legend-key")
         .selectAll("div")
@@ -164,9 +208,7 @@ function renderLegend(cat) {
         .join("div")
         .attr("class", "key-row")
         .attr("title", r => r.label)
-        .on("mouseenter", (event, r) => focusKey(r.key))
-        .on("mouseleave", () => focusKey(null))
-        .on("click", (event, r) => selectKey(r.key));
+        .call(legendEvents);
 
     row.append("span").attr("class", "swatch").style("background", r => r.fill);
     row.append("span").attr("class", "key-label").text(r => r.label);
@@ -193,19 +235,34 @@ const labels = capa.append("g")
     .attr("class", "map-label");
 
 // paint the map. `cat`: selected category (others grayed, its tags shaded) or null.
-// `focus`: legend item being hovered — a category when cat is null, a tag cluster otherwise
+// `focus`: legend item hovered or locked — a category when cat is null, a tag cluster otherwise.
+// A focused tag is the only thing in colour: its sibling tags go gray like the other categories
+let raised = false; // whether a tag's points were moved to the front
 function paintPoints(cat, focus = null) {
+    const tagFocus = cat != null && focus != null;
     const enFoco = p => focus == null || (cat == null ? p.tema.category === focus : p.cluster === focus);
 
     points
-        .attr("fill", p =>
-            cat == null ? (enFoco(p) ? color(p) : GRIS)
-                : p.tema.category === cat ? tagColor(p) : GRIS)
+        .attr("fill", p => {
+            if (cat == null) return enFoco(p) ? color(p) : GRIS;
+            if (tagFocus) return enFoco(p) ? tagColor(p) : GRIS;
+            return p.tema.category === cat ? tagColor(p) : GRIS;
+        })
         .attr("fill-opacity", p => {
             if (cat == null) return focus == null ? opacity(p) : enFoco(p) ? 0.9 : 0.12;
-            if (p.tema.category !== cat) return 0.15;
-            return enFoco(p) ? 0.9 : 0.2;
+            if (tagFocus) return enFoco(p) ? 1 : 0.12;
+            return p.tema.category === cat ? 1 : 0.15; // solid, so overlap doesn't darken dense tags
         });
+
+    // draw the focused tag on top so gray points never cover it; otherwise restore the data order
+    if (tagFocus) {
+        points.filter(p => p.cluster === focus).raise();
+        raised = true;
+    } else if (raised) {
+        points.order();
+        raised = false;
+    }
+    showTagLabel(tagFocus ? focus : null);
 
     labels.style("opacity", ([cl]) => {
         const t = temaPorCluster.get(cl);
@@ -227,15 +284,34 @@ function focusKey(key) {
         .classed("is-selected", r => lockedTag != null && r.key === lockedTag);
 }
 
-// clicking a legend item: a category opens it; a tag toggles the lock on it
-function selectKey(key) {
+const puntosCategoria = cat => tesis.filter(p => p.tema.category === cat);
+const puntosTag = cl => tesis.filter(p => p.cluster === cl);
+
+// clicking a legend item: a category opens it and zooms to its area; a tag toggles the
+// lock on it and zooms to where most of its points are (unlocking zooms back to the category)
+function selectKey(key, event) {
     if (similarOn) clearSimilar();
     if (currentCat == null) {
         highlightCategory(key);
+        zoomToFit(puntosCategoria(key), 0.05);
+        landing = event
+            ? document.elementFromPoint(event.clientX, event.clientY)?.closest(".seg, .key-row") ?? null
+            : null;
     } else {
         lockedTag = lockedTag === key ? null : key;
         focusKey(key);
+        zoomToFit(lockedTag != null ? puntosTag(lockedTag) : puntosCategoria(currentCat),
+            lockedTag != null ? 0.1 : 0.05);
     }
+}
+
+// breadcrumb category: drop the tag lock, show all the category's tags again and zoom back to it
+function backToCategory() {
+    if (currentCat == null) return;
+    if (similarOn) clearSimilar();
+    lockedTag = null;
+    focusKey(null);
+    zoomToFit(puntosCategoria(currentCat), 0.05);
 }
 
 // gray out every category except `cat` and shade its tags; null restores the default view
@@ -255,14 +331,21 @@ const zoom = d3.zoom()
         points.attr("r", pointR());
         sizeRing();
         sizeSimilar();
+        sizeTagLabel();
         labels.style("font-size", `${12 / transform.k}px`)
             .style("stroke-width", `${3 / transform.k}px`);
     });
 
 
 svg.call(zoom);
-d3.select("#ver-todo").on("click", () => {
+function resetZoom() {
     svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+}
+// Reset: back to the starting view (no selection, main topic colours, fully zoomed out)
+d3.select("#ver-todo").on("click", event => {
+    event.stopPropagation(); // the button sits over the map; keep the click from reaching the svg
+    close();
+    resetZoom();
 });
 
 // show tesis functionality in aside 
@@ -298,6 +381,30 @@ function sizeRing() {
     ring.attr("stroke-width", 1 / zoomK);
 }
 
+// name of the focused tag, written over the middle of its points (median, so outliers don't pull it away)
+const centroTag = new Map(d3.rollups(tesis,
+    v => [d3.median(v, p => x(p.umap_x)), d3.median(v, p => y(p.umap_y))],
+    p => p.cluster));
+const etiquetaTag = capa.append("text").attr("class", "tag-label")
+    .attr("text-anchor", "middle").style("display", "none");
+
+function showTagLabel(cl) {
+    if (cl == null) {
+        etiquetaTag.style("display", "none");
+        return;
+    }
+    const [cx, cy] = centroTag.get(cl);
+    etiquetaTag.style("display", null)
+        .attr("x", cx).attr("y", cy)
+        .text(temaPorCluster.get(cl).tag);
+    sizeTagLabel();
+}
+
+function sizeTagLabel() {
+    etiquetaTag.style("font-size", `${13 / zoomK}px`)
+        .style("stroke-width", `${3 / zoomK}px`);
+}
+
 // neighbor rings are a bit smaller than the selection ring to keep the hierarchy
 function sizeSimilar() {
     anillosSim.selectAll("circle").attr("r", pointR() * 1.6);
@@ -306,10 +413,14 @@ function sizeSimilar() {
     lineasSim.selectAll("line").attr("stroke-width", 0.6 / zoomK);
 }
 
-// zoom so every tesis in `ds` fits, with a margin around them
-function zoomToFit(ds) {
-    const [ax, bx] = d3.extent(ds, p => x(p.umap_x));
-    const [ay, by] = d3.extent(ds, p => y(p.umap_y));
+// zoom so the tesis in `ds` fit, with a margin around them. `q` trims that share of
+// outliers on each side (0.1 = fit the 10th–90th percentile), so a few strays far away
+// don't keep the zoom wide; q = 0 fits every point
+function zoomToFit(ds, q = 0) {
+    const xs = ds.map(p => x(p.umap_x));
+    const ys = ds.map(p => y(p.umap_y));
+    const [ax, bx] = [d3.quantile(xs, q), d3.quantile(xs, 1 - q)];
+    const [ay, by] = [d3.quantile(ys, q), d3.quantile(ys, 1 - q)];
     const m = 60;
     const k = Math.max(0.8, Math.min(12,
         (width - 2 * m) / (bx - ax || 1),
@@ -330,6 +441,7 @@ function drawSimilar(d) {
         .attr("fill", p => ids.has(p.tesis_id) ? tagColor(p) : GRIS)
         .attr("fill-opacity", p => ids.has(p.tesis_id) ? 1 : 0.08);
     labels.style("opacity", 0.15);
+    showTagLabel(null);
 
     const sx = x(d.umap_x), sy = y(d.umap_y);
     lineasSim.selectAll("line")

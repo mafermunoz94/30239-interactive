@@ -83,6 +83,16 @@ html {
     stroke-width: 3px;
 }
 
+/* name of the focused tag, over its points */
+.tag-label {
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: white;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
 .anillo {
     fill: none;
     pointer-events: none;
@@ -167,6 +177,11 @@ html {
 .legend-title .crumb:hover {
     color: var(--ink);
     text-decoration: underline;
+}
+
+/* the open category: looks like the current level, but clicking it clears the tag lock */
+.legend-title .crumb-current {
+    color: var(--ink);
 }
 
 .legend-title .crumb-sep {
@@ -265,10 +280,6 @@ html {
 .seg.is-selected,
 .key-row.is-selected {
     opacity: 1;
-}
-
-.seg.is-selected {
-    box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 .key-row.is-selected {
