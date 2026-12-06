@@ -33,7 +33,7 @@
             "welcome.footnote": "Tesis were extracted from the Supreme Court's API:",
 
             "lookup.label": "Find a tesis",
-            "lookup.placeholder": "Registro, e.g. 2011536",
+            "lookup.placeholder": "Tesis id, e.g. 2011536",
             "lookup.go": "Go",
             "lookup.empty": "Enter a Registro number",
             "lookup.notFound": v => `No tesis found with Registro ${v}`,
@@ -80,7 +80,7 @@
             "welcome.footnote": "Las tesis se obtuvieron de la API de la Suprema Corte:",
 
             "lookup.label": "Buscar una tesis",
-            "lookup.placeholder": "Registro, p. ej. 2011536",
+            "lookup.placeholder": "Número de registro, p. ej. 2011536",
             "lookup.go": "Ir",
             "lookup.empty": "Escribe un número de registro",
             "lookup.notFound": v => `No hay ninguna tesis con el registro ${v}`,
