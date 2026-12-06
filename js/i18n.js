@@ -14,7 +14,7 @@
     const STRINGS = {
         en: {
             "page.title": "Tesis · SCJN",
-            "header.title": "Mapping Mexico's Supreme Court precedents",
+            "header.title": "What does Mexico's Supreme Court talk about?",
             "header.about": "About",
             "header.lang": "Language",
 
@@ -61,7 +61,7 @@
         },
         es: {
             "page.title": "Tesis · SCJN",
-            "header.title": "Mapa de las tesis de la Suprema Corte de México",
+            "header.title": "¿De qué habla la Suprema Corte de Justicia de la Nación (SCJN)?",
             "header.about": "Acerca de",
             "header.lang": "Idioma",
 
