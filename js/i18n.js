@@ -15,6 +15,7 @@
         en: {
             "page.title": "Tesis · SCJN",
             "header.title": "What does Mexico's Supreme Court talk about?",
+            "header.subtitle": "A map of the tesis emitted between 2011 and 2026",
             "header.about": "About",
             "header.lang": "Language",
 
@@ -42,6 +43,7 @@
             "topics.title": "Topics",
             "topics.total": n => `${n} tesis`,
             "topics.more": (n, rest) => `Show ${n} more (${rest} remaining)`,
+            "topics.suggested": "Suggested tesis to explore",
 
             "tooltip.start": "Starting point",
 
@@ -57,11 +59,11 @@
             "detail.ponente": "Justice rapporteur",
             "detail.loading": "Loading text...",
             "detail.source": "Open source",
-            "detail.otherStarts": "Other starting points",
         },
         es: {
             "page.title": "Tesis · SCJN",
             "header.title": "¿De qué habla la Suprema Corte de Justicia de la Nación (SCJN)?",
+            "header.subtitle": "Mapeo de las tesis emitidas entre 2011 y 2026",
             "header.about": "Acerca de",
             "header.lang": "Idioma",
 
@@ -89,6 +91,7 @@
             "topics.title": "Temas",
             "topics.total": n => `${n} tesis`,
             "topics.more": (n, rest) => `Ver ${n} más (quedan ${rest})`,
+            "topics.suggested": "Tesis sugeridas para explorar",
 
             "tooltip.start": "Punto de partida",
 
@@ -104,7 +107,6 @@
             "detail.ponente": "Ponente",
             "detail.loading": "Cargando texto...",
             "detail.source": "Ver fuente",
-            "detail.otherStarts": "Otros puntos de partida",
         },
     };
 

@@ -13,7 +13,10 @@
 
 <body>
     <header>
-        <h1 data-i18n="header.title">What does Mexico's Supreme Court talk about?</h1>
+        <div class="header-titles">
+            <h1 data-i18n="header.title">What does Mexico's Supreme Court talk about?</h1>
+            <h2 data-il8n="header.subtitle">A map of the tesis emitted between 2011 and 2026</h2>
+        </div>
         <div class="header-actions">
             <div class="lang-toggle" role="group" data-i18n-aria="header.lang" aria-label="Language">
                 <button type="button" data-lang="en">EN</button>
@@ -77,10 +80,10 @@
                 </form>
                 <div id="topics-body"></div>
             </aside>
-            <div class="mapa_column">
+            <div class="map-column">
                 <div id="map">
                     <div id="tooltip" hidden></div>
-                    <button id="ver-todo" type="button" data-i18n="map.reset">Reset</button>
+                    <button id="reset-view" type="button" data-i18n="map.reset">Reset</button>
                 </div>
             </div>
             <aside id="detail" data-i18n-empty="detail.empty"></aside>

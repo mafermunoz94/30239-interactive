@@ -31,9 +31,25 @@ header {
     border-bottom: 1px solid var(--line);
 }
 
+.header-titles {
+    display: flex;
+    flex-direction: column;
+    /* stack h2 under h1 */
+    align-items: flex-start;
+    /* center h2 relative to h1 */
+    text-align: center;
+    /* keeps it centered if it wraps to two lines */
+    gap: 2px;
+}
+
 header h1 {
     margin: 0;
     font-size: 20px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 15px;
 }
 
 .header-actions {
@@ -61,7 +77,7 @@ header h1 {
     cursor: pointer;
 }
 
-.lang-toggle button + button {
+.lang-toggle button+button {
     border-left: 1px solid var(--line-strong);
 }
 
@@ -219,7 +235,7 @@ main {
     box-sizing: border-box;
 }
 
-.mapa_column {
+.map-column {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -246,6 +262,7 @@ main {
     min-width: 0;
     min-height: 0;
     position: relative;
+    overflow: hidden; /* a tooltip near the edge can't make the page scroll and resize the map */
 }
 
 /* viewBox + the default preserveAspectRatio ("meet") keep the whole map visible in the box */
@@ -274,32 +291,32 @@ main {
     pointer-events: none;
 }
 
-.anillo {
+.ring {
     fill: none;
     pointer-events: none;
 }
 
-.anillo-halo {
+.ring-halo {
     stroke: white;
 }
 
-/* similar tesis: neighbor rings reuse .anillo-halo / .anillo-ring */
-.similares {
+/* similar tesis: neighbor rings reuse .ring-halo / .ring-stroke */
+.similar {
     fill: none;
     pointer-events: none;
 }
 
-.linea-sim {
+.similar-line {
     stroke: var(--muted);
     stroke-opacity: 0.45;
 }
 
-.linea-sim.is-hover {
+.similar-line.is-hover {
     stroke: var(--ink);
     stroke-opacity: 1;
 }
 
-.vecino.is-hover .anillo-ring {
+.neighbor.is-hover .ring-stroke {
     stroke: var(--ink);
 }
 
@@ -643,11 +660,11 @@ main {
     padding-top: 14px;
 }
 
-#detail a {
-    display: inline-block;
-    margin: 8px 12px 0 0;
-    color: var(--accent);
-    font-weight: 500;
+/* the rubro links to the source: same look as the title, just underlined */
+#detail h2 a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* a landmark's hook, above its rubro */
@@ -658,18 +675,54 @@ main {
     font-style: italic;
 }
 
-#detail .other-starts {
-    margin-top: 24px;
+/* suggested tesis, at the bottom of the topics aside */
+.other-starts {
+    margin-top: 20px;
     padding-top: 14px;
     border-top: 1px solid var(--line);
 }
 
-#detail .other-starts h3 {
-    margin: 0 0 8px;
+.other-starts h3 {
+    margin: 0;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+}
+
+/* the title opens and closes the list: chevron · title · count */
+.other-starts-toggle {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 6px;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    color: var(--ink);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.other-starts-toggle:hover {
+    background: var(--panel-bg);
+}
+
+.other-starts-toggle .topic-count {
+    margin-left: auto;
+    letter-spacing: normal;
+}
+
+.other-starts .start-list {
+    margin-top: 8px;
+}
+
+.other-starts .start-list[hidden] {
+    display: none;
 }
 
 /* ---------- Landmarks ---------- */
@@ -715,6 +768,13 @@ main {
     border-color: var(--ink);
 }
 
+/* the suggested tesis open in the detail panel (an outline, so the size doesn't change) */
+.landmark-btn.is-selected {
+    background: var(--panel-bg);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+}
+
 .landmark-btn .swatch {
     flex: none;
     width: 10px;
@@ -752,15 +812,15 @@ main {
 
 /* ---------- Buttons ---------- */
 
-#ver-todo,
-#ver-similares {
+#reset-view,
+#toggle-similar {
     border: 1px solid var(--line-strong);
     border-radius: 8px;
     background: white;
     cursor: pointer;
 }
 
-#ver-todo {
+#reset-view {
     position: absolute;
     bottom: 16px;
     right: 16px;
@@ -768,7 +828,7 @@ main {
     padding: 8px 12px;
 }
 
-#ver-similares {
+#toggle-similar {
     display: block;
     margin: 0 0 16px;
     padding: 6px 12px;
@@ -776,20 +836,20 @@ main {
     font-size: 13px;
 }
 
-#ver-similares:hover {
+#toggle-similar:hover {
     border-color: var(--muted);
 }
 
 /* ---------- Similar tesis list ---------- */
 
-#similares-list {
+#similar-list {
     list-style: none;
     margin: -4px 0 16px;
     padding: 0 0 12px;
     border-bottom: 1px solid var(--line);
 }
 
-#similares-list li {
+#similar-list li {
     display: flex;
     gap: 8px;
     margin: 0 -6px;
@@ -798,15 +858,15 @@ main {
     cursor: pointer;
 }
 
-#similares-list li:hover {
+#similar-list li:hover {
     background: var(--line);
 }
 
-#similares-list .swatch {
+#similar-list .swatch {
     margin-top: 3px;
 }
 
-#similares-list p {
+#similar-list p {
     margin: 0;
 }
 
@@ -820,11 +880,11 @@ main {
 }
 
 /* hovering a row shows its full rubro in place */
-#similares-list li:hover .sim-rubro {
+#similar-list li:hover .sim-rubro {
     -webkit-line-clamp: unset;
 }
 
-#similares-list .sim-meta {
+#similar-list .sim-meta {
     margin-top: 2px;
     color: var(--muted);
     font-size: 11px;
