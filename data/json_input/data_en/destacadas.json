@@ -1,0 +1,57 @@
+[
+    {
+        "tesis_id": 2010492,
+        "hook": "Can the law rely on gender stereotypes?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2009182,
+        "hook": "What does auditing have to do with the right to education?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2027307,
+        "hook": "Do older adults have a right to a minimum income to live on?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2028275,
+        "hook": "What does full reparation mean for victims of human rights violations?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2030542,
+        "hook": "Is life imprisonment compatible with human rights?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2019224,
+        "hook": "Must an airline compensate you when your flight is delayed?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2009723,
+        "hook": "Can religious leaders campaign for a party or candidate?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2024380,
+        "hook": "How does the law protect wetlands?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2019335,
+        "hook": "Can banks share your financial data with regulators without asking you?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2027318,
+        "hook": "Can NGOs go to court on behalf of migrants?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2026074,
+        "hook": "Is banning marijuana use proportionate?",
+        "featured": false
+    }
+]

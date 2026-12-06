@@ -10,9 +10,15 @@ const hoverScale = 1.3; // how much a point grows on hover
 let zoomK = 1; // current zoom scale
 const pointR = () => radius / Math.sqrt(zoomK); // point radius at the current zoom
 
-// load data
-const temas = await d3.json("data/json_input/temas.json");
-const tesis = await d3.json("data/json_input/tesis.json");
+// language: UI strings and the data folder come from i18n.js (loaded before this module)
+const { t: tr, dataDir } = window.I18N; // `tr`, since `t` is used for temas below
+
+// load data, in the chosen language
+const temas = await d3.json(`${dataDir}/temas.json`);
+const tesis = await d3.json(`${dataDir}/tesis.json`);
+// landmark tesis: hand-picked starting points, each with a plain-language hook;
+// `featured` ones are also offered in the welcome popup
+const destacadas = await d3.json(`${dataDir}/destacadas.json`);
 
 const temaPorCluster = new Map(temas.map(t => [t.cluster, t]));
 tesis.forEach(d => { d.tema = temaPorCluster.get(d.cluster); });
@@ -27,7 +33,8 @@ const x = d3.scaleLinear().domain([x0, x1]).range([pad, pad + k * (x1 -
 const y = d3.scaleLinear().domain([y0, y1]).range([pad + k * (y1 - y0),
     pad]);
 
-// color definition
+// color definition, keyed by the Spanish category name. English data is mapped to it
+// through CATEGORY_ES, so both languages get the same colors and ordering
 const COLOR_PER_CATEGORY = {
     "Derechos humanos": "#e15759",
     "Penal": "#4e79a7",
@@ -42,7 +49,26 @@ const COLOR_PER_CATEGORY = {
     "Sin tema": "#dde0e5",
 };
 
-const color = d => COLOR_PER_CATEGORY[d.tema.category] ?? "#dde0e5";
+const CATEGORY_ES = {
+    "Human Rights": "Derechos humanos",
+    "Criminal": "Penal",
+    "Civil": "Civil",
+    "Labor": "Laboral",
+    "Tax": "Fiscal",
+    "Financial": "Financiero",
+    "Environmental": "Ambiental",
+    "Specialized": "Especializado",
+    "Government and Electoral": "Gobierno y electoral",
+    "Procedural": "Procesal",
+    "No topic": "Sin tema",
+};
+const catKey = name => CATEGORY_ES[name] ?? name; // language-independent category key
+
+// a category with no color is a typo or a new category: say so instead of silently graying it
+for (const c of new Set(temas.map(t => t.category)))
+    if (!(catKey(c) in COLOR_PER_CATEGORY)) console.warn(`No color for category "${c}"`);
+
+const color = d => COLOR_PER_CATEGORY[catKey(d.tema.category)] ?? "#dde0e5";
 
 // one shade per tag within each category, all in the category's hue (deep → pale).
 // Shades are assigned by map position, not size: each tag takes the free spot on the
@@ -53,7 +79,7 @@ const centroUmap = new Map(d3.rollups(tesis,
     p => p.cluster));
 
 for (const [cat, base] of Object.entries(COLOR_PER_CATEGORY)) {
-    const tags = temas.filter(t => t.category === cat && centroUmap.has(t.cluster))
+    const tags = temas.filter(t => catKey(t.category) === cat && centroUmap.has(t.cluster))
         .sort((a, b) => d3.descending(a.size, b.size));
     if (tags.length === 0) continue;
     if (tags.length === 1) {
@@ -93,8 +119,8 @@ for (const [cat, base] of Object.entries(COLOR_PER_CATEGORY)) {
 const tagColor = d => TAG_COLOR.get(d.cluster) ?? color(d);
 
 const opacity = d =>
-    d.tema.category === "Sin tema" ? 0.35 :
-        d.tema.category === "Procesal" ? 0.55 : 0.8;
+    catKey(d.tema.category) === "Sin tema" ? 0.35 :
+        catKey(d.tema.category) === "Procesal" ? 0.55 : 0.8;
 
 // create svg container 
 let svg = d3.select("#map")
@@ -127,16 +153,19 @@ const points = capa.append("g")
         //   .html(`< strong > ${ d.tema.category }</strong > <br>${d.tema.tag} · ${d.epoca} · ${d.anio}`);
         d3.select(event.currentTarget).attr("r", pointR() * hoverScale);
     })
-    .on("mousemove", (event) => {
-        const [mx, my] = d3.pointer(event, mapa);
-        const izquierda = mx > mapa.clientWidth - 260;
-        tooltip.style("left", `${izquierda ? mx - 252 : mx + 12}px`)
-            .style("top", `${my + 12}px`);
-    })
+    .on("mousemove", moveTooltip)
     .on("mouseleave", (event) => {
         tooltip.attr("hidden", true);
         d3.select(event.currentTarget).attr("r", pointR());
     });
+
+// the tooltip follows the cursor, flipping to the left near the map's right edge
+function moveTooltip(event) {
+    const [mx, my] = d3.pointer(event, mapa);
+    const izquierda = mx > mapa.clientWidth - 260;
+    tooltip.style("left", `${izquierda ? mx - 252 : mx + 12}px`)
+        .style("top", `${my + 12}px`);
+}
 
 // topics data: one row per main category, and per tag of a category (in its shade)
 const GRIS = "#dde0e5";
@@ -146,9 +175,9 @@ const conteo = d3.rollups(tesis, v => v.length, d => d.tema.category)
     .sort((a, b) => d3.descending(a[1], b[1]));
 // substantive topics by size, then the non-substantive ones: Procesal, then Sin tema
 const AL_FINAL = ["Procesal", "Sin tema"];
-const filasCategorias = conteo.filter(([c]) => !AL_FINAL.includes(c))
-    .concat(AL_FINAL.map(c => conteo.find(([k]) => k === c)).filter(Boolean))
-    .map(([c, n]) => ({ key: c, label: c, count: n, fill: COLOR_PER_CATEGORY[c] ?? GRIS }));
+const filasCategorias = conteo.filter(([c]) => !AL_FINAL.includes(catKey(c)))
+    .concat(AL_FINAL.map(c => conteo.find(([k]) => catKey(k) === c)).filter(Boolean))
+    .map(([c, n]) => ({ key: c, label: c, count: n, fill: COLOR_PER_CATEGORY[catKey(c)] ?? GRIS }));
 
 const filasTags = cat =>
     d3.rollups(tesis.filter(d => d.tema.category === cat), v => v.length, d => d.cluster)
@@ -176,10 +205,10 @@ function topicRow(sel, maxCount, chevron) {
 // topics aside: one row per category; the open category drops down its tags.
 // Hover previews on the map; clicks are handled by clickCategory / clickTag
 function renderTopics() {
-    const aside = d3.select("#topics").html("");
+    const aside = d3.select("#topics-body").html(""); // the lookup form above it is static
     const head = aside.append("div").attr("class", "topics-head");
-    head.append("span").text("Topics");
-    head.append("span").attr("class", "topics-total").text(`${fmt(tesis.length)} tesis`);
+    head.append("span").text(tr("topics.title"));
+    head.append("span").attr("class", "topics-total").text(tr("topics.total", fmt(tesis.length)));
 
     const cats = aside.append("ul").attr("class", "topics-list")
         .selectAll("li")
@@ -262,7 +291,7 @@ function renderTagList() {
         ul.append("li").append("button")
             .attr("type", "button")
             .attr("class", "tesis-more")
-            .text(`Show ${Math.min(PAGE, resto)} more (${fmt(resto)} remaining)`)
+            .text(tr("topics.more", Math.min(PAGE, resto), fmt(resto)))
             .on("click", () => { shownTesis += PAGE; renderTagList(); });
     }
 }
@@ -274,10 +303,11 @@ function markSelected() {
 
 // keep the open category visible inside the aside (without scrolling the page)
 function scrollToOpen() {
-    const box = document.querySelector("#topics");
+    const box = document.querySelector("#topics-body"); // the scrolling part of the aside
     const el = box.querySelector(".topic-cat.is-open");
     if (!el) return;
-    const top = el.offsetTop - box.offsetTop;
+    // #topics-body is positioned, so offsetTop is already relative to it
+    const top = el.offsetTop;
     if (top < box.scrollTop || top + el.offsetHeight > box.scrollTop + box.clientHeight)
         box.scrollTop = top - 8;
 }
@@ -347,6 +377,16 @@ function paintPoints(cat, focus = null) {
             : t.category === cat && (focus == null || cl === focus);
         return visible ? 1 : 0.2;
     });
+
+    // landmarks in the faded part of the map fade with it
+    fadeLandmarks(s => cat == null
+        ? focus == null || s.d.tema.category === focus
+        : s.d.tema.category === cat && (!tagFocus || s.d.cluster === focus));
+}
+
+// selected by class (not a variable) so this works before the landmark layer is built
+function fadeLandmarks(visible) {
+    d3.selectAll("#map .landmark").style("opacity", s => visible(s) ? 1 : 0.2);
 }
 
 // hovering a row in the aside previews it on the map and dims the other rows;
@@ -419,6 +459,7 @@ const zoom = d3.zoom()
         sizeRing();
         sizeSimilar();
         sizeTagLabel();
+        sizeLandmarks();
         labels.style("font-size", `${12 / transform.k}px`)
             .style("stroke-width", `${3 / transform.k}px`);
     });
@@ -441,7 +482,7 @@ let selection = null;
 const text = new Map();
 
 const loadText = id => {
-    if (!text.has(id)) text.set(id, d3.json(`data/json_input/tesis_files/${id}.json`));
+    if (!text.has(id)) text.set(id, d3.json(`${dataDir}/tesis_files/${id}.json`));
     return text.get(id);
 };
 
@@ -455,6 +496,78 @@ let similarOn = false; // sticky: while on, every new selection shows its own ne
 const capaSim = capa.append("g").attr("class", "similares").style("display", "none");
 const lineasSim = capaSim.append("g");
 const anillosSim = capaSim.append("g");
+
+// ---------- Landmarks ----------
+// bigger pins in the tag colour with a white halo and a dark ring, above the points and
+// under the selection/neighbor rings. Hover shows the hook; click opens the tesis
+const landmarks = destacadas
+    .map(s => ({ ...s, d: porId.get(Number(s.tesis_id)) }))
+    .filter(s => s.d); // skip any id not in tesis.json
+const destacadaDe = new Map(landmarks.map(s => [s.d, s]));
+
+const capaLandmarks = capa.insert("g", ".similares").attr("class", "landmarks");
+const pins = capaLandmarks.selectAll("g")
+    .data(landmarks)
+    .join("g")
+    .attr("class", "landmark")
+    .attr("transform", s => `translate(${x(s.d.umap_x)},${y(s.d.umap_y)})`)
+    .on("mouseenter", (event, s) => {
+        tooltip.attr("hidden", null)
+            .style("--cat", tagColor(s.d))
+            .html(`<strong>${s.hook}</strong><span class="tt-meta">${tr("tooltip.start")} · ${s.d.tema.category} · ${s.d.anio}</span>`);
+        d3.select(event.currentTarget).classed("is-hover", true);
+        sizeLandmarks();
+    })
+    .on("mousemove", moveTooltip)
+    .on("mouseleave", event => {
+        tooltip.attr("hidden", true);
+        d3.select(event.currentTarget).classed("is-hover", false);
+        sizeLandmarks();
+    })
+    .on("click", (event, s) => {
+        event.stopPropagation();
+        showTesis(s.d);
+    });
+pins.append("circle").attr("class", "landmark-halo");
+pins.append("circle").attr("class", "landmark-dot").attr("fill", s => tagColor(s.d));
+
+function sizeLandmarks() {
+    pins.each(function () {
+        const g = d3.select(this);
+        const r = pointR() * (g.classed("is-hover") ? 4 : 3.2);
+        g.select(".landmark-halo").attr("r", r).attr("stroke-width", 2.5 / zoomK);
+        g.select(".landmark-dot").attr("r", r).attr("stroke-width", 1 / zoomK);
+    });
+}
+sizeLandmarks();
+
+// a landmark card/row: colour dot · hook · "Category · year". Click opens it on the map
+function landmarkButton(sel, onPick) {
+    sel.attr("type", "button")
+        .attr("class", "landmark-btn")
+        .on("click", (_, s) => onPick(s));
+    sel.append("span").attr("class", "swatch").style("background", s => tagColor(s.d));
+    const body = sel.append("span").attr("class", "landmark-body");
+    body.append("span").attr("class", "landmark-hook").text(s => s.hook);
+    body.append("span").attr("class", "landmark-meta").text(s => `${s.d.tema.category} · ${s.d.anio}`);
+}
+
+function openLandmark(s) {
+    showTesis(s.d);
+    if (!similarOn) zoomTo(s.d);
+}
+
+// welcome popup, step 2: the featured landmarks. Picking one closes the popup
+// (through the explore button, so welcome.js keeps its own state) and flies to it
+d3.select("#relevant-tesis").html("")
+    .append("div").attr("class", "start-cards")
+    .selectAll("button")
+    .data(landmarks.filter(s => s.featured))
+    .join("button")
+    .call(landmarkButton, s => {
+        document.querySelector("#explore").click();
+        openLandmark(s);
+    });
 
 // selection ring: a white halo behind a ring in the category colour,
 // sized like the points so it stays proportional at any zoom level
@@ -479,7 +592,8 @@ function previewRing(d) {
 }
 
 function sizeRing() {
-    anillo.selectAll("circle").attr("r", pointR() * 2);
+    // a selected landmark gets a wider ring, so it shows around the bigger pin
+    anillo.selectAll("circle").attr("r", pointR() * (selection && destacadaDe.has(selection) ? 4.4 : 2));
     halo.attr("stroke-width", 2 / zoomK);
     ring.attr("stroke-width", 1 / zoomK);
     anilloPreview.selectAll("circle").attr("r", pointR() * 2.4);
@@ -548,6 +662,7 @@ function drawSimilar(d) {
         .attr("fill-opacity", p => ids.has(p.tesis_id) ? 1 : 0.08);
     labels.style("opacity", 0.15);
     showTagLabel(null);
+    fadeLandmarks(s => ids.has(s.d.tesis_id));
 
     const sx = x(d.umap_x), sy = y(d.umap_y);
     lineasSim.selectAll("line")
@@ -594,12 +709,12 @@ function renderSimilarList(d) {
     const body = li.append("div");
     body.append("p").attr("class", "sim-rubro").text(v => v.d.rubro);
     body.append("p").attr("class", "sim-meta")
-        .text(v => `${v.d.numero_tesis} · ${v.d.anio} · similarity ${fmtScore(v.score)}`);
+        .text(v => `${v.d.numero_tesis} · ${v.d.anio} · ${tr("detail.similarity", fmtScore(v.score))}`);
 }
 
 function enableSimilar(d) {
     similarOn = true;
-    d3.select("#ver-similares").text("Hide similar tesis");
+    d3.select("#ver-similares").text(tr("detail.hideSimilar"));
     drawSimilar(d);
     renderSimilarList(d);
 }
@@ -608,7 +723,7 @@ function enableSimilar(d) {
 function clearSimilar() {
     similarOn = false;
     capaSim.style("display", "none");
-    d3.select("#ver-similares").text("See similar tesis");
+    d3.select("#ver-similares").text(tr("detail.seeSimilar"));
     d3.select("#similares-list").attr("hidden", true).html("");
     paintPoints(currentCat, lockedTag);
 }
@@ -631,24 +746,27 @@ function showTesis(d) {
     const panel = d3.select("#detail").html("");
 
     panel.append("small")
-        .text(`${d.numero_tesis} · Registro ${d.tesis_id}`);
+        .text(`${d.numero_tesis} · ${tr("detail.registro")} ${d.tesis_id}`);
+    // a landmark's hook reads as a plain-language subtitle above the rubro
+    const propia = destacadaDe.get(d);
+    if (propia) panel.append("p").attr("class", "detail-hook").text(propia.hook);
     panel.append("h2").text(d.rubro);
     panel.append("p").attr("class", "chip")
         .style("--cat", tagColor(d))
         .text(`${d.tema.category} · ${d.tema.tag}`);
 
     panel.append("button").attr("id", "ver-similares").attr("type", "button")
-        .text(similarOn ? "Hide similar tesis" : "See similar tesis")
+        .text(tr(similarOn ? "detail.hideSimilar" : "detail.seeSimilar"))
         .on("click", () => similarOn ? clearSimilar() : enableSimilar(d));
     panel.append("ol").attr("id", "similares-list").attr("hidden", true);
 
     const dl = panel.append("dl");
     const filas = [
-        ["Época", d.epoca],
-        ["Año", d.anio],
-        ["Organo jurisdiccional", d.organo_juris],
-        ["Tipo", d.tipo_tesis],
-        ["Ponente", d.ponentes_nombres.join(", ") || "-"],
+        [tr("detail.epoca"), d.epoca],
+        [tr("detail.year"), d.anio],
+        [tr("detail.organo"), d.organo_juris],
+        [tr("detail.type"), d.tipo_tesis],
+        [tr("detail.ponente"), d.ponentes_nombres.join(", ") || "-"],
     ];
 
     for (const [tag, value] of filas) {
@@ -656,7 +774,7 @@ function showTesis(d) {
         dl.append("dd").text(value);
     }
 
-    const texto = panel.append("p").attr("class", "text").text("Loading text...");
+    const texto = panel.append("p").attr("class", "text").text(tr("detail.loading"));
 
     loadText(d.tesis_id).then(t => {
         if (selection === d) texto.text(t.texto);
@@ -664,7 +782,16 @@ function showTesis(d) {
 
     panel.append("a").attr("href", `https://sjf2.scjn.gob.mx/detalle/tesis/${d.tesis_id}`)
         .attr("target", "_blank").attr("rel", "noopener")
-        .text("Open source");
+        .text(tr("detail.source"));
+
+    // the other landmarks, so there's always somewhere to jump to next
+    const otras = panel.append("section").attr("class", "other-starts");
+    otras.append("h3").text(tr("detail.otherStarts"));
+    otras.append("div").attr("class", "start-list")
+        .selectAll("button")
+        .data(landmarks.filter(s => s.d !== d))
+        .join("button")
+        .call(landmarkButton, openLandmark);
 
     document.querySelector("#detail").scrollTop = 0;
     if (similarOn) enableSimilar(d);
@@ -677,6 +804,29 @@ function close() {
     highlightCategory(null);
     d3.select("#detail").html("");
 }
+
+// lookup by Registro (tesis_id): exact match opens the tesis and zooms the map to it
+function zoomTo(d, k = 6) {
+    const t = d3.zoomIdentity
+        .translate(width / 2, height / 2)
+        .scale(k)
+        .translate(-x(d.umap_x), -y(d.umap_y));
+    svg.transition().duration(750).call(zoom.transform, t);
+}
+
+d3.select("#lookup").on("submit", event => {
+    event.preventDefault();
+    const value = d3.select("#lookup-input").property("value").trim();
+    const msg = d3.select("#lookup-msg");
+    const d = porId.get(Number(value)) ?? porId.get(value);
+    if (!value || !d) {
+        msg.attr("hidden", null).text(value ? tr("lookup.notFound", value) : tr("lookup.empty"));
+        return;
+    }
+    msg.attr("hidden", true).text("");
+    showTesis(d);
+    if (!similarOn) zoomTo(d); // the similar view zooms to fit the neighbors itself
+});
 
 points.on("click", (event, d) => {
     event.stopPropagation();

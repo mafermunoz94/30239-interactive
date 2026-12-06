@@ -1,0 +1,57 @@
+[
+    {
+        "tesis_id": 2010492,
+        "hook": "¿Puede la ley basarse en estereotipos de género?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2009182,
+        "hook": "¿Qué tiene que ver la Auditoría Superior de la Federación con el derecho a la educación?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2027307,
+        "hook": "¿Tienen las personas mayores derecho a un mínimo vital?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2028275,
+        "hook": "¿Qué significa reparar integralmente a las víctimas de violaciones a derechos humanos?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2030542,
+        "hook": "¿Es compatible la prisión vitalicia con los derechos humanos?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2019224,
+        "hook": "¿Te debe compensar la aerolínea si tu vuelo se retrasa?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2009723,
+        "hook": "¿Pueden los ministros de culto hacer campaña por un partido o candidato?",
+        "featured": true
+    },
+    {
+        "tesis_id": 2024380,
+        "hook": "¿Cómo protege la ley a los humedales?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2019335,
+        "hook": "¿Puede tu banco compartir tus datos financieros con la autoridad sin tu consentimiento?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2027318,
+        "hook": "¿Pueden las organizaciones civiles litigar en nombre de personas migrantes?",
+        "featured": false
+    },
+    {
+        "tesis_id": 2026074,
+        "hook": "¿Es proporcional prohibir el consumo de marihuana?",
+        "featured": false
+    }
+]

@@ -1,10 +1,10 @@
 <!doctype html>
 <!-- index.html -->
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Mapa de tesis · SCJN</title>
+    <title>Tesis · SCJN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,30 +13,77 @@
 
 <body>
     <header>
-        <h1>Mapping Mexico's Supreme Court precedents</h1>
-        <p>Explore the precedents emitted by Mexico's Supreme Court by topics.</p>
+        <h1 data-i18n="header.title">Mapping Mexico's Supreme Court precedents</h1>
+        <div class="header-actions">
+            <div class="lang-toggle" role="group" data-i18n-aria="header.lang" aria-label="Language">
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="es">ES</button>
+            </div>
+            <button id="about" type="button" data-i18n="header.about">About</button>
+        </div>
     </header>
-    <main>
-        <section id="intro">
-            <p>Among the most important sources of Mexican law are the <em>tesis</em> issued by the Supreme Court.
+    <!-- two-step popup shown on load; the About button reopens it -->
+    <div id="welcome" class="overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="intro_card" data-step="1">
+            <p class="eyebrow" data-i18n="welcome.eyebrow">Before you start</p>
+            <h2 id="welcome-title" data-i18n="welcome.s1.title">What is a tesis?</h2>
+            <p data-i18n-html="welcome.s1.p1">Among the most important sources of Mexican law are the <em>tesis</em> issued by the Supreme Court.
                 A tesis is a short excerpt from a ruling that captures a key decision and the legal reasoning behind
                 it. Lower courts must follow it as binding precedent (<em>jurisprudencia</em>) or may use it as a
                 guiding criterion (<em>tesis aislada</em>).</p>
-            <p>Taken together, these tesis reveal what the Supreme Court has ruled on over the years. This map
+            <p data-i18n-html="welcome.s1.p2">Taken together, these tesis reveal what the Supreme Court has ruled on over the years. This map
                 arranges them by semantic similarity: tesis with similar content sit close together, and the farther
                 apart two tesis are, the less their topics overlap.</p>
-        </section>
+            <div class="card-actions">
+                <button class="btn-primary" data-go="2" type="button" data-i18n="welcome.next">Next →</button>
+            </div>
+        </div>
+        <div class="intro_card" data-step="2" hidden>
+            <p class="eyebrow" data-i18n="welcome.eyebrow">Before you start</p>
+            <h2 data-i18n="welcome.s2.title">How to read this map</h2>
+            <ul>
+                <li data-i18n="welcome.s2.li1">Each point is a Supreme Court precedent (known as tesis).</li>
+                <li data-i18n="welcome.s2.li2">Tesis that are closer together have similar topics.</li>
+                <li data-i18n="welcome.s2.li3">Tesis are color-coded by categories.</li>
+            </ul>
+            <h3 data-i18n="welcome.s2.start">Don't know where to start? You can try these:</h3>
+            <div id="relevant-tesis"></div>
+            <div class="card-actions">
+                <button class="btn-secondary" data-go="1" type="button" data-i18n="welcome.back">← Back</button>
+                <button class="btn-primary" id="explore" type="button" data-i18n="welcome.explore">I want to explore the map →</button>
+            </div>
+            <p class="footnote"><span data-i18n="welcome.footnote">Tesis were extracted from the Supreme Court's API:</span>
+                <a href="https://bicentenario.scjn.gob.mx/repositorio-scjn/" target="_blank"
+                    rel="noopener">bicentenario.scjn.gob.mx/repositorio-scjn</a>.
+            </p>
+        </div>
+    </div>
+    <main>
         <div class="layout">
-            <aside id="topics"></aside>
+            <aside id="topics">
+                <!-- lookup by Registro (tesis_id), exact match -->
+                <form id="lookup" autocomplete="off">
+                    <label for="lookup-input" data-i18n="lookup.label">Find a tesis</label>
+                    <div class="lookup-row">
+                        <input id="lookup-input" type="text" inputmode="numeric" placeholder="Registro, e.g. 2011536" data-i18n-placeholder="lookup.placeholder"
+                            aria-describedby="lookup-msg">
+                        <button type="submit" data-i18n="lookup.go">Go</button>
+                    </div>
+                    <p id="lookup-msg" role="status" hidden></p>
+                </form>
+                <div id="topics-body"></div>
+            </aside>
             <div class="mapa_column">
                 <div id="map">
                     <div id="tooltip" hidden></div>
-                    <button id="ver-todo" type="button">Reset</button>
+                    <button id="ver-todo" type="button" data-i18n="map.reset">Reset</button>
                 </div>
             </div>
-            <aside id="detail"></aside>
+            <aside id="detail" data-i18n-empty="detail.empty"></aside>
         </div>
     </main>
+    <script src="js/i18n.js"></script>
+    <script src="js/welcome.js"></script>
     <script type="module" src="js/main.js"></script>
 </body>
 

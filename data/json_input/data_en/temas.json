@@ -1,0 +1,562 @@
+[
+  {
+    "cluster": -1,
+    "size": 1744,
+    "label": "(noise)",
+    "top_terms": null,
+    "exemplars": null,
+    "category": "No topic",
+    "tag": "No topic",
+    "es_top": false
+  },
+  {
+    "cluster": 0,
+    "size": 63,
+    "label": "Aviation · transport · passengers",
+    "top_terms": "aviation, transport, passengers, aviation, passenger, civil aviation, transport service, port",
+    "exemplars": "CIVIL AVIATION. ARTICLE 47 BIS, ANTEPENULTIMATE PARAGRAPH, WHICH OBLIGES  || CIVIL AVIATION. ARTICLE 47 BIS, SECTION IV, OF THE RELEVANT LAW, WHICH",
+    "category": "Specialized",
+    "tag": "Aviation",
+    "es_top": false
+  },
+  {
+    "cluster": 1,
+    "size": 54,
+    "label": "federal competition · economic competition · federal economic competition",
+    "top_terms": "federal competition, economic competition, federal economic competition, monopolistic, monopolistic practices, practices, economic agents, federal competition commission",
+    "exemplars": "ABSOLUTE MONOPOLISTIC PRACTICE. TO PROVE IT, THE AUTHORITY MAY || MONOPOLISTIC PRACTICES. THE EXTENSION OF THE INVESTIGATION PERIOD CONT",
+    "category": "Specialized",
+    "tag": "Economic competition",
+    "es_top": false
+  },
+  {
+    "cluster": 2,
+    "size": 96,
+    "label": "disability · persons with disabilities · interdiction",
+    "top_terms": "disability, persons with disability, interdiction, person with disability, rights of persons with disability, rights of persons, legal capacity, on rights of persons",
+    "exemplars": "STATE OF INTERDICTION. THE DETERMINATION OF WHAT ACTS MAY BE PERFORMED BY P || ADOPTION. THE GUARDIAN MAY NOT SUBSTITUTE THE WILL OF THE FATHER WHO MUST OR",
+    "category": "Human Rights",
+    "tag": "Disability",
+    "es_top": true
+  },
+  {
+    "cluster": 3,
+    "size": 60,
+    "label": "education · right to education · educational",
+    "top_terms": "education, right to education, educational, educational, general education, higher education, school, educational system",
+    "exemplars": "FUNDAMENTAL RIGHT TO EDUCATION. ITS NORMATIVE REFERENCE IN THE MEXICAN LEGAL SYSTEM || EDUCATION. ARTICLES 163 AND 164 OF THE GENERAL LAW ON THE SUBJECT DO NOT VIOLATE",
+    "category": "Human Rights",
+    "tag": "Education",
+    "es_top": true
+  },
+  {
+    "cluster": 4,
+    "size": 751,
+    "label": "workers · worker · federal labor",
+    "top_terms": "workers, worker, federal labor, social security, pension, insurance, social security, salary",
+    "exemplars": "DECENTRALIZED BODIES. AS ENTITIES FORMING PART OF THE ADMINI || PROFESSIONAL SERVICES FEES. ARTICLE 2608 OF THE CIVIL CODE",
+    "category": "Labor",
+    "tag": "Workers",
+    "es_top": false
+  },
+  {
+    "cluster": 5,
+    "size": 90,
+    "label": "indigenous · peoples · mining",
+    "top_terms": "indigenous, peoples, mining, concessions, indigenous, communities, mining, indigenous peoples",
+    "exemplars": "INDIGENOUS PERSONS AND PEOPLES. THEIR RIGHT TO ESTABLISH OR USE MEANS OF || EXTRAORDINARY RIGHT ON MINING. ARTICLE 270 OF THE FEDERAL",
+    "category": "Human Rights",
+    "tag": "Indigenous peoples",
+    "es_top": true
+  },
+  {
+    "cluster": 6,
+    "size": 50,
+    "label": "deposits · cash deposits · tax",
+    "top_terms": "deposits, cash deposits, tax, financial system, financial, checks, cashier, financial institutions system",
+    "exemplars": "CASH DEPOSITS. THE TAXPAYER LACKS LEGAL INTEREST TO FILE A CHALLENGE AGAINST... PAR || CASH DEPOSITS. THE RESOLUTION BY WHICH THE RULES ARE ISSUED",
+    "category": "Financial",
+    "tag": "Cash deposits",
+    "es_top": false
+  },
+  {
+    "cluster": 7,
+    "size": 153,
+    "label": "marriage · divorce · spouses",
+    "top_terms": "marriage, divorce, spouses, couples, concubinage, household, spouse, compensation",
+    "exemplars": "SAME-SEX MARRIAGE. THERE IS NO REASON OF A CO || CONCUBINAGE. ARTICLE 65 OF THE FAMILY CODE FOR THE STATE OF MORE",
+    "category": "Civil",
+    "tag": "Marriage",
+    "es_top": false
+  },
+  {
+    "cluster": 8,
+    "size": 68,
+    "label": "industrial property · industrial · author",
+    "top_terms": "industrial property, industrial, author, trademark, copyright, image, works, federal copyright",
+    "exemplars": "RIGHT TO ONE'S OWN IMAGE. INTERPRETATION OF ARTICLE 87 OF THE FEDERAL LAW || EXPRESS DIFFERENTIATION BETWEEN \"TRADEMARKS\" AND \"TRADE NAMES\" IN THE LE",
+    "category": "Specialized",
+    "tag": "Industrial Property",
+    "es_top": false
+  },
+  {
+    "cluster": 9,
+    "size": 75,
+    "label": "telecommunications · federal telecommunications · broadcasting",
+    "top_terms": "telecommunications, federal telecommunications, broadcasting, telecommunications broadcasting, federal telecommunications institute, federal telecommunications broadcasting, federal institute, concessionaires",
+    "exemplars": "SEIZURE PROVIDED FOR IN ARTICLE 305 OF THE FEDERAL LAW ON TELECOMMUNICATIONS AND BROADCASTING. ARTICLES 223, SECOND PARAGRAPH",
+    "category": "Specialized",
+    "tag": "Telecommunications",
+    "es_top": false
+  },
+  {
+    "cluster": 10,
+    "size": 61,
+    "label": "energy · electric · electric energy",
+    "top_terms": "energy, electric, electric energy, hydrocarbons, supply, electricity, federal electricity, federal electricity commission",
+    "exemplars": "ENERGY REGULATORY COMMISSION. DETERMINATION OF THE CONSIDERATIONS || NATIONAL HYDROCARBONS COMMISSION. ARTICLE 13, SECTION XI, OF ITS",
+    "category": "Environmental",
+    "tag": "Energy",
+    "es_top": false
+  },
+  {
+    "cluster": 11,
+    "size": 103,
+    "label": "alimony · alimony · alimony pension",
+    "top_terms": "alimony, alimony, alimony pension, alimentary, pension, debtor, alimony, family",
+    "exemplars": "PROVISIONAL ALIMONY. ARTICLE 943 OF THE CIVIL PROCEDURE CODE || ALIMONY. THE CONTENT, REGULATION AND SCOPE OF THE OBLIGATION TO OTO",
+    "category": "Civil",
+    "tag": "Food",
+    "es_top": false
+  },
+  {
+    "cluster": 12,
+    "size": 107,
+    "label": "violence · torture · women",
+    "top_terms": "violence, torture, women, woman, gender perspective, family violence, family, victim",
+    "exemplars": "PRUEBA TESTIMONIAL DE LA VÍCTIMA DE VIOLENCIA FAMILIAR. SU VALORACIÓN || VIOLENCIA FAMILIAR. LA EXPRESIÓN \"O ANÁLOGA\" CONTENIDA EN EL ARTÍCULO",
+    "category": "Human Rights",
+    "tag": "Gender-based violence",
+    "es_top": true
+  },
+  {
+    "cluster": 13,
+    "size": 365,
+    "label": "minors · best interests · child",
+    "top_terms": "minors, best interest, child, custody, best interest minor, superior minor, mother, parental authority",
+    "exemplars": "MINORS VICTIMS OF CRIME. GUIDELINES IN CRIMINAL JUDICIAL PRACTICE || CUSTODY AND/OR LOSS OF PARENTAL AUTHORITY. THE RULINGS",
+    "category": "Human Rights",
+    "tag": "Girls, Boys and Adolescents",
+    "es_top": true
+  },
+  {
+    "cluster": 14,
+    "size": 52,
+    "label": "waters · water · national waters",
+    "top_terms": "water, water, national waters, national, use, lapse, fee, exploitation",
+    "exemplars": "WATER ACCESS. ARTICLES 177 OF THE FISCAL CODE OF MEXICO CITY || NATIONAL WATERS. ARTICLES 222, 223 AND 231 OF THE FEDERAL",
+    "category": "Environmental",
+    "tag": "Water",
+    "es_top": true
+  },
+  {
+    "cluster": 15,
+    "size": 129,
+    "label": "electoral · electoral · parties",
+    "top_terms": "electoral, electoral, parties, political parties, political, party, deputies, candidates",
+    "exemplars": "POPULAR MANDATE REVOCATION. ARTICLES 386 TO 390 OF THE LAW || PROPORTIONAL REPRESENTATION AT THE MUNICIPAL LEVEL. ARTICLE 216 OF",
+    "category": "Government and Electoral",
+    "tag": "Electoral",
+    "es_top": false
+  },
+  {
+    "cluster": 16,
+    "size": 82,
+    "label": "environment · environmental · environment",
+    "top_terms": "environment, environmental, environment, environmental, healthy environment, ecological, healthy environment, environmental protection",
+    "exemplars": "ENVIRONMENTAL DAMAGE. ITS CHARACTERISTICS AND ITS EVIDENTIARY STANDARD. || PROTECTION OF THE ENVIRONMENT AND PRESERVATION AND RESTORATION OF ECOLOGICAL BALANCE",
+    "category": "Environmental",
+    "tag": "Environment",
+    "es_top": true
+  },
+  {
+    "cluster": 17,
+    "size": 82,
+    "label": "municipal · municipality · municipal",
+    "top_terms": "municipal, municipality, municipal, municipalities, urban, urban development, settlements, human settlements",
+    "exemplars": "CIVIL PROCEDURAL MATTER. THE CONGRESS OF THE STATE OF MORELOS, WHEN ESTABLISHING || HUMAN SETTLEMENTS. ARTICLES 10, 28 TO 31 AND 63 TO 67 OF THE LAW O",
+    "category": "Government and Electoral",
+    "tag": "Municipalities",
+    "es_top": false
+  },
+  {
+    "cluster": 18,
+    "size": 370,
+    "label": "moral damage · compensation · patrimonial liability",
+    "top_terms": "moral damage, indemnification, patrimonial liability, comprehensive reparation, victims, victim, state patrimonial, state patrimonial liability",
+    "exemplars": "MORAL DAMAGE. ELEMENTS THAT MAY BE CONSIDERED FOR ITS QUANTIFICATION. || MONETARY AMOUNTS FOR COMPENSATION MEASURES FOR VICTIMS",
+    "category": "Civil",
+    "tag": "Moral damage",
+    "es_top": false
+  },
+  {
+    "cluster": 19,
+    "size": 100,
+    "label": "constitutional controversy · conventionality · officio",
+    "top_terms": "constitutional controversy, conventionality, ex officio, constitutional conventionality, diffuse, unconstitutionality action, diffuse control, constitutionality control",
+    "exemplars": "CONSTITUTIONAL CONTROVERSY. THE PROCEEDING MUST BE DISMISSED WHEN IT IS ... INVALIDITY OF GENERAL NORMS IN ACTIONS OF UNCONSTITUTIONALITY. EXT",
+    "category": "Procedural",
+    "tag": "Constitutional controversy",
+    "es_top": false
+  },
+  {
+    "cluster": 20,
+    "size": 72,
+    "label": "migration · migrants · immigration",
+    "top_terms": "migration, migrants, migratory, progressivity, principle of progressivity, migrant persons, cultural, economic social cultural",
+    "exemplars": "FREEDOM OF WORK. THE RESTRICTION ON NOTARIES TO SOLICIT || REGULATION OF PASSPORTS AND THE IDENTITY AND TRAVEL DOCUMENT. ITS ARTICLE",
+    "category": "Human Rights",
+    "tag": "Migration",
+    "es_top": true
+  },
+  {
+    "cluster": 21,
+    "size": 226,
+    "label": "freedom of expression · access to information · personal data",
+    "top_terms": "freedom of expression, access to information, personal data, communication, data protection, personal data protection, malice, private life",
+    "exemplars": "FREEDOM OF EXPRESSION AND RIGHT TO INFORMATION. THE ACTUAL MALICE STANDARD || FREEDOM OF EXPRESSION AND RIGHT OF ACCESS TO INFORMATION ON SOCIAL NETWORKS",
+    "category": "Human Rights",
+    "tag": "Freedom of expression",
+    "es_top": true
+  },
+  {
+    "cluster": 22,
+    "size": 65,
+    "label": "discriminatory · legal equality · discriminatory",
+    "top_terms": "discriminatory, legal equality, discriminatory, labor sphere, comparison, equality discrimination, woman, indirect",
+    "exemplars": "LEGAL EQUALITY. INTERPRETATION OF ARTICLE 24 OF THE AMERICAN CONVENTION || PRINCIPLE OF EQUALITY AND NON-DISCRIMINATION IN THE CONVENTION ON THE RIGHTS",
+    "category": "Human Rights",
+    "tag": "Discrimination",
+    "es_top": true
+  },
+  {
+    "cluster": 23,
+    "size": 61,
+    "label": "pro principle · pro persona · pro persona principle",
+    "top_terms": "pro principle, pro persona, pro persona principle, honor, interpretation principle, recognized human rights, recognized human rights, Mexican legal",
+    "exemplars": "HUMAN RIGHTS. FROM THE GENERAL OBLIGATION TO GUARANTEE THEM ARISES || HUMAN RIGHTS. CONSTITUTIONAL OBLIGATIONS OF THE AUTHORITIES IN",
+    "category": "Human Rights",
+    "tag": "Pro persona principle",
+    "es_top": false
+  },
+  {
+    "cluster": 24,
+    "size": 48,
+    "label": "special tax · production services · special tax on",
+    "top_terms": "special tax, production services, special tax on, production, special on, on production services, on production, special on production",
+    "exemplars": "TAX ADMINISTRATION SERVICE. THE POWER ESTABLISHED IN THE || SPECIAL TAX ON PRODUCTION AND SERVICES ON FLAVORED BEVERAGE",
+    "category": "Tax",
+    "tag": "Special tax",
+    "es_top": false
+  },
+  {
+    "cluster": 25,
+    "size": 70,
+    "label": "value added · aggregate · tax value",
+    "top_terms": "value added, added, tax value, value added tax, rate, tax, alienation, tax related",
+    "exemplars": "VALUE ADDED TAX. THE DELIVERY OF URBANIZATION WORKS TO THE MUNICIPALITY U || VALUE ADDED TAX. ACTS OR ACTIVITIES THAT ARE NOT SUBJECT",
+    "category": "Tax",
+    "tag": "VAT",
+    "es_top": false
+  },
+  {
+    "cluster": 26,
+    "size": 94,
+    "label": "supplementation · supplementation of complaint · deficient complaint",
+    "top_terms": "supplementation, supplementation complaint, deficient complaint, deficient, supplementation of deficient complaint, agrarian, deficiency, ejidatario",
+    "exemplars": "HEIRS. ARE LEGITIMIZED TO FILE AN AMPARO PROCEEDING IN DEFENSE || SUPPLEMENTATION OF DEFICIENT COMPLAINT IN AGRARIAN MATTERS. IT IS NOT ONLY APPROPRIATE TO",
+    "category": "Procedural",
+    "tag": "Supplementing the complaint",
+    "es_top": false
+  },
+  {
+    "cluster": 27,
+    "size": 46,
+    "label": "judicial protection · effective remedy · effective protection",
+    "top_terms": "judicial protection, effective remedy, effective protection, right to protection, effective judicial, effective judicial protection, right to judicial protection, due guarantees",
+    "exemplars": "HUMAN RIGHT TO DUE PROCESS. ELEMENTS THAT COMPRISE IT. || RIGHT TO EFFECTIVE JUDICIAL PROTECTION. SCOPE OF ARTICLE 17 D",
+    "category": "Procedural",
+    "tag": "Effective remedy",
+    "es_top": false
+  },
+  {
+    "cluster": 28,
+    "size": 50,
+    "label": "legitimate interest · collective · civil associations",
+    "top_terms": "legitimate interest, collective, civil associations, associations, legal interest, current, corporate purpose, collective nature",
+    "exemplars": "AMPARO RULINGS. THE PRINCIPLE OF RELATIVITY ADMITS MODULATIONS || PRINCIPLE OF RELATIVITY. ITS REINTERPRETATION FROM THE CONSTITUTIONAL REFORM",
+    "category": "Procedural",
+    "tag": "Legitimate interest",
+    "es_top": false
+  },
+  {
+    "cluster": 29,
+    "size": 45,
+    "label": "defender · adequate defense · accused",
+    "top_terms": "defender, adequate defense, accused, right to defense, licensed, licensed lawyer, lawyer, right to adequate defense",
+    "exemplars": "PROTECTED WITNESSES. MEASURES TO AVOID AFFECTING THE RIGHT OF DEFENSE || ADEQUATE DEFENSE. IT CANNOT BE ANALYZED AS A PROCEDURAL VIOLATION IN ASUNT",
+    "category": "Human Rights",
+    "tag": "Right to adequate defense",
+    "es_top": false
+  },
+  {
+    "cluster": 30,
+    "size": 77,
+    "label": "accounting · electronic · tax",
+    "top_terms": "accounting, electronic, tax, internet, tax administration, tax administration service, administration service, taxpayer",
+    "exemplars": "ELECTRONIC ACCOUNTING. ANNEX 24 OF THE MISCELLANEOUS FISCAL RESOLUTION || TEMPORARY RESTRICTION ON THE USE OF DIGITAL SEAL CERTIFICATES FOR",
+    "category": "Tax",
+    "tag": "Electronic Accounting",
+    "es_top": false
+  },
+  {
+    "cluster": 31,
+    "size": 327,
+    "label": "prison · penalties · strict construction",
+    "top_terms": "prison, penalties, strict legality, military, criminal Federal District, criminal district, federal criminal, criminal state",
+    "exemplars": "REINCIDENCIA. ARTICLE 33 OF THE PENAL CODE FOR THE STATE OF VERACRUZ || PENITENTIARY LABOR. ARTICLE 10, SECOND PARAGRAPH, OF THE LAW THAT",
+    "category": "Criminal",
+    "tag": "Prison and Persons Deprived of Liberty",
+    "es_top": true
+  },
+  {
+    "cluster": 32,
+    "size": 78,
+    "label": "responsibilities · administrative responsibilities · public servants",
+    "top_terms": "responsibilities, administrative responsibilities, public servants, public servants, administrative responsibilities public servants, administrative public servants, administrative servants, public servant",
+    "exemplars": "FEDERAL LAW ON ADMINISTRATIVE RESPONSIBILITIES OF PUBLIC SERVANTS || NATIONAL MILITARY SERVICE. THE SYSTEM PROVIDED FOR ITS RENDERING DOES NOT E",
+    "category": "Government and Electoral",
+    "tag": "Administrative Responsibilities",
+    "es_top": false
+  },
+  {
+    "cluster": 33,
+    "size": 55,
+    "label": "arrest · flagrancy · apprehension",
+    "top_terms": "arrest, flagrancy, apprehension, arrest warrant, police, detainee, handover, handover to authority",
+    "exemplars": "ARREST WARRANT. ARTICLE 141, SECTION III, OF THE NATIONAL CODE || LINEUP OF A DETAINEE CONDUCTED WITHOUT THE CONSENT OF THE PUBLIC PROSECUTOR",
+    "category": "Criminal",
+    "tag": "Detention",
+    "es_top": false
+  },
+  {
+    "cluster": 34,
+    "size": 49,
+    "label": "lapse · lapse of instance · inactivity",
+    "top_terms": "expiration, expiration of proceedings, inactivity, bis civil procedures, bis procedures, jalisco, civil procedures state, civil state",
+    "exemplars": "EQUALITY OF THE PARTIES IN PROCEEDINGS. ARTICLE 29 OF THE CÓDIGO DE PROCEDIM || EXPIRATION OF THE CRIMINAL ACTION. ARTICLE 282 OF THE CÓDIGO DE PROCEDIMIE",
+    "category": "Procedural",
+    "tag": "Lapse of the instance",
+    "es_top": false
+  },
+  {
+    "cluster": 35,
+    "size": 93,
+    "label": "customs · fine · merchandise",
+    "top_terms": "customs, fine, merchandise, foreign trade, exterior, fines, customs (adjective), infractions",
+    "exemplars": "FREE CUSTODY OF FOREIGN TRADE GOODS. ARTICLE 15 || ADMINISTRATIVE PROCEDURE IN CUSTOMS MATTERS. ARTICLE 153 OF THE",
+    "category": "Specialized",
+    "tag": "Customs",
+    "es_top": false
+  },
+  {
+    "cluster": 36,
+    "size": 47,
+    "label": "consolidation · companies · income tax",
+    "top_terms": "consolidation, companies, income tax return, payment, income, income tax, income tax, fiscal year",
+    "exemplars": "TAX CONSOLIDATION. WHILE THE PROVISIONS OF THE SYSTEM THAT REGUL || TAX CONSOLIDATION. PAYMENT OF THE CORRESPONDING DEFERRED TAX",
+    "category": "Tax",
+    "tag": "Tax consolidation",
+    "es_top": false
+  },
+  {
+    "cluster": 37,
+    "size": 302,
+    "label": "income tax · income · income tax",
+    "top_terms": "income tax, income, income tax law, tax on income, tax, income-related tax, deduction, taxpayers",
+    "exemplars": "IMPUESTO SOBRE LA RENTA POR ADQUISICIÓN DE BIENES INMUEBLES. ARTICLES 125, 130 AND 13 || INSTALLMENT SALES. ARTICLE 17, SECTION III, OF THE INCOME TAX LAW",
+    "category": "Tax",
+    "tag": "ISR",
+    "es_top": false
+  },
+  {
+    "cluster": 38,
+    "size": 134,
+    "label": "tax · fiscal year · revenue for the fiscal year",
+    "top_terms": "tax law, fiscal year, fiscal year revenue, revenue for fiscal year, condonation, quota, tax proportionality, fiscal",
+    "exemplars": "TAX INCENTIVES. ARTICLE 16, SECTION A, SUBSECTION III, OF THE LE || ADDITIONAL TAX. ARTICLES 119 TO 125 OF THE GENERAL LAW OF HACIE",
+    "category": "Tax",
+    "tag": "Tax general",
+    "es_top": false
+  },
+  {
+    "cluster": 39,
+    "size": 102,
+    "label": "financial services · financial · national commission",
+    "top_terms": "financial services, financial, national commission, credit instrument, securities, credit institutions, banking, operations",
+    "exemplars": "COMMERCIAL EXECUTIVE PROCEEDING. THE ADJUDICATOR CANNOT EXAMINE THE NEGOTIABLE INSTRUMENT ACTION *EX OFFICIO*. IT MUST BE EXERCISED IN THE COMMERCIAL EXECUTIVE PROCEEDING.",
+    "category": "Financial",
+    "tag": "Financial services",
+    "es_top": false
+  },
+  {
+    "cluster": 40,
+    "size": 47,
+    "label": "signature · electronic · electronic signature",
+    "top_terms": "signature, electronic, electronic signature, electronic, handwritten, certified, handwritten signature, notifications",
+    "exemplars": "DIRECT AMPARO PROCEEDING. THE CLAIM FILED THROUGH THE VIRTUAL TRIBUNAL, || CERTIFIED DIGITAL COPIES OF JUDICIAL FILES. FORMALITY",
+    "category": "Procedural",
+    "tag": "Electronic signature",
+    "es_top": false
+  },
+  {
+    "cluster": 41,
+    "size": 236,
+    "label": "innocence · presumption of innocence · national criminal procedures",
+    "top_terms": "presumption of innocence, presumption of innocence, national criminal procedure, national procedure, oral, accusatorial, immediacy, criminal proceeding",
+    "exemplars": "IN DUBIO PRO REO. OBLIGATIONS THAT THIS PRINCIPLE IMPOSES ON JUDGES || DIFFERENCES IN THE EVIDENTIARY DEBATE OF THE INTERMEDIATE STAGE AND THE TRIAL",
+    "category": "Criminal",
+    "tag": "Presumption of innocence",
+    "es_top": false
+  },
+  {
+    "cluster": 42,
+    "size": 47,
+    "label": "expert evidence · expert witness · expert evidence",
+    "top_terms": "expert evidence, expert, expert evidence, expert opinion, documentary evidence, objection, probative value, experts",
+    "exemplars": "EXPERT EVIDENCE IN THE COMMERCIAL ORAL PROCEEDING. THE REQUIREMENT OF PROPORCIO || PUBLIC DOCUMENTARY EVIDENCE. THE PROBATIVE VALUE ASSIGNED BY ARTICLE 280 OF THE",
+    "category": "Procedural",
+    "tag": "Expert evidence",
+    "es_top": false
+  },
+  {
+    "cluster": 43,
+    "size": 147,
+    "label": "contentious · administrative contentious · administrative contentious procedure",
+    "top_terms": "contentious, administrative contentious, administrative contentious procedure, contentious procedure, federal procedure, contentious proceeding, administrative contentious proceeding, federal contentious procedure",
+    "exemplars": "FEDERAL ADMINISTRATIVE CONTENTIOUS PROCEEDING. IT IS INADMISSIBLE AGAINST THE R || CONTENTIOUS ADMINISTRATIVE PROCEDURE. ARTICLE 58-2, LAST PARAGRAPH",
+    "category": "Procedural",
+    "tag": "Administrative contentious proceeding",
+    "es_top": false
+  },
+  {
+    "cluster": 44,
+    "size": 246,
+    "label": "taxpayer · tax · tax authority",
+    "top_terms": "taxpayer, tax, tax authority, taxpayers, refund, verification, verification powers, receipts",
+    "exemplars": "SECRETARÍA DE HACIENDA Y CRÉDITO PÚBLICO. TIENE LEGITIMACIÓN PARA PROM || DETERMINACIÓN PRESUNTIVA DE CONTRIBUCIONES. EL ARTÍCULO 41, FRACCIÓN I\n\nCorrection: the output must be in English and in ALL CAPS, as follows:\n\nMINISTRY OF FINANCE AND PUBLIC CREDIT. IT HAS STANDING TO PROM || PRESUMPTIVE DETERMINATION OF TAX CONTRIBUTIONS. ARTICLE 41, SECTION I",
+    "category": "Tax",
+    "tag": "Taxpayers",
+    "es_top": false
+  },
+  {
+    "cluster": 45,
+    "size": 52,
+    "label": "costs · order to pay costs · order to pay costs",
+    "top_terms": "costs, sentence, costs sentence, oral, oral commercial proceeding, oral commercial, oral proceeding, temerity",
+    "exemplars": "COUNTERCLAIM IN THE ORAL COMMERCIAL SUMMARY EXECUTIVE PROCEEDING. ARTICLE 1390 T || COSTS. ARTICLE 1084, SECTION IV, OF THE COMMERCIAL CODE, WHICH EST",
+    "category": "Procedural",
+    "tag": "Costs",
+    "es_top": false
+  },
+  {
+    "cluster": 46,
+    "size": 112,
+    "label": "forfeiture of ownership · ownership · forfeiture",
+    "top_terms": "asset forfeiture, ownership, forfeiture, real estate, public domain, mortgage, mortgage, auction",
+    "exemplars": "ASSET RETENTION. EVIDENTIARY STANDARD APPLICABLE TO ORDERING THIS || CIVIL FORFEITURE. SUBJECT-MATTER JURISDICTION TO HEAR ACTS",
+    "category": "Procedural",
+    "tag": "Forfeiture of Assets",
+    "es_top": false
+  },
+  {
+    "cluster": 47,
+    "size": 224,
+    "label": "jurisdiction to hear · hear appeal · hear proceeding",
+    "top_terms": "jurisdiction to hear, jurisdiction to hear appeal, jurisdiction to hear proceeding, jurisdictional, jurisdictional conflict, jurisdiction to hear amparo proceeding, produces effect in favor, produces effect",
+    "exemplars": "COMPETENCY CONFLICT. IT MUST BE DECLARED NON-EXISTENT WHEN A RULING EXISTS || REVIEW IN INDIRECT AMPARO PROCEEDING. THE COLLEGIATE CIRCUIT COURTS ES",
+    "category": "Procedural",
+    "tag": "Jurisdictional conflict",
+    "es_top": false
+  },
+  {
+    "cluster": 48,
+    "size": 227,
+    "label": "amparo review · direct amparo review · grievances",
+    "top_terms": "amparo review, direct amparo review, grievances, amparo review appeal, importance and transcendence, inoperative, admissibility of appeal, general norm",
+    "exemplars": "CONSTITUTIONAL QUESTION. FOR PURPOSES OF THE ADMISSIBILITY OF THE APPEAL OF || SUPREME COURT OF JUSTICE OF THE NATION JURISPRUDENCE. THE OBLIGATION",
+    "category": "Procedural",
+    "tag": "Amparo review appeal",
+    "es_top": false
+  },
+  {
+    "cluster": 49,
+    "size": 95,
+    "label": "recurso reclamación · reclamación · cómputo",
+    "top_terms": "reclamation appeal, reclamation, computation, computation of term, filing, direct amparo proceeding demand, president, filing of demand",
+    "exemplars": "RECURSO DE QUEJA. EL PLAZO PARA INTERPONERLO CONTRA EL AUTO EN EL QUE || RECURSO DE INCONFORMIDAD. SU PRESENTACIÓN ES OPORTUNA AUN CUANDO SE RE",
+    "category": "Procedural",
+    "tag": "Motion for reconsideration",
+    "es_top": false
+  },
+  {
+    "cluster": 50,
+    "size": 126,
+    "label": "provisional suspension · social interest · precautionary measure",
+    "top_terms": "provisional suspension, social interest, precautionary, precautionary measure, definitive suspension, suspension of proceedings, suspension of amparo proceeding, grant suspension",
+    "exemplars": "COMPLAINT APPEAL PROVIDED IN ARTICLE 95, SECTION VI, OF THE AMPARO LAW || SUSPENSION IN THE AMPARO PROCEEDING. THE POSTING OF THE BOND SET",
+    "category": "Procedural",
+    "tag": "Provisional suspension",
+    "es_top": false
+  },
+  {
+    "cluster": 51,
+    "size": 247,
+    "label": "irreparable harm · definitiveness · appeal remedy",
+    "top_terms": "irreparable harm, definitiveness, appeal remedy, aggrieved party, principle of definitiveness, victim aggrieved party, file amparo proceeding, victim",
+    "exemplars": "EXTINCIÓN DE DOMINIO. EL MINISTERIO PÚBLICO ESTÁ LEGITIMADO PARA PROMO\n\nNote that the source text is cut off at \"PROMO\" (it reads as the start of \"PROMOVER\"), and I have translated it exactly as given:\n\nEXTINCTION OF DOMAIN. THE PUBLIC PROSECUTOR'S OFFICE IS LEGITIMIZED TO PROMO",
+    "category": "Procedural",
+    "tag": "Acts of Irreparable Harm",
+    "es_top": false
+  },
+  {
+    "cluster": 52,
+    "size": 123,
+    "label": "grounds for dismissal · ground · dismissal of proceeding",
+    "top_terms": "grounds for dismissal, cause, dismissal of proceeding, dismissal of amparo proceeding, grounds for dismissal, unquestionable, manifestly unquestionable, dismissal provided for",
+    "exemplars": "REPOSICIÓN DEL PROCEDIMIENTO EN EL JUICIO DE AMPARO. PROCEDE CUANDO SE || IMPEDIMENTO POR CAUSA DE RELACIÓN CONYUGAL O PARENTESCO. PARA CALIFICA\n\nWait, that was not the instruction. Here is the translation:\n\nREPOSITION OF THE PROCEEDING IN THE AMPARO PROCEEDING. IT IS APPROPRIATE WHEN || IMPEDIMENT ON GROUNDS OF MARITAL RELATIONSHIP OR KINSHIP. TO QUALIFY",
+    "category": "Procedural",
+    "tag": "Grounds for dismissal",
+    "es_top": false
+  },
+  {
+    "cluster": 53,
+    "size": 71,
+    "label": "complaint appeal · fine · provided-for complaint appeal",
+    "top_terms": "complaint appeal, fine, provided complaint appeal, complaint provided, file, standing, complaint provided amparo, provided amparo",
+    "exemplars": "COMPLAINT APPEAL PROVIDED FOR IN ARTICLE 95, SECTION VI, OF THE AMPARO LAW || WITNESSES IN THE AMPARO PROCEEDING. EXCEPTIONALLY, THEY MAY FILE THE",
+    "category": "Procedural",
+    "tag": "Complaint appeal",
+    "es_top": false
+  },
+  {
+    "cluster": 54,
+    "size": 142,
+    "label": "inconformity · inconformity appeal · final judgment",
+    "top_terms": "inconformity, inconformity appeal, ejecutoria, amparo judgment, complied with, amparo judgments, incidente, nonperformance",
+    "exemplars": "RECURSO DE INCONFORMIDAD. SUBJECT MATTER OF SAID RECURSO. || SUBSTITUTE COMPLIANCE WITH AMPARO JUDGMENTS. REQUIREMENTS FOR ITS",
+    "category": "Procedural",
+    "tag": "Appeal of disagreement",
+    "es_top": false
+  }
+]
