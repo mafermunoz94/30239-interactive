@@ -730,6 +730,12 @@ main {
     cursor: pointer;
 }
 
+/* hovered in the "suggested tesis" list: fully visible even where the map is faded
+   (!important, since fading sets the opacity inline) */
+.landmark.is-spotlight {
+    opacity: 1 !important;
+}
+
 .landmark-halo {
     fill: none;
     stroke: white;

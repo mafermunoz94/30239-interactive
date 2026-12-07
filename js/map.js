@@ -141,12 +141,20 @@ pins.append("circle").attr("class", "landmark-dot").attr("fill", s => tagColor(s
 function sizeLandmarks() {
     pins.each(function () {
         const g = d3.select(this);
-        const r = pointR() * (g.classed("is-hover") ? 4 : 3.2);
+        const r = pointR() * (g.classed("is-spotlight") ? 5.5 : g.classed("is-hover") ? 4 : 3.2);
         g.select(".landmark-halo").attr("r", r).attr("stroke-width", 2.5 / zoomK);
         g.select(".landmark-dot").attr("r", r).attr("stroke-width", 1 / zoomK);
     });
 }
 sizeLandmarks();
+
+// a suggested tesis hovered in the topics aside: its pin grows, comes to the front and shows
+// even where the map is faded, so you can see where it sits. null puts it back
+export function spotlightPin(s) {
+    pins.classed("is-spotlight", p => p === s);
+    if (s) pins.filter(p => p === s).raise();
+    sizeLandmarks();
+}
 
 // selection ring: a white halo behind a ring in the category colour,
 // sized like the points so it stays proportional at any zoom level

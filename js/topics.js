@@ -5,7 +5,7 @@ import {
     tr, tesis, fmt, tagCenterUmap, TAG_COLOR, PAGE,
     categoryRows, tagRows, categoryPoints, tagPoints, landmarks,
 } from "./data.js";
-import { paintPoints, previewRing, zoomToFit, resetZoom } from "./map.js";
+import { paintPoints, previewRing, spotlightPin, zoomToFit, resetZoom } from "./map.js";
 import {
     selection, similarOn, showTesis, clearSimilar, close, landmarkButton, openLandmark,
 } from "./tesis.js";
@@ -95,7 +95,9 @@ export function renderTopics() {
     list.selectAll("button")
         .data(landmarks)
         .join("button")
-        .call(landmarkButton, openLandmark);
+        .call(landmarkButton, openLandmark)
+        .on("mouseenter", (event, s) => spotlightPin(s)) // show where it is on the map
+        .on("mouseleave", () => spotlightPin(null));
 
     updateTopicRows(lockedTag);
     renderTagList();
@@ -227,6 +229,7 @@ export function highlightCategory(cat) {
     currentCat = cat;
     lockedTag = null;
     previewRing(null); // its list item may vanish before mouseleave fires
+    spotlightPin(null); // same for a suggested tesis button
     paintPoints(cat);
     renderTopics();
 }
