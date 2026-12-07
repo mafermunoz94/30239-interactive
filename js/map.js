@@ -107,14 +107,15 @@ export function fadeLandmarks(visible) {
     d3.selectAll("#map .landmark").style("opacity", s => visible(s) ? 1 : 0.2);
 }
 
-// neighbor lines + rings, created before the selection ring so they sit under it
+// neighbor lines + dots, created before the selection ring so they sit under it
 export const similarLayer = zoomLayer.append("g").attr("class", "similar").style("display", "none");
 export const similarLines = similarLayer.append("g");
-export const similarRings = similarLayer.append("g");
+const similarTicks = similarLayer.append("g"); // from a spread-out dot back to its true position
+export const similarDots = similarLayer.append("g");
 
 // ---------- Landmarks ----------
 // bigger pins in the tag colour with a white halo and a dark ring, above the points and
-// under the selection/neighbor rings. Hover shows the hook; click opens the tesis (see main.js)
+// under the neighbor dots and the selection ring. Hover shows the hook; click opens the tesis (see main.js)
 const landmarkLayer = zoomLayer.insert("g", ".similar").attr("class", "landmarks");
 export const pins = landmarkLayer.selectAll("g")
     .data(landmarks)
@@ -219,12 +220,51 @@ function sizeTagLabel() {
         .style("stroke-width", `${3 / zoomK}px`);
 }
 
-// neighbor rings are a bit smaller than the selection ring to keep the hierarchy
-export function sizeSimilar() {
-    similarRings.selectAll("circle").attr("r", pointR() * 1.6);
-    similarRings.selectAll(".ring-halo").attr("stroke-width", 1.5 / zoomK);
-    similarRings.selectAll(".ring-stroke").attr("stroke-width", 0.75 / zoomK);
+// neighbor dots: a bit larger than a point, with a thin white outline so touching dots stay apart.
+// `center` is the selected tesis (given when the view opens; zooming reuses the last one)
+let similarCenter = null;
+export function sizeSimilar(center = similarCenter) {
+    similarCenter = center;
+    similarDots.selectAll("circle")
+        .attr("r", pointR() * 1.6)
+        .attr("stroke-width", 0.6 / zoomK);
     similarLines.selectAll("line").attr("stroke-width", 0.6 / zoomK);
+    spreadSimilar();
+}
+
+// neighbors that would overlap at this zoom are pushed apart just enough to stop touching,
+// each with a thin tick back to its true position. Dots that don't overlap stay put, and as
+// you zoom in (dots get smaller relative to the map) they slide back to where they belong
+const SPREAD_GAP = 0.5;   // screen px kept between spread-out dots
+const SPREAD_STEPS = 60;  // collision steps per layout: plenty for ~10 dots
+function spreadSimilar() {
+    const dots = similarDots.selectAll("circle");
+    if (!similarCenter || dots.empty()) return;
+
+    const gap = SPREAD_GAP / zoomK;
+    const cx = x(similarCenter.umap_x), cy = y(similarCenter.umap_y);
+    // the selection is fixed (fx/fy) and as big as its ring, so neighbors move away from it
+    const center = { x: cx, y: cy, fx: cx, fy: cy, r: pointR() * (landmarkOf.has(similarCenter) ? 4.4 : 2) };
+    const nodes = dots.data().map(v => ({ v, x0: x(v.d.umap_x), y0: y(v.d.umap_y), r: pointR() * 1.6 }));
+    nodes.forEach(n => { n.x = n.x0; n.y = n.y0; });
+
+    d3.forceSimulation([center, ...nodes])
+        .force("collide", d3.forceCollide(n => n.r + gap).iterations(2))
+        .stop()
+        .tick(SPREAD_STEPS);
+
+    const at = new Map(nodes.map(n => [n.v.d.tesis_id, n]));
+    dots.attr("cx", v => at.get(v.d.tesis_id).x).attr("cy", v => at.get(v.d.tesis_id).y);
+    similarLines.selectAll("line")
+        .attr("x2", v => at.get(v.d.tesis_id).x)
+        .attr("y2", v => at.get(v.d.tesis_id).y);
+    similarTicks.selectAll("line")
+        .data(nodes, n => n.v.d.tesis_id)
+        .join("line")
+        .attr("class", "neighbor-tick")
+        .attr("x1", n => n.x0).attr("y1", n => n.y0)
+        .attr("x2", n => n.x).attr("y2", n => n.y)
+        .attr("stroke-width", 0.6 / zoomK);
 }
 
 // ---------- Zoom ----------

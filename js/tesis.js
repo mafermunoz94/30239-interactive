@@ -4,7 +4,7 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { tr, dataDir, SHOW_LINES, GRAY, tagColor, neighbors, landmarkOf } from "./data.js";
 import {
-    x, y, points, similarLayer, similarLines, similarRings,
+    x, y, points, similarLayer, similarLines, similarDots,
     paintPoints, fadeLandmarks, showTagLabel, sizeSimilar,
     showRing, hideRing, previewRing, zoomToFit, zoomTo,
 } from "./map.js";
@@ -42,25 +42,26 @@ function drawSimilar(d) {
         .attr("x2", v => x(v.d.umap_x))
         .attr("y2", v => y(v.d.umap_y));
 
-    const rings = similarRings.selectAll("g.neighbor")
+    // neighbors: solid, slightly larger dots (no rings, so close neighbors don't stack up);
+    // only the selected tesis keeps a ring
+    similarDots.selectAll("circle")
         .data(vs, v => v.d.tesis_id)
-        .join(enter => {
-            const g = enter.append("g").attr("class", "neighbor");
-            g.append("circle").attr("class", "ring-halo");
-            g.append("circle").attr("class", "ring-stroke");
-            return g;
-        })
-        .attr("transform", v => `translate(${x(v.d.umap_x)},${y(v.d.umap_y)})`);
-    rings.select(".ring-stroke").attr("stroke", v => tagColor(v.d));
+        .join("circle")
+        .attr("class", "neighbor-dot")
+        .attr("cx", v => x(v.d.umap_x))
+        .attr("cy", v => y(v.d.umap_y))
+        .attr("fill", v => tagColor(v.d));
 
     similarLayer.style("display", null);
-    sizeSimilar();
+    sizeSimilar(d); // sizes the dots and spreads out any that overlap
     zoomToFit([d, ...vs.map(v => v.d)]);
 }
 
-// hovering a row in the list highlights that neighbor's ring and line on the map
+// hovering a row in the list highlights that neighbor's dot and line on the map,
+// and brings the dot to the front so it is never hidden in a tight cluster
 function hoverSimilar(t) {
-    similarRings.selectAll("g.neighbor").classed("is-hover", v => v.d === t);
+    similarDots.selectAll("circle").classed("is-hover", v => v.d === t)
+        .filter(v => v.d === t).raise();
     similarLines.selectAll("line").classed("is-hover", v => v.d === t);
 }
 

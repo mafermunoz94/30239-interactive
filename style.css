@@ -293,7 +293,7 @@ main {
     stroke: white;
 }
 
-/* similar tesis: neighbor rings reuse .ring-halo / .ring-stroke */
+/* similar tesis: lines from the selection to its neighbors, and a dot on each neighbor */
 .similar {
     fill: none;
     pointer-events: none;
@@ -309,7 +309,17 @@ main {
     stroke-opacity: 1;
 }
 
-.neighbor.is-hover .ring-stroke {
+.neighbor-dot {
+    stroke: white;
+}
+
+/* from a spread-out neighbor dot back to its true position (zero length when not moved) */
+.neighbor-tick {
+    stroke: var(--ink);
+    stroke-opacity: 0.6;
+}
+
+.neighbor-dot.is-hover {
     stroke: var(--ink);
 }
 

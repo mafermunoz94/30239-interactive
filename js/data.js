@@ -9,7 +9,7 @@ export const radius = 1.2;
 export const hoverScale = 1.3; // how much a point grows on hover
 
 export const PAGE = 10; // tesis listed per "Show more" in the tag list
-export const SHOW_LINES = true; // set to false to keep only the neighbor rings
+export const SHOW_LINES = true; // set to false to keep only the neighbor dots
 
 // language: UI strings and the data folder come from i18n.js (loaded before this module)
 export const { t: tr, dataDir } = window.I18N; // `tr`, since `t` is used for topics below
