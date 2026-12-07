@@ -56,7 +56,7 @@
             "detail.year": "Year",
             "detail.organo": "Court body",
             "detail.type": "Type",
-            "detail.ponente": "Justice rapporteur",
+            "detail.ponente": "Sitting Justice",
             "detail.loading": "Loading text...",
             "detail.source": "Open source",
         },
