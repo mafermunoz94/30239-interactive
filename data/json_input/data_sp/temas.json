@@ -1,1 +1,562 @@
-[{"cluster":-1,"size":1744,"label":"(noise)","top_terms":null,"exemplars":null,"category":"Sin tema","tag":"Sin tema","es_top":false},{"cluster":0,"size":63,"label":"aereo · transporte · pasajeros","top_terms":"aereo, transporte, pasajeros, aviacion, pasajero, aviacion civil, servicio transporte, puerto","exemplars":"AVIACIÓN CIVIL. EL ARTÍCULO 47 BIS, ANTEPENÚLTIMO PÁRRAFO, QUE OBLIGA  || AVIACIÓN CIVIL. EL ARTÍCULO 47 BIS, FRACCIÓN IV, DE LA LEY RELATIVA, Q","category":"Especializado","tag":"Aéreo","es_top":false},{"cluster":1,"size":54,"label":"federal competencia · competencia economica · federal competencia economica","top_terms":"federal competencia, competencia economica, federal competencia economica, monopolicas, practicas monopolicas, practicas, agentes economicos, comision federal competencia","exemplars":"PRÁCTICA MONOPÓLICA ABSOLUTA. PARA SU ACREDITAMIENTO LA AUTORIDAD PUED || PRÁCTICAS MONOPÓLICAS. LA AMPLIACIÓN DEL PERIODO DE INVESTIGACIÓN CONT","category":"Especializado","tag":"Competencia económica","es_top":false},{"cluster":2,"size":96,"label":"discapacidad · personas discapacidad · interdiccion","top_terms":"discapacidad, personas discapacidad, interdiccion, persona discapacidad, derechos personas discapacidad, derechos personas, capacidad juridica, sobre derechos personas","exemplars":"ESTADO DE INTERDICCIÓN. LA DETERMINACIÓN DE QUÉ ACTOS PUEDE REALIZAR P || ADOPCIÓN. EL TUTOR NO PUEDE SUSTITUIR LA VOLUNTAD DEL PADRE QUE DEBA O","category":"Derechos humanos","tag":"Discapacidad","es_top":true},{"cluster":3,"size":60,"label":"educacion · derecho educacion · educativo","top_terms":"educacion, derecho educacion, educativo, educativos, general educacion, educacion superior, escuela, sistema educativo","exemplars":"DERECHO FUNDAMENTAL A LA EDUCACIÓN. SU REFERENTE NORMATIVO EN EL SISTE || EDUCACIÓN. LOS ARTÍCULOS 163 Y 164 DE LA LEY GENERAL RELATIVA, NO VIOL","category":"Derechos humanos","tag":"Educación","es_top":true},{"cluster":4,"size":751,"label":"trabajadores · trabajador · federal trabajo","top_terms":"trabajadores, trabajador, federal trabajo, seguro social, pension, seguro, seguridad social, salario","exemplars":"ORGANISMOS DESCENTRALIZADOS. AL SER ENTIDADES INTEGRANTES DE LA ADMINI || HONORARIOS POR SERVICIOS PROFESIONALES. EL ARTÍCULO 2608 DEL CÓDIGO CI","category":"Laboral","tag":"Personas trabajadoras","es_top":false},{"cluster":5,"size":90,"label":"indigenas · pueblos · minera","top_terms":"indigenas, pueblos, minera, concesiones, indigena, comunidades, mineria, pueblos indigenas","exemplars":"PERSONAS Y PUEBLOS INDÍGENAS. SU DERECHO A FUNDAR O UTILIZAR LOS MEDIO || DERECHO EXTRAORDINARIO SOBRE MINERÍA. EL ARTÍCULO 270 DE LA LEY FEDERA","category":"Derechos humanos","tag":"Pueblos indígenas","es_top":true},{"cluster":6,"size":50,"label":"depositos · depositos efectivo · tributo","top_terms":"depositos, depositos efectivo, tributo, sistema financiero, financiero, cheques, caja, instituciones sistema","exemplars":"DEPÓSITOS EN EFECTIVO. EL CONTRIBUYENTE CARECE DE INTERÉS JURÍDICO PAR || DEPÓSITOS EN EFECTIVO. LA RESOLUCIÓN POR LA QUE SE EXPIDEN LAS REGLAS ","category":"Financiero","tag":"Depósitos en efectivo","es_top":false},{"cluster":7,"size":153,"label":"matrimonio · divorcio · conyuges","top_terms":"matrimonio, divorcio, conyuges, parejas, concubinato, hogar, conyuge, compensacion","exemplars":"MATRIMONIO ENTRE PERSONAS DEL MISMO SEXO. NO EXISTE RAZÓN DE ÍNDOLE CO || CONCUBINATO. EL ARTÍCULO 65 DEL CÓDIGO FAMILIAR PARA EL ESTADO DE MORE","category":"Civil","tag":"Matrimonio","es_top":false},{"cluster":8,"size":68,"label":"propiedad industrial · industrial · autor","top_terms":"propiedad industrial, industrial, autor, marca, derecho autor, imagen, obras, federal derecho autor","exemplars":"DERECHO A LA PROPIA IMAGEN. INTERPRETACIÓN DEL ARTÍCULO 87 DE LA LEY F || DIFERENCIACIÓN EXPRESA ENTRE \"MARCAS\" Y \"NOMBRES COMERCIALES\" EN LA LE","category":"Especializado","tag":"Propiedad industrial","es_top":false},{"cluster":9,"size":75,"label":"telecomunicaciones · federal telecomunicaciones · radiodifusion","top_terms":"telecomunicaciones, federal telecomunicaciones, radiodifusion, telecomunicaciones radiodifusion, instituto federal telecomunicaciones, federal telecomunicaciones radiodifusion, instituto federal, concesionarios","exemplars":"DECOMISO PREVISTO EN EL ARTÍCULO 305 DE LA LEY FEDERAL DE TELECOMUNICA || TELECOMUNICACIONES Y RADIODIFUSIÓN. LOS ARTÍCULOS 223, SEGUNDO PÁRRAFO","category":"Especializado","tag":"Telecomunicaciones","es_top":false},{"cluster":10,"size":61,"label":"energia · electrica · energia electrica","top_terms":"energia, electrica, energia electrica, hidrocarburos, suministro, electricidad, federal electricidad, comision federal electricidad","exemplars":"COMISIÓN REGULADORA DE ENERGÍA. DETERMINACIÓN DE LAS CONTRAPRESTACIONE || COMISIÓN NACIONAL DE HIDROCARBUROS. EL ARTÍCULO 13, FRACCIÓN XI, DE SU","category":"Ambiental","tag":"Energía","es_top":false},{"cluster":11,"size":103,"label":"alimentos · alimenticia · pension alimenticia","top_terms":"alimentos, alimenticia, pension alimenticia, alimentaria, pension, deudor, alimentario, familiar","exemplars":"PENSIÓN ALIMENTICIA PROVISIONAL. EL ARTÍCULO 943 DEL CÓDIGO DE PROCEDI || ALIMENTOS. EL CONTENIDO, REGULACIÓN Y ALCANCES DE LA OBLIGACIÓN DE OTO","category":"Civil","tag":"Alimentos","es_top":false},{"cluster":12,"size":107,"label":"violencia · tortura · mujeres","top_terms":"violencia, tortura, mujeres, mujer, perspectiva genero, violencia familiar, familiar, victima","exemplars":"PRUEBA TESTIMONIAL DE LA VÍCTIMA DE VIOLENCIA FAMILIAR. SU VALORACIÓN  || VIOLENCIA FAMILIAR. LA EXPRESIÓN \"O ANÁLOGA\" CONTENIDA EN EL ARTÍCULO ","category":"Derechos humanos","tag":"Violencia de género","es_top":true},{"cluster":13,"size":365,"label":"menores · interes superior · nino","top_terms":"menores, interes superior, nino, custodia, interes superior menor, superior menor, madre, patria potestad","exemplars":"MENORES VÍCTIMAS DEL DELITO. DIRECTRICES EN LA PRÁCTICA JUDICIAL PENAL || GUARDA Y CUSTODIA Y\/O PÉRDIDA DE LA PATRIA POTESTAD. LAS RESOLUCIONES ","category":"Derechos humanos","tag":"Niñas, niños y adolescentes","es_top":true},{"cluster":14,"size":52,"label":"aguas · agua · aguas nacionales","top_terms":"aguas, agua, aguas nacionales, nacionales, aprovechamiento, caducidad, cuota, explotacion","exemplars":"ACCESO AL AGUA. LOS ARTÍCULOS 177 DEL CÓDIGO FISCAL DE LA CIUDAD DE MÉ || AGUAS NACIONALES. LOS ARTÍCULOS 222, 223 Y 231 DE LA LEY FEDERAL DE DE","category":"Ambiental","tag":"Agua","es_top":true},{"cluster":15,"size":129,"label":"electoral · electorales · partidos","top_terms":"electoral, electorales, partidos, partidos politicos, politicos, partido, diputados, candidatos","exemplars":"REVOCACIÓN DEL MANDATO POPULAR. LOS ARTÍCULOS DEL 386 AL 390 DE LA LEY || REPRESENTACIÓN PROPORCIONAL EN EL ÁMBITO MUNICIPAL. EL ARTÍCULO 216 DE","category":"Gobierno y electoral","tag":"Electoral","es_top":false},{"cluster":16,"size":82,"label":"ambiente · ambiental · medio ambiente","top_terms":"ambiente, ambiental, medio ambiente, ambientales, ambiente sano, ecologico, medio ambiente sano, proteccion ambiente","exemplars":"DAÑO AMBIENTAL. SUS CARACTERÍSTICAS Y SU ESTÁNDAR PROBATORIO. || PROTECCIÓN AL AMBIENTE Y PRESERVACIÓN Y RESTAURACIÓN DEL EQUILIBRIO EC","category":"Ambiental","tag":"Medio ambiente","es_top":true},{"cluster":17,"size":82,"label":"municipal · municipio · municipales","top_terms":"municipal, municipio, municipales, municipios, urbano, desarrollo urbano, asentamientos, asentamientos humanos","exemplars":"MATERIA PROCESAL CIVIL. EL CONGRESO DEL ESTADO DE MORELOS, AL ESTABLEC || ASENTAMIENTOS HUMANOS. LOS ARTÍCULOS 10, 28 A 31 Y 63 A 67 DE LA LEY D","category":"Gobierno y electoral","tag":"Municipios","es_top":false},{"cluster":18,"size":370,"label":"dano moral · indemnizacion · responsabilidad patrimonial","top_terms":"dano moral, indemnizacion, responsabilidad patrimonial, reparacion integral, victimas, victima, patrimonial estado, responsabilidad patrimonial estado","exemplars":"DAÑO MORAL. ELEMENTOS QUE PUEDEN CONSIDERARSE PARA SU CUANTIFICACIÓN. || MONTOS ECONÓMICOS POR CONCEPTO DE MEDIDAS DE COMPENSACIÓN PARA LAS VÍC","category":"Civil","tag":"Daño moral","es_top":false},{"cluster":19,"size":100,"label":"controversia constitucional · convencionalidad · officio","top_terms":"controversia constitucional, convencionalidad, officio, constitucionalidad convencionalidad, difuso, accion inconstitucionalidad, control difuso, control constitucionalidad","exemplars":"CONTROVERSIA CONSTITUCIONAL. DEBE SOBRESEERSE EN EL JUICIO CUANDO SE I || INVALIDEZ DE NORMAS GENERALES EN ACCIONES DE INCONSTITUCIONALIDAD. EXT","category":"Procesal","tag":"Controversia constitucional","es_top":false},{"cluster":20,"size":72,"label":"migracion · migrantes · migratoria","top_terms":"migracion, migrantes, migratoria, progresividad, principio progresividad, personas migrantes, culturales, economicos sociales culturales","exemplars":"LIBERTAD DE TRABAJO. LA RESTRICCIÓN A LAS PERSONAS NOTARIAS PARA SOLIC || REGLAMENTO DE PASAPORTES Y DEL DOCUMENTO DE IDENTIDAD Y VIAJE. SU ARTÍ","category":"Derechos humanos","tag":"Migración","es_top":true},{"cluster":21,"size":226,"label":"libertad expresion · acceso informacion · datos personales","top_terms":"libertad expresion, acceso informacion, datos personales, comunicacion, proteccion datos, proteccion datos personales, malicia, vida privada","exemplars":"LIBERTAD DE EXPRESIÓN Y DERECHO A LA INFORMACIÓN. EL ESTÁNDAR DE REAL  || LIBERTAD DE EXPRESIÓN Y DERECHO DE ACCESO A LA INFORMACIÓN EN REDES SO","category":"Derechos humanos","tag":"Libertad de expresión","es_top":true},{"cluster":22,"size":65,"label":"discriminatorio · igualdad juridica · discriminatorios","top_terms":"discriminatorio, igualdad juridica, discriminatorios, ambito laboral, comparacion, igualdad discriminacion, mujer, indirecta","exemplars":"IGUALDAD JURÍDICA. INTERPRETACIÓN DEL ARTÍCULO 24 DE LA CONVENCIÓN AME || PRINCIPIO DE IGUALDAD Y NO DISCRIMINACIÓN EN LA CONVENCIÓN SOBRE LOS D","category":"Derechos humanos","tag":"Discriminación","es_top":true},{"cluster":23,"size":61,"label":"principio pro · pro persona · principio pro persona","top_terms":"principio pro, pro persona, principio pro persona, honor, principio interpretacion, derechos humanos reconocidos, humanos reconocidos, juridico mexicano","exemplars":"DERECHOS HUMANOS. DE LA OBLIGACIÓN GENERAL DE GARANTIZARLOS, DERIVA EL || DERECHOS HUMANOS. OBLIGACIONES CONSTITUCIONALES DE LAS AUTORIDADES EN ","category":"Derechos humanos","tag":"Principio pro persona","es_top":false},{"cluster":24,"size":48,"label":"impuesto especial · produccion servicios · impuesto especial sobre","top_terms":"impuesto especial, produccion servicios, impuesto especial sobre, produccion, especial sobre, sobre produccion servicios, sobre produccion, especial sobre produccion","exemplars":"SERVICIO DE ADMINISTRACIÓN TRIBUTARIA. LA ATRIBUCIÓN ESTABLECIDA EN EL || IMPUESTO ESPECIAL SOBRE PRODUCCIÓN Y SERVICIOS SOBRE BEBIDAS SABORIZAD","category":"Fiscal","tag":"Impuesto especial","es_top":false},{"cluster":25,"size":70,"label":"valor agregado · agregado · impuesto valor","top_terms":"valor agregado, agregado, impuesto valor, impuesto valor agregado, tasa, tributaria, enajenacion, impuesto relativo","exemplars":"VALOR AGREGADO. LA ENTREGA DE LAS OBRAS DE URBANIZACIÓN AL MUNICIPIO U || IMPUESTO AL VALOR AGREGADO. LOS ACTOS O ACTIVIDADES QUE NO SON OBJETO ","category":"Fiscal","tag":"IVA","es_top":false},{"cluster":26,"size":94,"label":"suplencia · suplencia queja · queja deficiente","top_terms":"suplencia, suplencia queja, queja deficiente, deficiente, suplencia queja deficiente, agraria, deficiencia, ejidatario","exemplars":"HEREDEROS. ESTÁN LEGITIMADOS PARA PROMOVER JUICIO DE AMPARO EN DEFENSA || SUPLENCIA DE LA QUEJA DEFICIENTE EN MATERIA AGRARIA. NO SÓLO PROCEDE A","category":"Procesal","tag":"Suplencia de la queja","es_top":false},{"cluster":27,"size":46,"label":"tutela jurisdiccional · recurso efectivo · tutela efectiva","top_terms":"tutela jurisdiccional, recurso efectivo, tutela efectiva, derecho tutela, jurisdiccional efectiva, tutela jurisdiccional efectiva, derecho tutela jurisdiccional, garantias debido","exemplars":"DERECHO HUMANO AL DEBIDO PROCESO. ELEMENTOS QUE LO INTEGRAN. || DERECHO A LA TUTELA JURISDICCIONAL EFECTIVA. ALCANCE DEL ARTÍCULO 17 D","category":"Procesal","tag":"Recurso efectivo","es_top":false},{"cluster":28,"size":50,"label":"interes legitimo · colectiva · asociaciones civiles","top_terms":"interes legitimo, colectiva, asociaciones civiles, asociaciones, interes juridico, actual, objeto social, naturaleza colectiva","exemplars":"SENTENCIAS DE AMPARO. EL PRINCIPIO DE RELATIVIDAD ADMITE MODULACIONES  || PRINCIPIO DE RELATIVIDAD. SU REINTERPRETACIÓN A PARTIR DE LA REFORMA C","category":"Procesal","tag":"Interés legítimo","es_top":false},{"cluster":29,"size":45,"label":"defensor · defensa adecuada · imputado","top_terms":"defensor, defensa adecuada, imputado, derecho defensa, licenciado, licenciado derecho, abogado, derecho defensa adecuada","exemplars":"TESTIGOS PROTEGIDOS. MEDIDAS PARA NO AFECTAR EL DERECHO DE DEFENSA DEL || DEFENSA ADECUADA. NO PUEDE ANALIZARSE COMO VIOLACIÓN PROCESAL EN ASUNT","category":"Derechos humanos","tag":"Derecho a una defensa adecuada","es_top":false},{"cluster":30,"size":77,"label":"contabilidad · electronica · fiscales","top_terms":"contabilidad, electronica, fiscales, internet, administracion tributaria, servicio administracion tributaria, servicio administracion, contribuyente","exemplars":"CONTABILIDAD ELECTRÓNICA. EL ANEXO 24 DE LA RESOLUCIÓN MISCELÁNEA FISC || RESTRICCIÓN TEMPORAL DEL USO DE LOS CERTIFICADOS DE SELLO DIGITAL PARA","category":"Fiscal","tag":"Contabilidad electrónica","es_top":false},{"cluster":31,"size":327,"label":"prision · penas · taxatividad","top_terms":"prision, penas, taxatividad, militar, penal distrito federal, penal distrito, penal federal, penal estado","exemplars":"REINCIDENCIA. EL ARTÍCULO 33 DEL CÓDIGO PENAL PARA EL ESTADO DE VERACR || TRABAJO PENITENCIARIO. EL ARTÍCULO 10, PÁRRAFO SEGUNDO, DE LA LEY QUE ","category":"Penal","tag":"Prisión y personas privadas de la libertad","es_top":true},{"cluster":32,"size":78,"label":"responsabilidades · responsabilidades administrativas · servidores","top_terms":"responsabilidades, responsabilidades administrativas, servidores, servidores publicos, responsabilidades administrativas servidores, administrativas servidores publicos, administrativas servidores, servidor publico","exemplars":"LEY FEDERAL DE RESPONSABILIDADES ADMINISTRATIVAS DE LOS SERVIDORES PÚB || SERVICIO MILITAR NACIONAL. EL SISTEMA PREVISTO PARA SU PRESTACIÓN NO E","category":"Gobierno y electoral","tag":"Responsabilidades administrativas","es_top":false},{"cluster":33,"size":55,"label":"detencion · flagrancia · aprehension","top_terms":"detencion, flagrancia, aprehension, orden aprehension, policia, detenido, puesta, puesta disposicion","exemplars":"ORDEN DE APREHENSIÓN. EL ARTÍCULO 141, FRACCIÓN III, DEL CÓDIGO NACION || RECONOCIMIENTO DE UN DETENIDO REALIZADA SIN LA ANUENCIA DEL AGENTE DEL","category":"Penal","tag":"Detención","es_top":false},{"cluster":34,"size":49,"label":"caducidad · caducidad instancia · inactividad","top_terms":"caducidad, caducidad instancia, inactividad, bis procedimientos civiles, bis procedimientos, jalisco, procedimientos civiles estado, civiles estado","exemplars":"IGUALDAD PROCESAL DE LAS PARTES. EL ARTÍCULO 29 DEL CÓDIGO DE PROCEDIM || CADUCIDAD DE LA ACCIÓN PENAL. EL ARTÍCULO 282 DEL CÓDIGO DE PROCEDIMIE","category":"Procesal","tag":"Caducidad de la instancia","es_top":false},{"cluster":35,"size":93,"label":"aduanera · multa · mercancias","top_terms":"aduanera, multa, mercancias, comercio exterior, exterior, multas, aduanero, infracciones","exemplars":"CUSTODIA GRATUITA DE MERCANCÍAS DE COMERCIO EXTERIOR. EL ARTÍCULO 15,  || PROCEDIMIENTO ADMINISTRATIVO EN MATERIA ADUANERA. EL ARTÍCULO 153 DE L","category":"Especializado","tag":"Aduanas","es_top":false},{"cluster":36,"size":47,"label":"consolidacion · sociedades · sobre renta","top_terms":"consolidacion, sociedades, sobre renta, entero, renta, impuesto sobre renta, impuesto sobre, ejercicio fiscal","exemplars":"CONSOLIDACIÓN FISCAL. EN TANTO LAS DISPOSICIONES DEL SISTEMA QUE REGUL || CONSOLIDACIÓN FISCAL. EL ENTERO DEL IMPUESTO DIFERIDO CORRESPONDIENTE ","category":"Fiscal","tag":"Consolidación fiscal","es_top":false},{"cluster":37,"size":302,"label":"renta · sobre renta · impuesto sobre renta","top_terms":"renta, sobre renta, impuesto sobre renta, impuesto sobre, tributaria, impuesto relativo, deduccion, contribuyentes","exemplars":"RENTA POR ADQUISICIÓN DE BIENES INMUEBLES. LOS ARTÍCULOS 125, 130 Y 13 || ENAJENACIÓN A PLAZOS. EL ARTÍCULO 17, FRACCIÓN III, DE LA LEY DEL IMPU","category":"Fiscal","tag":"ISR","es_top":false},{"cluster":38,"size":134,"label":"tributaria · ejercicio fiscal · ingresos ejercicio","top_terms":"tributaria, ejercicio fiscal, ingresos ejercicio, ingresos ejercicio fiscal, condonacion, cuota, proporcionalidad tributaria, fiscales","exemplars":"ESTÍMULOS FISCALES. EL ARTÍCULO 16, APARTADO A, FRACCIÓN III, DE LA LE || IMPUESTO ADICIONAL. LOS ARTÍCULOS 119 A 125 DE LA LEY GENERAL DE HACIE","category":"Fiscal","tag":"Tributario general","es_top":false},{"cluster":39,"size":102,"label":"servicios financieros · financieros · comision nacional","top_terms":"servicios financieros, financieros, comision nacional, titulo credito, titulos, instituciones credito, bancaria, operaciones","exemplars":"JUICIO EJECUTIVO MERCANTIL. EL JUZGADOR NO PUEDE ANALIZAR DE OFICIO LA || ACCIÓN CAMBIARIA. DEBE EJERCERSE EN LA VÍA EJECUTIVA MERCANTIL.","category":"Financiero","tag":"Servicios financieros","es_top":false},{"cluster":40,"size":47,"label":"firma · electronica · firma electronica","top_terms":"firma, electronica, firma electronica, electronico, autografa, certificada, firma autografa, notificaciones","exemplars":"JUICIO DE AMPARO DIRECTO. LA DEMANDA PRESENTADA VÍA TRIBUNAL VIRTUAL,  || COPIAS DE EXPEDIENTES JUDICIALES CERTIFICADAS DIGITALMENTE. FORMALIDAD","category":"Procesal","tag":"Firma electrónica","es_top":false},{"cluster":41,"size":236,"label":"inocencia · presuncion inocencia · nacional procedimientos penales","top_terms":"inocencia, presuncion inocencia, nacional procedimientos penales, nacional procedimientos, oral, acusatorio, inmediacion, proceso penal","exemplars":"IN DUBIO PRO REO. OBLIGACIONES QUE ESTABLECE ESTE PRINCIPIO A LOS JUEC || DIFERENCIAS EN EL DEBATE PROBATORIO DE LA ETAPA INTERMEDIA Y EL JUICIO","category":"Penal","tag":"Presunción de inocencia","es_top":false},{"cluster":42,"size":47,"label":"pericial · perito · prueba pericial","top_terms":"pericial, perito, prueba pericial, dictamen, documental, objecion, valor probatorio, peritos","exemplars":"PRUEBA PERICIAL EN EL JUICIO ORAL MERCANTIL. LA EXIGENCIA DE PROPORCIO || DOCUMENTAL PÚBLICA. EL VALOR PROBATORIO QUE ASIGNA EL ARTÍCULO 280 DEL","category":"Procesal","tag":"Prueba pericial","es_top":false},{"cluster":43,"size":147,"label":"contencioso · contencioso administrativo · procedimiento contencioso administrativo","top_terms":"contencioso, contencioso administrativo, procedimiento contencioso administrativo, procedimiento contencioso, federal procedimiento, juicio contencioso, juicio contencioso administrativo, federal procedimiento contencioso","exemplars":"JUICIO CONTENCIOSO ADMINISTRATIVO FEDERAL. ES IMPROCEDENTE CONTRA LA R || PROCEDIMIENTO CONTENCIOSO ADMINISTRATIVO. EL ARTÍCULO 58-2, PÁRRAFO ÚL","category":"Procesal","tag":"Juicio contencioso administrativo","es_top":false},{"cluster":44,"size":246,"label":"contribuyente · fiscales · autoridad fiscal","top_terms":"contribuyente, fiscales, autoridad fiscal, contribuyentes, devolucion, comprobacion, facultades comprobacion, comprobantes","exemplars":"SECRETARÍA DE HACIENDA Y CRÉDITO PÚBLICO. TIENE LEGITIMACIÓN PARA PROM || DETERMINACIÓN PRESUNTIVA DE CONTRIBUCIONES. EL ARTÍCULO 41, FRACCIÓN I","category":"Fiscal","tag":"Personas contribuyentes","es_top":false},{"cluster":45,"size":52,"label":"costas · condena · condena costas","top_terms":"costas, condena, condena costas, oral, juicio oral mercantil, oral mercantil, juicio oral, temeridad","exemplars":"RECONVENCIÓN EN EL JUICIO EJECUTIVO MERCANTIL ORAL. EL ARTÍCULO 1390 T || COSTAS. EL ARTÍCULO 1084, FRACCIÓN IV, DEL CÓDIGO DE COMERCIO, QUE EST","category":"Procesal","tag":"Costas","es_top":false},{"cluster":46,"size":112,"label":"extincion dominio · dominio · extincion","top_terms":"extincion dominio, dominio, extincion, inmueble, publico propiedad, hipoteca, hipotecaria, remate","exemplars":"RETENCIÓN DE BIENES. ESTÁNDAR PROBATORIO APLICABLE PARA DECRETAR ESTA  || EXTINCIÓN DE DOMINIO. LA COMPETENCIA POR MATERIA PARA CONOCER DE ACTOS","category":"Procesal","tag":"Extinción de dominio","es_top":false},{"cluster":47,"size":224,"label":"competencia conocer · conocer recurso · conocer juicio","top_terms":"competencia conocer, conocer recurso, conocer juicio, competencial, conflicto competencial, conocer juicio amparo, surte favor, surte","exemplars":"CONFLICTO COMPETENCIAL. DEBE DECLARARSE INEXISTENTE CUANDO EXISTA RESO || REVISIÓN EN AMPARO INDIRECTO. LOS TRIBUNALES COLEGIADOS DE CIRCUITO ES","category":"Procesal","tag":"Conflicto competencial","es_top":false},{"cluster":48,"size":227,"label":"revision amparo · revision amparo directo · agravios","top_terms":"revision amparo, revision amparo directo, agravios, recurso revision amparo, importancia trascendencia, inoperantes, procedencia recurso, norma general","exemplars":"CUESTIÓN CONSTITUCIONAL. PARA EFECTOS DE LA PROCEDENCIA DEL RECURSO DE || JURISPRUDENCIA DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN. LA OBLIGA","category":"Procesal","tag":"Recurso de revisión en amparo","es_top":false},{"cluster":49,"size":95,"label":"recurso reclamacion · reclamacion · computo","top_terms":"recurso reclamacion, reclamacion, computo, computo plazo, interposicion, demanda amparo directo, presidente, presentacion demanda","exemplars":"RECURSO DE QUEJA. EL PLAZO PARA INTERPONERLO CONTRA EL AUTO EN EL QUE  || RECURSO DE INCONFORMIDAD. SU PRESENTACIÓN ES OPORTUNA AUN CUANDO SE RE","category":"Procesal","tag":"Recurso de reclamación","es_top":false},{"cluster":50,"size":126,"label":"suspension provisional · interes social · cautelar","top_terms":"suspension provisional, interes social, cautelar, medida cautelar, suspension definitiva, suspension juicio, suspension juicio amparo, conceder suspension","exemplars":"RECURSO DE QUEJA PREVISTO EN EL ARTÍCULO 95, FRACCIÓN VI, DE LA LEY DE || SUSPENSIÓN EN EL JUICIO DE AMPARO. LA EXHIBICIÓN DE LA GARANTÍA FIJADA","category":"Procesal","tag":"Suspensión provisional","es_top":false},{"cluster":51,"size":247,"label":"imposible reparacion · definitividad · recurso apelacion","top_terms":"imposible reparacion, definitividad, recurso apelacion, ofendido, principio definitividad, victima ofendido, promover juicio amparo, victima","exemplars":"EXTINCIÓN DE DOMINIO. EL MINISTERIO PÚBLICO ESTÁ LEGITIMADO PARA PROMO || PROCEDIMIENTOS SEGUIDOS ANTE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN","category":"Procesal","tag":"Actos de imposible reparación","es_top":false},{"cluster":52,"size":123,"label":"causa improcedencia · causal · improcedencia juicio","top_terms":"causa improcedencia, causal, improcedencia juicio, improcedencia juicio amparo, causal improcedencia, indudable, manifiesta indudable, improcedencia prevista","exemplars":"REPOSICIÓN DEL PROCEDIMIENTO EN EL JUICIO DE AMPARO. PROCEDE CUANDO SE || IMPEDIMENTO POR CAUSA DE RELACIÓN CONYUGAL O PARENTESCO. PARA CALIFICA","category":"Procesal","tag":"Causales de improcedencia","es_top":false},{"cluster":53,"size":71,"label":"recurso queja · multa · recurso queja previsto","top_terms":"recurso queja, multa, recurso queja previsto, queja previsto, interponer, legitimacion, queja previsto amparo, previsto amparo","exemplars":"RECURSO DE QUEJA PREVISTO EN EL ARTÍCULO 95, FRACCIÓN VI, DE LA LEY DE || TESTIGOS EN EL JUICIO DE AMPARO. EXCEPCIONALMENTE PUEDEN INTERPONER EL","category":"Procesal","tag":"Recurso de queja","es_top":false},{"cluster":54,"size":142,"label":"inconformidad · recurso inconformidad · ejecutoria","top_terms":"inconformidad, recurso inconformidad, ejecutoria, sentencia amparo, cumplida, sentencias amparo, incidente, inejecucion","exemplars":"RECURSO DE INCONFORMIDAD. MATERIA DE ESTUDIO DE DICHO RECURSO. || CUMPLIMIENTO SUSTITUTO DE LAS SENTENCIAS DE AMPARO. REQUISITOS PARA SU","category":"Procesal","tag":"Recurso de inconformidad","es_top":false}]
+[
+    {
+        "cluster": -1,
+        "size": 1744,
+        "label": "(noise)",
+        "top_terms": null,
+        "exemplars": null,
+        "category": "Sin tema",
+        "tag": "Sin tema",
+        "es_top": false
+    },
+    {
+        "cluster": 0,
+        "size": 63,
+        "label": "aereo · transporte · pasajeros",
+        "top_terms": "aereo, transporte, pasajeros, aviacion, pasajero, aviacion civil, servicio transporte, puerto",
+        "exemplars": "AVIACIÓN CIVIL. EL ARTÍCULO 47 BIS, ANTEPENÚLTIMO PÁRRAFO, QUE OBLIGA  || AVIACIÓN CIVIL. EL ARTÍCULO 47 BIS, FRACCIÓN IV, DE LA LEY RELATIVA, Q",
+        "category": "Especializado",
+        "tag": "Aéreo",
+        "es_top": false
+    },
+    {
+        "cluster": 1,
+        "size": 54,
+        "label": "federal competencia · competencia economica · federal competencia economica",
+        "top_terms": "federal competencia, competencia economica, federal competencia economica, monopolicas, practicas monopolicas, practicas, agentes economicos, comision federal competencia",
+        "exemplars": "PRÁCTICA MONOPÓLICA ABSOLUTA. PARA SU ACREDITAMIENTO LA AUTORIDAD PUED || PRÁCTICAS MONOPÓLICAS. LA AMPLIACIÓN DEL PERIODO DE INVESTIGACIÓN CONT",
+        "category": "Especializado",
+        "tag": "Competencia económica",
+        "es_top": false
+    },
+    {
+        "cluster": 2,
+        "size": 96,
+        "label": "discapacidad · personas discapacidad · interdiccion",
+        "top_terms": "discapacidad, personas discapacidad, interdiccion, persona discapacidad, derechos personas discapacidad, derechos personas, capacidad juridica, sobre derechos personas",
+        "exemplars": "ESTADO DE INTERDICCIÓN. LA DETERMINACIÓN DE QUÉ ACTOS PUEDE REALIZAR P || ADOPCIÓN. EL TUTOR NO PUEDE SUSTITUIR LA VOLUNTAD DEL PADRE QUE DEBA O",
+        "category": "Derechos humanos",
+        "tag": "Discapacidad",
+        "es_top": true
+    },
+    {
+        "cluster": 3,
+        "size": 60,
+        "label": "educacion · derecho educacion · educativo",
+        "top_terms": "educacion, derecho educacion, educativo, educativos, general educacion, educacion superior, escuela, sistema educativo",
+        "exemplars": "DERECHO FUNDAMENTAL A LA EDUCACIÓN. SU REFERENTE NORMATIVO EN EL SISTE || EDUCACIÓN. LOS ARTÍCULOS 163 Y 164 DE LA LEY GENERAL RELATIVA, NO VIOL",
+        "category": "Derechos humanos",
+        "tag": "Educación",
+        "es_top": true
+    },
+    {
+        "cluster": 4,
+        "size": 751,
+        "label": "trabajadores · trabajador · federal trabajo",
+        "top_terms": "trabajadores, trabajador, federal trabajo, seguro social, pension, seguro, seguridad social, salario",
+        "exemplars": "ORGANISMOS DESCENTRALIZADOS. AL SER ENTIDADES INTEGRANTES DE LA ADMINI || HONORARIOS POR SERVICIOS PROFESIONALES. EL ARTÍCULO 2608 DEL CÓDIGO CI",
+        "category": "Laboral",
+        "tag": "Personas trabajadoras",
+        "es_top": false
+    },
+    {
+        "cluster": 5,
+        "size": 90,
+        "label": "indigenas · pueblos · minera",
+        "top_terms": "indigenas, pueblos, minera, concesiones, indigena, comunidades, mineria, pueblos indigenas",
+        "exemplars": "PERSONAS Y PUEBLOS INDÍGENAS. SU DERECHO A FUNDAR O UTILIZAR LOS MEDIO || DERECHO EXTRAORDINARIO SOBRE MINERÍA. EL ARTÍCULO 270 DE LA LEY FEDERA",
+        "category": "Derechos humanos",
+        "tag": "Pueblos indígenas",
+        "es_top": true
+    },
+    {
+        "cluster": 6,
+        "size": 50,
+        "label": "depositos · depositos efectivo · tributo",
+        "top_terms": "depositos, depositos efectivo, tributo, sistema financiero, financiero, cheques, caja, instituciones sistema",
+        "exemplars": "DEPÓSITOS EN EFECTIVO. EL CONTRIBUYENTE CARECE DE INTERÉS JURÍDICO PAR || DEPÓSITOS EN EFECTIVO. LA RESOLUCIÓN POR LA QUE SE EXPIDEN LAS REGLAS ",
+        "category": "Financiero",
+        "tag": "Depósitos en efectivo",
+        "es_top": false
+    },
+    {
+        "cluster": 7,
+        "size": 153,
+        "label": "matrimonio · divorcio · conyuges",
+        "top_terms": "matrimonio, divorcio, conyuges, parejas, concubinato, hogar, conyuge, compensacion",
+        "exemplars": "MATRIMONIO ENTRE PERSONAS DEL MISMO SEXO. NO EXISTE RAZÓN DE ÍNDOLE CO || CONCUBINATO. EL ARTÍCULO 65 DEL CÓDIGO FAMILIAR PARA EL ESTADO DE MORE",
+        "category": "Civil",
+        "tag": "Matrimonio",
+        "es_top": false
+    },
+    {
+        "cluster": 8,
+        "size": 68,
+        "label": "propiedad industrial · industrial · autor",
+        "top_terms": "propiedad industrial, industrial, autor, marca, derecho autor, imagen, obras, federal derecho autor",
+        "exemplars": "DERECHO A LA PROPIA IMAGEN. INTERPRETACIÓN DEL ARTÍCULO 87 DE LA LEY F || DIFERENCIACIÓN EXPRESA ENTRE \"MARCAS\" Y \"NOMBRES COMERCIALES\" EN LA LE",
+        "category": "Especializado",
+        "tag": "Propiedad industrial",
+        "es_top": false
+    },
+    {
+        "cluster": 9,
+        "size": 75,
+        "label": "telecomunicaciones · federal telecomunicaciones · radiodifusion",
+        "top_terms": "telecomunicaciones, federal telecomunicaciones, radiodifusion, telecomunicaciones radiodifusion, instituto federal telecomunicaciones, federal telecomunicaciones radiodifusion, instituto federal, concesionarios",
+        "exemplars": "DECOMISO PREVISTO EN EL ARTÍCULO 305 DE LA LEY FEDERAL DE TELECOMUNICA || TELECOMUNICACIONES Y RADIODIFUSIÓN. LOS ARTÍCULOS 223, SEGUNDO PÁRRAFO",
+        "category": "Especializado",
+        "tag": "Telecomunicaciones",
+        "es_top": false
+    },
+    {
+        "cluster": 10,
+        "size": 61,
+        "label": "energia · electrica · energia electrica",
+        "top_terms": "energia, electrica, energia electrica, hidrocarburos, suministro, electricidad, federal electricidad, comision federal electricidad",
+        "exemplars": "COMISIÓN REGULADORA DE ENERGÍA. DETERMINACIÓN DE LAS CONTRAPRESTACIONE || COMISIÓN NACIONAL DE HIDROCARBUROS. EL ARTÍCULO 13, FRACCIÓN XI, DE SU",
+        "category": "Ambiental",
+        "tag": "Energía",
+        "es_top": false
+    },
+    {
+        "cluster": 11,
+        "size": 103,
+        "label": "alimentos · alimenticia · pension alimenticia",
+        "top_terms": "alimentos, alimenticia, pension alimenticia, alimentaria, pension, deudor, alimentario, familiar",
+        "exemplars": "PENSIÓN ALIMENTICIA PROVISIONAL. EL ARTÍCULO 943 DEL CÓDIGO DE PROCEDI || ALIMENTOS. EL CONTENIDO, REGULACIÓN Y ALCANCES DE LA OBLIGACIÓN DE OTO",
+        "category": "Civil",
+        "tag": "Alimentos",
+        "es_top": false
+    },
+    {
+        "cluster": 12,
+        "size": 107,
+        "label": "violencia · tortura · mujeres",
+        "top_terms": "violencia, tortura, mujeres, mujer, perspectiva genero, violencia familiar, familiar, victima",
+        "exemplars": "PRUEBA TESTIMONIAL DE LA VÍCTIMA DE VIOLENCIA FAMILIAR. SU VALORACIÓN  || VIOLENCIA FAMILIAR. LA EXPRESIÓN \"O ANÁLOGA\" CONTENIDA EN EL ARTÍCULO ",
+        "category": "Derechos humanos",
+        "tag": "Violencia de género y otros tipos de violencia",
+        "es_top": true
+    },
+    {
+        "cluster": 13,
+        "size": 365,
+        "label": "menores · interes superior · nino",
+        "top_terms": "menores, interes superior, nino, custodia, interes superior menor, superior menor, madre, patria potestad",
+        "exemplars": "MENORES VÍCTIMAS DEL DELITO. DIRECTRICES EN LA PRÁCTICA JUDICIAL PENAL || GUARDA Y CUSTODIA Y\/O PÉRDIDA DE LA PATRIA POTESTAD. LAS RESOLUCIONES ",
+        "category": "Derechos humanos",
+        "tag": "Niñas, niños y adolescentes",
+        "es_top": true
+    },
+    {
+        "cluster": 14,
+        "size": 52,
+        "label": "aguas · agua · aguas nacionales",
+        "top_terms": "aguas, agua, aguas nacionales, nacionales, aprovechamiento, caducidad, cuota, explotacion",
+        "exemplars": "ACCESO AL AGUA. LOS ARTÍCULOS 177 DEL CÓDIGO FISCAL DE LA CIUDAD DE MÉ || AGUAS NACIONALES. LOS ARTÍCULOS 222, 223 Y 231 DE LA LEY FEDERAL DE DE",
+        "category": "Ambiental",
+        "tag": "Agua",
+        "es_top": true
+    },
+    {
+        "cluster": 15,
+        "size": 129,
+        "label": "electoral · electorales · partidos",
+        "top_terms": "electoral, electorales, partidos, partidos politicos, politicos, partido, diputados, candidatos",
+        "exemplars": "REVOCACIÓN DEL MANDATO POPULAR. LOS ARTÍCULOS DEL 386 AL 390 DE LA LEY || REPRESENTACIÓN PROPORCIONAL EN EL ÁMBITO MUNICIPAL. EL ARTÍCULO 216 DE",
+        "category": "Gobierno y electoral",
+        "tag": "Electoral",
+        "es_top": false
+    },
+    {
+        "cluster": 16,
+        "size": 82,
+        "label": "ambiente · ambiental · medio ambiente",
+        "top_terms": "ambiente, ambiental, medio ambiente, ambientales, ambiente sano, ecologico, medio ambiente sano, proteccion ambiente",
+        "exemplars": "DAÑO AMBIENTAL. SUS CARACTERÍSTICAS Y SU ESTÁNDAR PROBATORIO. || PROTECCIÓN AL AMBIENTE Y PRESERVACIÓN Y RESTAURACIÓN DEL EQUILIBRIO EC",
+        "category": "Ambiental",
+        "tag": "Medio ambiente",
+        "es_top": true
+    },
+    {
+        "cluster": 17,
+        "size": 82,
+        "label": "municipal · municipio · municipales",
+        "top_terms": "municipal, municipio, municipales, municipios, urbano, desarrollo urbano, asentamientos, asentamientos humanos",
+        "exemplars": "MATERIA PROCESAL CIVIL. EL CONGRESO DEL ESTADO DE MORELOS, AL ESTABLEC || ASENTAMIENTOS HUMANOS. LOS ARTÍCULOS 10, 28 A 31 Y 63 A 67 DE LA LEY D",
+        "category": "Gobierno y electoral",
+        "tag": "Municipios",
+        "es_top": false
+    },
+    {
+        "cluster": 18,
+        "size": 370,
+        "label": "dano moral · indemnizacion · responsabilidad patrimonial",
+        "top_terms": "dano moral, indemnizacion, responsabilidad patrimonial, reparacion integral, victimas, victima, patrimonial estado, responsabilidad patrimonial estado",
+        "exemplars": "DAÑO MORAL. ELEMENTOS QUE PUEDEN CONSIDERARSE PARA SU CUANTIFICACIÓN. || MONTOS ECONÓMICOS POR CONCEPTO DE MEDIDAS DE COMPENSACIÓN PARA LAS VÍC",
+        "category": "Civil",
+        "tag": "Daño moral",
+        "es_top": false
+    },
+    {
+        "cluster": 19,
+        "size": 100,
+        "label": "controversia constitucional · convencionalidad · officio",
+        "top_terms": "controversia constitucional, convencionalidad, officio, constitucionalidad convencionalidad, difuso, accion inconstitucionalidad, control difuso, control constitucionalidad",
+        "exemplars": "CONTROVERSIA CONSTITUCIONAL. DEBE SOBRESEERSE EN EL JUICIO CUANDO SE I || INVALIDEZ DE NORMAS GENERALES EN ACCIONES DE INCONSTITUCIONALIDAD. EXT",
+        "category": "Procesal",
+        "tag": "Controversia constitucional",
+        "es_top": false
+    },
+    {
+        "cluster": 20,
+        "size": 72,
+        "label": "migracion · migrantes · migratoria",
+        "top_terms": "migracion, migrantes, migratoria, progresividad, principio progresividad, personas migrantes, culturales, economicos sociales culturales",
+        "exemplars": "LIBERTAD DE TRABAJO. LA RESTRICCIÓN A LAS PERSONAS NOTARIAS PARA SOLIC || REGLAMENTO DE PASAPORTES Y DEL DOCUMENTO DE IDENTIDAD Y VIAJE. SU ARTÍ",
+        "category": "Derechos humanos",
+        "tag": "Migración",
+        "es_top": true
+    },
+    {
+        "cluster": 21,
+        "size": 226,
+        "label": "libertad expresion · acceso informacion · datos personales",
+        "top_terms": "libertad expresion, acceso informacion, datos personales, comunicacion, proteccion datos, proteccion datos personales, malicia, vida privada",
+        "exemplars": "LIBERTAD DE EXPRESIÓN Y DERECHO A LA INFORMACIÓN. EL ESTÁNDAR DE REAL  || LIBERTAD DE EXPRESIÓN Y DERECHO DE ACCESO A LA INFORMACIÓN EN REDES SO",
+        "category": "Derechos humanos",
+        "tag": "Libertad de expresión",
+        "es_top": true
+    },
+    {
+        "cluster": 22,
+        "size": 65,
+        "label": "discriminatorio · igualdad juridica · discriminatorios",
+        "top_terms": "discriminatorio, igualdad juridica, discriminatorios, ambito laboral, comparacion, igualdad discriminacion, mujer, indirecta",
+        "exemplars": "IGUALDAD JURÍDICA. INTERPRETACIÓN DEL ARTÍCULO 24 DE LA CONVENCIÓN AME || PRINCIPIO DE IGUALDAD Y NO DISCRIMINACIÓN EN LA CONVENCIÓN SOBRE LOS D",
+        "category": "Derechos humanos",
+        "tag": "Discriminación",
+        "es_top": true
+    },
+    {
+        "cluster": 23,
+        "size": 61,
+        "label": "principio pro · pro persona · principio pro persona",
+        "top_terms": "principio pro, pro persona, principio pro persona, honor, principio interpretacion, derechos humanos reconocidos, humanos reconocidos, juridico mexicano",
+        "exemplars": "DERECHOS HUMANOS. DE LA OBLIGACIÓN GENERAL DE GARANTIZARLOS, DERIVA EL || DERECHOS HUMANOS. OBLIGACIONES CONSTITUCIONALES DE LAS AUTORIDADES EN ",
+        "category": "Derechos humanos",
+        "tag": "Principio pro persona",
+        "es_top": false
+    },
+    {
+        "cluster": 24,
+        "size": 48,
+        "label": "impuesto especial · produccion servicios · impuesto especial sobre",
+        "top_terms": "impuesto especial, produccion servicios, impuesto especial sobre, produccion, especial sobre, sobre produccion servicios, sobre produccion, especial sobre produccion",
+        "exemplars": "SERVICIO DE ADMINISTRACIÓN TRIBUTARIA. LA ATRIBUCIÓN ESTABLECIDA EN EL || IMPUESTO ESPECIAL SOBRE PRODUCCIÓN Y SERVICIOS SOBRE BEBIDAS SABORIZAD",
+        "category": "Fiscal",
+        "tag": "Impuesto especial",
+        "es_top": false
+    },
+    {
+        "cluster": 25,
+        "size": 70,
+        "label": "valor agregado · agregado · impuesto valor",
+        "top_terms": "valor agregado, agregado, impuesto valor, impuesto valor agregado, tasa, tributaria, enajenacion, impuesto relativo",
+        "exemplars": "VALOR AGREGADO. LA ENTREGA DE LAS OBRAS DE URBANIZACIÓN AL MUNICIPIO U || IMPUESTO AL VALOR AGREGADO. LOS ACTOS O ACTIVIDADES QUE NO SON OBJETO ",
+        "category": "Fiscal",
+        "tag": "IVA",
+        "es_top": false
+    },
+    {
+        "cluster": 26,
+        "size": 94,
+        "label": "suplencia · suplencia queja · queja deficiente",
+        "top_terms": "suplencia, suplencia queja, queja deficiente, deficiente, suplencia queja deficiente, agraria, deficiencia, ejidatario",
+        "exemplars": "HEREDEROS. ESTÁN LEGITIMADOS PARA PROMOVER JUICIO DE AMPARO EN DEFENSA || SUPLENCIA DE LA QUEJA DEFICIENTE EN MATERIA AGRARIA. NO SÓLO PROCEDE A",
+        "category": "Procesal",
+        "tag": "Suplencia de la queja",
+        "es_top": false
+    },
+    {
+        "cluster": 27,
+        "size": 46,
+        "label": "tutela jurisdiccional · recurso efectivo · tutela efectiva",
+        "top_terms": "tutela jurisdiccional, recurso efectivo, tutela efectiva, derecho tutela, jurisdiccional efectiva, tutela jurisdiccional efectiva, derecho tutela jurisdiccional, garantias debido",
+        "exemplars": "DERECHO HUMANO AL DEBIDO PROCESO. ELEMENTOS QUE LO INTEGRAN. || DERECHO A LA TUTELA JURISDICCIONAL EFECTIVA. ALCANCE DEL ARTÍCULO 17 D",
+        "category": "Procesal",
+        "tag": "Recurso efectivo",
+        "es_top": false
+    },
+    {
+        "cluster": 28,
+        "size": 50,
+        "label": "interes legitimo · colectiva · asociaciones civiles",
+        "top_terms": "interes legitimo, colectiva, asociaciones civiles, asociaciones, interes juridico, actual, objeto social, naturaleza colectiva",
+        "exemplars": "SENTENCIAS DE AMPARO. EL PRINCIPIO DE RELATIVIDAD ADMITE MODULACIONES  || PRINCIPIO DE RELATIVIDAD. SU REINTERPRETACIÓN A PARTIR DE LA REFORMA C",
+        "category": "Procesal",
+        "tag": "Interés legítimo",
+        "es_top": false
+    },
+    {
+        "cluster": 29,
+        "size": 45,
+        "label": "defensor · defensa adecuada · imputado",
+        "top_terms": "defensor, defensa adecuada, imputado, derecho defensa, licenciado, licenciado derecho, abogado, derecho defensa adecuada",
+        "exemplars": "TESTIGOS PROTEGIDOS. MEDIDAS PARA NO AFECTAR EL DERECHO DE DEFENSA DEL || DEFENSA ADECUADA. NO PUEDE ANALIZARSE COMO VIOLACIÓN PROCESAL EN ASUNT",
+        "category": "Derechos humanos",
+        "tag": "Derecho a una defensa adecuada",
+        "es_top": false
+    },
+    {
+        "cluster": 30,
+        "size": 77,
+        "label": "contabilidad · electronica · fiscales",
+        "top_terms": "contabilidad, electronica, fiscales, internet, administracion tributaria, servicio administracion tributaria, servicio administracion, contribuyente",
+        "exemplars": "CONTABILIDAD ELECTRÓNICA. EL ANEXO 24 DE LA RESOLUCIÓN MISCELÁNEA FISC || RESTRICCIÓN TEMPORAL DEL USO DE LOS CERTIFICADOS DE SELLO DIGITAL PARA",
+        "category": "Fiscal",
+        "tag": "Contabilidad electrónica",
+        "es_top": false
+    },
+    {
+        "cluster": 31,
+        "size": 327,
+        "label": "prision · penas · taxatividad",
+        "top_terms": "prision, penas, taxatividad, militar, penal distrito federal, penal distrito, penal federal, penal estado",
+        "exemplars": "REINCIDENCIA. EL ARTÍCULO 33 DEL CÓDIGO PENAL PARA EL ESTADO DE VERACR || TRABAJO PENITENCIARIO. EL ARTÍCULO 10, PÁRRAFO SEGUNDO, DE LA LEY QUE ",
+        "category": "Penal",
+        "tag": "Prisión y personas privadas de la libertad",
+        "es_top": true
+    },
+    {
+        "cluster": 32,
+        "size": 78,
+        "label": "responsabilidades · responsabilidades administrativas · servidores",
+        "top_terms": "responsabilidades, responsabilidades administrativas, servidores, servidores publicos, responsabilidades administrativas servidores, administrativas servidores publicos, administrativas servidores, servidor publico",
+        "exemplars": "LEY FEDERAL DE RESPONSABILIDADES ADMINISTRATIVAS DE LOS SERVIDORES PÚB || SERVICIO MILITAR NACIONAL. EL SISTEMA PREVISTO PARA SU PRESTACIÓN NO E",
+        "category": "Gobierno y electoral",
+        "tag": "Responsabilidades administrativas",
+        "es_top": false
+    },
+    {
+        "cluster": 33,
+        "size": 55,
+        "label": "detencion · flagrancia · aprehension",
+        "top_terms": "detencion, flagrancia, aprehension, orden aprehension, policia, detenido, puesta, puesta disposicion",
+        "exemplars": "ORDEN DE APREHENSIÓN. EL ARTÍCULO 141, FRACCIÓN III, DEL CÓDIGO NACION || RECONOCIMIENTO DE UN DETENIDO REALIZADA SIN LA ANUENCIA DEL AGENTE DEL",
+        "category": "Penal",
+        "tag": "Detención",
+        "es_top": false
+    },
+    {
+        "cluster": 34,
+        "size": 49,
+        "label": "caducidad · caducidad instancia · inactividad",
+        "top_terms": "caducidad, caducidad instancia, inactividad, bis procedimientos civiles, bis procedimientos, jalisco, procedimientos civiles estado, civiles estado",
+        "exemplars": "IGUALDAD PROCESAL DE LAS PARTES. EL ARTÍCULO 29 DEL CÓDIGO DE PROCEDIM || CADUCIDAD DE LA ACCIÓN PENAL. EL ARTÍCULO 282 DEL CÓDIGO DE PROCEDIMIE",
+        "category": "Procesal",
+        "tag": "Caducidad de la instancia",
+        "es_top": false
+    },
+    {
+        "cluster": 35,
+        "size": 93,
+        "label": "aduanera · multa · mercancias",
+        "top_terms": "aduanera, multa, mercancias, comercio exterior, exterior, multas, aduanero, infracciones",
+        "exemplars": "CUSTODIA GRATUITA DE MERCANCÍAS DE COMERCIO EXTERIOR. EL ARTÍCULO 15,  || PROCEDIMIENTO ADMINISTRATIVO EN MATERIA ADUANERA. EL ARTÍCULO 153 DE L",
+        "category": "Especializado",
+        "tag": "Aduanas",
+        "es_top": false
+    },
+    {
+        "cluster": 36,
+        "size": 47,
+        "label": "consolidacion · sociedades · sobre renta",
+        "top_terms": "consolidacion, sociedades, sobre renta, entero, renta, impuesto sobre renta, impuesto sobre, ejercicio fiscal",
+        "exemplars": "CONSOLIDACIÓN FISCAL. EN TANTO LAS DISPOSICIONES DEL SISTEMA QUE REGUL || CONSOLIDACIÓN FISCAL. EL ENTERO DEL IMPUESTO DIFERIDO CORRESPONDIENTE ",
+        "category": "Fiscal",
+        "tag": "Consolidación fiscal",
+        "es_top": false
+    },
+    {
+        "cluster": 37,
+        "size": 302,
+        "label": "renta · sobre renta · impuesto sobre renta",
+        "top_terms": "renta, sobre renta, impuesto sobre renta, impuesto sobre, tributaria, impuesto relativo, deduccion, contribuyentes",
+        "exemplars": "RENTA POR ADQUISICIÓN DE BIENES INMUEBLES. LOS ARTÍCULOS 125, 130 Y 13 || ENAJENACIÓN A PLAZOS. EL ARTÍCULO 17, FRACCIÓN III, DE LA LEY DEL IMPU",
+        "category": "Fiscal",
+        "tag": "ISR",
+        "es_top": false
+    },
+    {
+        "cluster": 38,
+        "size": 134,
+        "label": "tributaria · ejercicio fiscal · ingresos ejercicio",
+        "top_terms": "tributaria, ejercicio fiscal, ingresos ejercicio, ingresos ejercicio fiscal, condonacion, cuota, proporcionalidad tributaria, fiscales",
+        "exemplars": "ESTÍMULOS FISCALES. EL ARTÍCULO 16, APARTADO A, FRACCIÓN III, DE LA LE || IMPUESTO ADICIONAL. LOS ARTÍCULOS 119 A 125 DE LA LEY GENERAL DE HACIE",
+        "category": "Fiscal",
+        "tag": "Tributario general",
+        "es_top": false
+    },
+    {
+        "cluster": 39,
+        "size": 102,
+        "label": "servicios financieros · financieros · comision nacional",
+        "top_terms": "servicios financieros, financieros, comision nacional, titulo credito, titulos, instituciones credito, bancaria, operaciones",
+        "exemplars": "JUICIO EJECUTIVO MERCANTIL. EL JUZGADOR NO PUEDE ANALIZAR DE OFICIO LA || ACCIÓN CAMBIARIA. DEBE EJERCERSE EN LA VÍA EJECUTIVA MERCANTIL.",
+        "category": "Financiero",
+        "tag": "Servicios financieros",
+        "es_top": false
+    },
+    {
+        "cluster": 40,
+        "size": 47,
+        "label": "firma · electronica · firma electronica",
+        "top_terms": "firma, electronica, firma electronica, electronico, autografa, certificada, firma autografa, notificaciones",
+        "exemplars": "JUICIO DE AMPARO DIRECTO. LA DEMANDA PRESENTADA VÍA TRIBUNAL VIRTUAL,  || COPIAS DE EXPEDIENTES JUDICIALES CERTIFICADAS DIGITALMENTE. FORMALIDAD",
+        "category": "Procesal",
+        "tag": "Firma electrónica",
+        "es_top": false
+    },
+    {
+        "cluster": 41,
+        "size": 236,
+        "label": "inocencia · presuncion inocencia · nacional procedimientos penales",
+        "top_terms": "inocencia, presuncion inocencia, nacional procedimientos penales, nacional procedimientos, oral, acusatorio, inmediacion, proceso penal",
+        "exemplars": "IN DUBIO PRO REO. OBLIGACIONES QUE ESTABLECE ESTE PRINCIPIO A LOS JUEC || DIFERENCIAS EN EL DEBATE PROBATORIO DE LA ETAPA INTERMEDIA Y EL JUICIO",
+        "category": "Penal",
+        "tag": "Procesal penal",
+        "es_top": false
+    },
+    {
+        "cluster": 42,
+        "size": 47,
+        "label": "pericial · perito · prueba pericial",
+        "top_terms": "pericial, perito, prueba pericial, dictamen, documental, objecion, valor probatorio, peritos",
+        "exemplars": "PRUEBA PERICIAL EN EL JUICIO ORAL MERCANTIL. LA EXIGENCIA DE PROPORCIO || DOCUMENTAL PÚBLICA. EL VALOR PROBATORIO QUE ASIGNA EL ARTÍCULO 280 DEL",
+        "category": "Procesal",
+        "tag": "Prueba pericial",
+        "es_top": false
+    },
+    {
+        "cluster": 43,
+        "size": 147,
+        "label": "contencioso · contencioso administrativo · procedimiento contencioso administrativo",
+        "top_terms": "contencioso, contencioso administrativo, procedimiento contencioso administrativo, procedimiento contencioso, federal procedimiento, juicio contencioso, juicio contencioso administrativo, federal procedimiento contencioso",
+        "exemplars": "JUICIO CONTENCIOSO ADMINISTRATIVO FEDERAL. ES IMPROCEDENTE CONTRA LA R || PROCEDIMIENTO CONTENCIOSO ADMINISTRATIVO. EL ARTÍCULO 58-2, PÁRRAFO ÚL",
+        "category": "Procesal",
+        "tag": "Juicio contencioso administrativo",
+        "es_top": false
+    },
+    {
+        "cluster": 44,
+        "size": 246,
+        "label": "contribuyente · fiscales · autoridad fiscal",
+        "top_terms": "contribuyente, fiscales, autoridad fiscal, contribuyentes, devolucion, comprobacion, facultades comprobacion, comprobantes",
+        "exemplars": "SECRETARÍA DE HACIENDA Y CRÉDITO PÚBLICO. TIENE LEGITIMACIÓN PARA PROM || DETERMINACIÓN PRESUNTIVA DE CONTRIBUCIONES. EL ARTÍCULO 41, FRACCIÓN I",
+        "category": "Fiscal",
+        "tag": "Personas contribuyentes",
+        "es_top": false
+    },
+    {
+        "cluster": 45,
+        "size": 52,
+        "label": "costas · condena · condena costas",
+        "top_terms": "costas, condena, condena costas, oral, juicio oral mercantil, oral mercantil, juicio oral, temeridad",
+        "exemplars": "RECONVENCIÓN EN EL JUICIO EJECUTIVO MERCANTIL ORAL. EL ARTÍCULO 1390 T || COSTAS. EL ARTÍCULO 1084, FRACCIÓN IV, DEL CÓDIGO DE COMERCIO, QUE EST",
+        "category": "Procesal",
+        "tag": "Costas",
+        "es_top": false
+    },
+    {
+        "cluster": 46,
+        "size": 112,
+        "label": "extincion dominio · dominio · extincion",
+        "top_terms": "extincion dominio, dominio, extincion, inmueble, publico propiedad, hipoteca, hipotecaria, remate",
+        "exemplars": "RETENCIÓN DE BIENES. ESTÁNDAR PROBATORIO APLICABLE PARA DECRETAR ESTA  || EXTINCIÓN DE DOMINIO. LA COMPETENCIA POR MATERIA PARA CONOCER DE ACTOS",
+        "category": "Procesal",
+        "tag": "Extinción de dominio",
+        "es_top": false
+    },
+    {
+        "cluster": 47,
+        "size": 224,
+        "label": "competencia conocer · conocer recurso · conocer juicio",
+        "top_terms": "competencia conocer, conocer recurso, conocer juicio, competencial, conflicto competencial, conocer juicio amparo, surte favor, surte",
+        "exemplars": "CONFLICTO COMPETENCIAL. DEBE DECLARARSE INEXISTENTE CUANDO EXISTA RESO || REVISIÓN EN AMPARO INDIRECTO. LOS TRIBUNALES COLEGIADOS DE CIRCUITO ES",
+        "category": "Procesal",
+        "tag": "Conflicto competencial",
+        "es_top": false
+    },
+    {
+        "cluster": 48,
+        "size": 227,
+        "label": "revision amparo · revision amparo directo · agravios",
+        "top_terms": "revision amparo, revision amparo directo, agravios, recurso revision amparo, importancia trascendencia, inoperantes, procedencia recurso, norma general",
+        "exemplars": "CUESTIÓN CONSTITUCIONAL. PARA EFECTOS DE LA PROCEDENCIA DEL RECURSO DE || JURISPRUDENCIA DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN. LA OBLIGA",
+        "category": "Procesal",
+        "tag": "Recurso de revisión en amparo",
+        "es_top": false
+    },
+    {
+        "cluster": 49,
+        "size": 95,
+        "label": "recurso reclamacion · reclamacion · computo",
+        "top_terms": "recurso reclamacion, reclamacion, computo, computo plazo, interposicion, demanda amparo directo, presidente, presentacion demanda",
+        "exemplars": "RECURSO DE QUEJA. EL PLAZO PARA INTERPONERLO CONTRA EL AUTO EN EL QUE  || RECURSO DE INCONFORMIDAD. SU PRESENTACIÓN ES OPORTUNA AUN CUANDO SE RE",
+        "category": "Procesal",
+        "tag": "Recurso de reclamación",
+        "es_top": false
+    },
+    {
+        "cluster": 50,
+        "size": 126,
+        "label": "suspension provisional · interes social · cautelar",
+        "top_terms": "suspension provisional, interes social, cautelar, medida cautelar, suspension definitiva, suspension juicio, suspension juicio amparo, conceder suspension",
+        "exemplars": "RECURSO DE QUEJA PREVISTO EN EL ARTÍCULO 95, FRACCIÓN VI, DE LA LEY DE || SUSPENSIÓN EN EL JUICIO DE AMPARO. LA EXHIBICIÓN DE LA GARANTÍA FIJADA",
+        "category": "Procesal",
+        "tag": "Suspensión provisional",
+        "es_top": false
+    },
+    {
+        "cluster": 51,
+        "size": 247,
+        "label": "imposible reparacion · definitividad · recurso apelacion",
+        "top_terms": "imposible reparacion, definitividad, recurso apelacion, ofendido, principio definitividad, victima ofendido, promover juicio amparo, victima",
+        "exemplars": "EXTINCIÓN DE DOMINIO. EL MINISTERIO PÚBLICO ESTÁ LEGITIMADO PARA PROMO || PROCEDIMIENTOS SEGUIDOS ANTE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN",
+        "category": "Procesal",
+        "tag": "Actos de imposible reparación",
+        "es_top": false
+    },
+    {
+        "cluster": 52,
+        "size": 123,
+        "label": "causa improcedencia · causal · improcedencia juicio",
+        "top_terms": "causa improcedencia, causal, improcedencia juicio, improcedencia juicio amparo, causal improcedencia, indudable, manifiesta indudable, improcedencia prevista",
+        "exemplars": "REPOSICIÓN DEL PROCEDIMIENTO EN EL JUICIO DE AMPARO. PROCEDE CUANDO SE || IMPEDIMENTO POR CAUSA DE RELACIÓN CONYUGAL O PARENTESCO. PARA CALIFICA",
+        "category": "Procesal",
+        "tag": "Causales de improcedencia",
+        "es_top": false
+    },
+    {
+        "cluster": 53,
+        "size": 71,
+        "label": "recurso queja · multa · recurso queja previsto",
+        "top_terms": "recurso queja, multa, recurso queja previsto, queja previsto, interponer, legitimacion, queja previsto amparo, previsto amparo",
+        "exemplars": "RECURSO DE QUEJA PREVISTO EN EL ARTÍCULO 95, FRACCIÓN VI, DE LA LEY DE || TESTIGOS EN EL JUICIO DE AMPARO. EXCEPCIONALMENTE PUEDEN INTERPONER EL",
+        "category": "Procesal",
+        "tag": "Recurso de queja",
+        "es_top": false
+    },
+    {
+        "cluster": 54,
+        "size": 142,
+        "label": "inconformidad · recurso inconformidad · ejecutoria",
+        "top_terms": "inconformidad, recurso inconformidad, ejecutoria, sentencia amparo, cumplida, sentencias amparo, incidente, inejecucion",
+        "exemplars": "RECURSO DE INCONFORMIDAD. MATERIA DE ESTUDIO DE DICHO RECURSO. || CUMPLIMIENTO SUSTITUTO DE LAS SENTENCIAS DE AMPARO. REQUISITOS PARA SU",
+        "category": "Procesal",
+        "tag": "Recurso de inconformidad",
+        "es_top": false
+    }
+]

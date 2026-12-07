@@ -131,19 +131,20 @@ export function showTesis(d) {
     // a landmark's hook reads as a plain-language subtitle above the rubro
     const ownLandmark = landmarkOf.get(d);
     if (ownLandmark) panel.append("p").attr("class", "detail-hook").text(ownLandmark.hook);
-    // the rubro links to the tesis on the SCJN site
-    panel.append("h2").append("a")
-        .attr("href", `https://sjf2.scjn.gob.mx/detalle/tesis/${d.tesis_id}`)
-        .attr("target", "_blank").attr("rel", "noopener")
-        .attr("title", tr("detail.source")) // hover hint: "Open source" / "Ver fuente"
-        .text(d.rubro);
+    panel.append("h2").text(d.rubro);
     panel.append("p").attr("class", "chip")
         .style("--cat", tagColor(d))
         .text(`${d.tema.category} · ${d.tema.tag}`);
 
-    panel.append("button").attr("id", "toggle-similar").attr("type", "button")
+    // two actions side by side: similar tesis, and the tesis on the SCJN site
+    const actions = panel.append("div").attr("class", "detail-actions");
+    actions.append("button").attr("id", "toggle-similar").attr("type", "button")
         .text(tr(similarOn ? "detail.hideSimilar" : "detail.seeSimilar"))
         .on("click", () => similarOn ? clearSimilar() : enableSimilar(d));
+    actions.append("a").attr("class", "source-link")
+        .attr("href", `https://sjf2.scjn.gob.mx/detalle/tesis/${d.tesis_id}`)
+        .attr("target", "_blank").attr("rel", "noopener")
+        .text(`${tr("detail.source")} ↗`);
     panel.append("ol").attr("id", "similar-list").attr("hidden", true);
 
     const dl = panel.append("dl");

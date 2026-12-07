@@ -136,7 +136,7 @@
         "top_terms": "violence, torture, women, woman, gender perspective, family violence, family, victim",
         "exemplars": "PRUEBA TESTIMONIAL DE LA VÍCTIMA DE VIOLENCIA FAMILIAR. SU VALORACIÓN || VIOLENCIA FAMILIAR. LA EXPRESIÓN \"O ANÁLOGA\" CONTENIDA EN EL ARTÍCULO",
         "category": "Human Rights",
-        "tag": "Gender-based violence",
+        "tag": "Gender-based and other types of violence",
         "es_top": true
     },
     {
@@ -386,7 +386,7 @@
         "top_terms": "income tax, income, income tax law, tax on income, tax, income-related tax, deduction, taxpayers",
         "exemplars": "IMPUESTO SOBRE LA RENTA POR ADQUISICIÓN DE BIENES INMUEBLES. ARTICLES 125, 130 AND 13 || INSTALLMENT SALES. ARTICLE 17, SECTION III, OF THE INCOME TAX LAW",
         "category": "Tax",
-        "tag": "ISR",
+        "tag": "Income tax",
         "es_top": false
     },
     {
@@ -396,7 +396,7 @@
         "top_terms": "tax law, fiscal year, fiscal year revenue, revenue for fiscal year, condonation, quota, tax proportionality, fiscal",
         "exemplars": "TAX INCENTIVES. ARTICLE 16, SECTION A, SUBSECTION III, OF THE LE || ADDITIONAL TAX. ARTICLES 119 TO 125 OF THE GENERAL LAW OF HACIE",
         "category": "Tax",
-        "tag": "Tax general",
+        "tag": "General topics on taxation",
         "es_top": false
     },
     {
@@ -426,7 +426,7 @@
         "top_terms": "presumption of innocence, presumption of innocence, national criminal procedure, national procedure, oral, accusatorial, immediacy, criminal proceeding",
         "exemplars": "IN DUBIO PRO REO. OBLIGATIONS THAT THIS PRINCIPLE IMPOSES ON JUDGES || DIFFERENCES IN THE EVIDENTIARY DEBATE OF THE INTERMEDIATE STAGE AND THE TRIAL",
         "category": "Criminal",
-        "tag": "Presumption of innocence",
+        "tag": "Criminal procedure",
         "es_top": false
     },
     {

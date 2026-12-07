@@ -665,13 +665,6 @@ main {
     padding-top: 14px;
 }
 
-/* the rubro links to the source: same look as the title, just underlined */
-#detail h2 a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
 /* a landmark's hook, above its rubro */
 #detail .detail-hook {
     margin: 8px 0 0;
@@ -818,7 +811,8 @@ main {
 /* ---------- Buttons ---------- */
 
 #reset-view,
-#toggle-similar {
+#toggle-similar,
+.source-link {
     border: 1px solid var(--line-strong);
     border-radius: 8px;
     background: white;
@@ -833,15 +827,26 @@ main {
     padding: 8px 12px;
 }
 
-#toggle-similar {
-    display: block;
+/* "see similar" and "open source", side by side under the rubro */
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin: 0 0 16px;
+}
+
+#toggle-similar,
+.source-link {
     padding: 6px 12px;
     font: inherit;
     font-size: 13px;
+    line-height: normal;
+    color: var(--ink);
+    text-decoration: none;
 }
 
-#toggle-similar:hover {
+#toggle-similar:hover,
+.source-link:hover {
     border-color: var(--muted);
 }
 

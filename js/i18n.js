@@ -33,7 +33,7 @@
             "welcome.explore": "I want to explore the map →",
             "welcome.footnote": "Tesis were extracted from the Supreme Court's API:",
 
-            "lookup.label": "Search by Registro number",
+            "lookup.label": "Search by Tesis ID",
             "lookup.placeholder": "e.g. 2024911",
             "lookup.go": "Go",
             "lookup.empty": "Enter a Registro number",
