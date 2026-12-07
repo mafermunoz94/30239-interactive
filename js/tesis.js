@@ -98,7 +98,7 @@ export function clearSimilar() {
     paintPoints(currentCat, lockedTag);
 }
 
-// a landmark card/row: colour dot · hook · "Category · year". Click opens it on the map
+// a landmark card/row: color dot · hook · "Category · year". Click opens it on the map
 export function landmarkButton(sel, onPick) {
     sel.attr("type", "button")
         .attr("class", "landmark-btn")

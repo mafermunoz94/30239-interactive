@@ -114,7 +114,7 @@ const similarTicks = similarLayer.append("g"); // from a spread-out dot back to 
 export const similarDots = similarLayer.append("g");
 
 // ---------- Landmarks ----------
-// bigger pins in the tag colour with a white halo and a dark ring, above the points and
+// bigger pins in the tag color with a white halo and a dark ring, above the points and
 // under the neighbor dots and the selection ring. Hover shows the hook; click opens the tesis (see main.js)
 const landmarkLayer = zoomLayer.insert("g", ".similar").attr("class", "landmarks");
 export const pins = landmarkLayer.selectAll("g")
@@ -156,7 +156,7 @@ export function spotlightPin(s) {
     sizeLandmarks();
 }
 
-// selection ring: a white halo behind a ring in the category colour,
+// selection ring: a white halo behind a ring in the category color,
 // sized like the points so it stays proportional at any zoom level
 const ringGroup = zoomLayer.append("g").attr("class", "ring").style("display", "none");
 const halo = ringGroup.append("circle").attr("class", "ring-halo");

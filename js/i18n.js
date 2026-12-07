@@ -48,7 +48,7 @@
             "tooltip.start": "Starting point",
 
             "detail.empty": "Click on a tesis in the map to see its details.",
-            "detail.registro": "Registro",
+            "detail.registro": "Tesis ID",
             "detail.seeSimilar": "See similar tesis",
             "detail.hideSimilar": "Hide similar tesis",
             "detail.similarity": s => `similarity ${s}`,
