@@ -1,6 +1,6 @@
 // main.js — entry point: builds the first view and wires the page's controls.
-//   data.js    settings, data loading, lookups and colours
-//   map.js     the SVG map: points, labels, landmark pins, rings and zoom
+//   data.js    settings, data loading, lookups and colors
+//   map.js     the SVG map: points, landmark pins, rings, tag label and zoom
 //   topics.js  the topics aside (categories, tags, tag tesis list)
 //   tesis.js   the selected tesis: detail panel and similar tesis
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";

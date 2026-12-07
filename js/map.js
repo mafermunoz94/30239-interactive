@@ -1,4 +1,4 @@
-// map.js — the SVG map: points, labels, landmark pins, rings, tag label and zoom.
+// map.js — the SVG map: points, landmark pins, rings, tag label and zoom.
 // Owns the zoom level; other modules draw on it through the functions exported here.
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import {
@@ -9,7 +9,7 @@ import {
 export let zoomK = 1; // current zoom scale
 export const pointR = () => radius / Math.sqrt(zoomK); // point radius at the current zoom
 
-// dimensions given structure of the data
+// dimensions given structure of the data (range of x and y coordinates)
 const [x0, x1] = d3.extent(tesis, d => d.umap_x);
 const [y0, y1] = d3.extent(tesis, d => d.umap_y);
 const k = Math.min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 -
@@ -33,7 +33,7 @@ const zoomLayer = svg.append("g");
 const mapEl = document.querySelector("#map");
 const tooltip = d3.select("#tooltip");
 
-
+// Display the points (tesis) using their (x,y) coordinates 
 export const points = zoomLayer.append("g")
     .selectAll("circle")
     .data(sortedTesis)
@@ -47,7 +47,6 @@ export const points = zoomLayer.append("g")
         tooltip.attr("hidden", null)
             .style("--cat", tagColor(d))
             .html(`<strong>${d.rubro}</strong><span class="tt-meta">${d.tema.category} · ${d.tema.tag} · ${d.epoca} · ${d.anio}</span>`);
-        //   .html(`< strong > ${ d.tema.category }</strong > <br>${d.tema.tag} · ${d.epoca} · ${d.anio}`);
         d3.select(event.currentTarget).attr("r", pointR() * hoverScale);
     })
     .on("mousemove", moveTooltip)
@@ -67,26 +66,9 @@ function moveTooltip(event) {
         .style("bottom", flipUp ? `${mapEl.clientHeight - my + 12}px` : null);
 }
 
-const isTop = d => d.tema.es_top;
-
-const labelCenters = d3.rollup(
-    tesis.filter(isTop),
-    v => [d3.mean(v, d => x(d.umap_x)), d3.mean(v, d => y(d.umap_y))],
-    d => d.cluster
-);
-
-export const labels = zoomLayer.append("g")
-    .selectAll("text")
-    .data(Array.from(labelCenters))
-    .join("text")
-    .attr("x", ([, c]) => c[0])
-    .attr("y", ([, c]) => c[1])
-    .attr("text-anchor", "middle")
-    .attr("class", "map-label");
-
 // paint the map. `cat`: selected category (others grayed, its tags shaded) or null.
 // `focus`: legend item hovered or locked — a category when cat is null, a tag cluster otherwise.
-// A focused tag is the only thing in colour: its sibling tags go gray like the other categories
+// A focused tag is the only thing in color: its sibling tags go gray like the other categories
 let raised = false; // whether a tag's points were moved to the front
 export function paintPoints(cat, focus = null) {
     const tagFocus = cat != null && focus != null;
@@ -113,14 +95,6 @@ export function paintPoints(cat, focus = null) {
         raised = false;
     }
     showTagLabel(tagFocus ? focus : null);
-
-    labels.style("opacity", ([cl]) => {
-        const t = topicByCluster.get(cl);
-        const visible = cat == null
-            ? focus == null || t.category === focus
-            : t.category === cat && (focus == null || cl === focus);
-        return visible ? 1 : 0.2;
-    });
 
     // landmarks in the faded part of the map fade with it
     fadeLandmarks(s => cat == null
@@ -265,8 +239,6 @@ const zoom = d3.zoom()
         sizeSimilar();
         sizeTagLabel();
         sizeLandmarks();
-        labels.style("font-size", `${12 / transform.k}px`)
-            .style("stroke-width", `${3 / transform.k}px`);
     });
 
 

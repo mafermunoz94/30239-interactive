@@ -13,3 +13,10 @@ The structure of the .js files was mostly inspired on visual_cinnamon's structur
 Modifying the shades of a category color (lines 71-120): being able to modify the shades of the
 clusters within the categories and condition the level of shade by the distance between these clusters.
 
+3. map.js 
+
+In lines 47-49 used Claude to understand how to modify the tooltip and provide a specific 
+component of the tesis' metadata in a helpful distrute 
+
+There was one issue where at the edges of the map I was getting a "buzzing" sensation.
+Added the moveTooltip to avoid overflowing (function moveTooltip) 

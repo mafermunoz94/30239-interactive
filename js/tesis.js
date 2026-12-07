@@ -4,7 +4,7 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { tr, dataDir, SHOW_LINES, GRAY, tagColor, neighbors, landmarkOf } from "./data.js";
 import {
-    x, y, points, labels, similarLayer, similarLines, similarRings,
+    x, y, points, similarLayer, similarLines, similarRings,
     paintPoints, fadeLandmarks, showTagLabel, sizeSimilar,
     showRing, hideRing, previewRing, zoomToFit, zoomTo,
 } from "./map.js";
@@ -30,7 +30,6 @@ function drawSimilar(d) {
     points
         .attr("fill", p => ids.has(p.tesis_id) ? tagColor(p) : GRAY)
         .attr("fill-opacity", p => ids.has(p.tesis_id) ? 1 : 0.08);
-    labels.style("opacity", 0.15);
     showTagLabel(null);
     fadeLandmarks(s => ids.has(s.d.tesis_id));
 
