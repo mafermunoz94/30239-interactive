@@ -3,11 +3,11 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import {
     width, height, pad, radius, hoverScale, tr, tesis, topicByCluster,
-    color, tagColor, opacity, GRAY, landmarks, landmarkOf,
+    color, tagColor, opacity, GRAY, landmarks, landmarkOf, tagCenterUmap,
 } from "./data.js";
 
-export let zoomK = 1; // current zoom scale
-export const pointR = () => radius / Math.sqrt(zoomK); // point radius at the current zoom
+let zoomK = 1; // current zoom scale
+const pointR = () => radius / Math.sqrt(zoomK); // point radius at the current zoom
 
 // dimensions given structure of the data (range of x and y coordinates)
 const [x0, x1] = d3.extent(tesis, d => d.umap_x);
@@ -205,9 +205,6 @@ function sizeRing() {
 }
 
 // name of the focused tag, written over the middle of its points (median, so outliers don't pull it away)
-const tagCenter = new Map(d3.rollups(tesis,
-    v => [d3.median(v, p => x(p.umap_x)), d3.median(v, p => y(p.umap_y))],
-    p => p.cluster));
 const tagLabel = zoomLayer.append("text").attr("class", "tag-label")
     .attr("text-anchor", "middle").style("display", "none");
 
@@ -216,9 +213,9 @@ export function showTagLabel(cl) {
         tagLabel.style("display", "none");
         return;
     }
-    const [cx, cy] = tagCenter.get(cl);
+    const [ux, uy] = tagCenterUmap.get(cl);
     tagLabel.style("display", null)
-        .attr("x", cx).attr("y", cy)
+        .attr("x", x(ux)).attr("y", y(uy))
         .text(topicByCluster.get(cl).tag);
     sizeTagLabel();
 }

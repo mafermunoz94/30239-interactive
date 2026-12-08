@@ -34,12 +34,11 @@ header {
 
 .header-titles {
     display: flex;
+    /* stack h2 under h1, both left-aligned */
     flex-direction: column;
-    /* stack h2 under h1 */
     align-items: flex-start;
-    /* center h2 relative to h1 */
+    /* centers a title's lines if it wraps to two */
     text-align: center;
-    /* keeps it centered if it wraps to two lines */
     gap: 2px;
 }
 
@@ -338,12 +337,6 @@ main {
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
 }
 
-#tooltip strong {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
 #tooltip .tt-meta {
     display: block;
     margin-top: 4px;
@@ -368,7 +361,9 @@ main {
     border-top: 1px solid var(--line);
 }
 
-#lookup-section h3 {
+/* section titles in the topics aside: lookup and suggested tesis */
+#lookup-section h3,
+.other-starts h3 {
     margin: 0;
     font-size: 13px;
     font-weight: 700;
@@ -681,14 +676,6 @@ main {
     border-top: 1px solid var(--line);
 }
 
-.other-starts h3 {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
 /* the title opens and closes the list: chevron · title · count */
 .other-starts-toggle {
     display: flex;
@@ -745,7 +732,7 @@ main {
     stroke: var(--ink);
 }
 
-/* landmark buttons: popup cards and the detail panel's "other starting points" */
+/* landmark buttons: popup cards and the topics aside's suggested tesis */
 .start-cards,
 .start-list {
     display: flex;
@@ -781,9 +768,6 @@ main {
 }
 
 .landmark-btn .swatch {
-    flex: none;
-    width: 10px;
-    height: 10px;
     margin-top: 5px;
     border-radius: 50%;
     box-shadow: inset 0 0 0 1px rgb(21 24 30 / 0.25);

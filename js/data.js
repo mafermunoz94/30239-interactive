@@ -15,7 +15,7 @@ export const SHOW_LINES = true; // set to false to keep only the neighbor dots
 export const { t: tr, dataDir } = window.I18N; // `tr`, since `t` is used for topics below
 
 // load data, in the chosen language
-export const topics = await d3.json(`${dataDir}/temas.json`);
+const topics = await d3.json(`${dataDir}/temas.json`);
 export const tesis = await d3.json(`${dataDir}/tesis.json`);
 
 
@@ -28,7 +28,7 @@ tesis.forEach(d => { d.tema = topicByCluster.get(d.cluster); });
 
 // color definition, keyed by the Spanish category name. English data is mapped to it
 // through CATEGORY_ES, so both languages get the same colors and ordering
-export const COLOR_PER_CATEGORY = {
+const COLOR_PER_CATEGORY = {
     "Derechos humanos": "#e15759",
     "Penal": "#4e79a7",
     "Civil": "#f28e2b",
@@ -57,7 +57,7 @@ const CATEGORY_ES = {
 };
 
 // Create category key using Spanish as main reference point 
-export const catKey = name => CATEGORY_ES[name] ?? name;
+const catKey = name => CATEGORY_ES[name] ?? name;
 
 // Additional check for a category with no color (either a typo or new category)
 for (const c of new Set(topics.map(t => t.category)))
@@ -65,12 +65,13 @@ for (const c of new Set(topics.map(t => t.category)))
 
 export const color = d => COLOR_PER_CATEGORY[catKey(d.tema.category)] ?? "#dde0e5";
 
-// one shade per tag within each category, all in the category's hue (deep → pale).
+// one shade per tag within each category, all in the category's hue.
 // Shades are assigned by map position, not size: each tag takes the free spot on the
-// ramp farthest from its nearest already-colored neighbors, so adjacent tags contrast
+// ramp farthest from its nearest already-colored neighbors, so adjacent tags contrast more in the map
 export const TAG_COLOR = new Map();
 
-// Get median of each cluster from x and y coordinates to locate the tag label 
+// median position of each tag (cluster) in UMAP coordinates: used to shade tags,
+// order a tag's tesis list and place the tag label on the map
 export const tagCenterUmap = new Map(d3.rollups(tesis,
     v => [d3.median(v, p => p.umap_x), d3.median(v, p => p.umap_y)],
     p => p.cluster));
@@ -125,13 +126,14 @@ export const opacity = d =>
     catKey(d.tema.category) === "Sin tema" ? 0.35 :
         catKey(d.tema.category) === "Procesal" ? 0.55 : 0.8;
 
-// topics data: one row per main category, and per tag of a category (in its shade)
 export const GRAY = "#dde0e5";
 export const fmt = d3.format(",");
 
+// topics data: one row per main category, and per tag of a category (in its shade)
+
 const categoryCounts = d3.rollups(tesis, v => v.length, d => d.tema.category)
     .sort((a, b) => d3.descending(a[1], b[1]));
-    
+
 // substantive topics by size, then the non-substantive ones: Procesal, then Sin tema
 const LAST_CATEGORIES = ["Procesal", "Sin tema"];
 export const categoryRows = categoryCounts.filter(([c]) => !LAST_CATEGORIES.includes(catKey(c)))

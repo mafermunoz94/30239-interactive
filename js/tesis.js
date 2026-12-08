@@ -10,8 +10,6 @@ import {
 } from "./map.js";
 import { currentCat, lockedTag, markSelected, highlightCategory } from "./topics.js";
 
-// show tesis functionality in aside
-
 export let selection = null;
 const textCache = new Map();
 

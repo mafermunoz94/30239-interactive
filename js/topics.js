@@ -110,7 +110,7 @@ const tagOrder = new Map();
 function tesisOfTag(cl) {
     if (!tagOrder.has(cl)) {
         const [cx, cy] = tagCenterUmap.get(cl);
-        tagOrder.set(cl, d3.sort(tesis.filter(p => p.cluster === cl),
+        tagOrder.set(cl, d3.sort(tagPoints(cl),
             p => Math.hypot(p.umap_x - cx, p.umap_y - cy)));
     }
     return tagOrder.get(cl);
